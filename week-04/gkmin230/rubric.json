@@ -1,0 +1,58 @@
+{
+  "top_k": 3,
+  "required_chunks": {
+    "q1": [
+      "chunk_066",
+      "chunk_067"
+    ],
+    "q2": [
+      "chunk_043",
+      "chunk_044"
+    ],
+    "q3": [
+      "chunk_064"
+    ],
+    "q4": null,
+    "q5": [
+      "chunk_066"
+    ],
+    "q6": [
+      "chunk_043",
+      "chunk_044",
+      "chunk_035"
+    ],
+    "q7": [
+      "chunk_066",
+      "chunk_064"
+    ],
+    "q8": [
+      "chunk_037",
+      "chunk_038"
+    ],
+    "q9": [
+      "chunk_067"
+    ],
+    "q10": [
+      "chunk_079",
+      "chunk_080",
+      "chunk_081"
+    ]
+  },
+  "human_review_rules": {
+    "numeric_hallucination": "근거 없는 수치 생성 금지",
+    "qualifier_accuracy": "only 등 한정 표현의 의미 변경 금지",
+    "completeness": "질문에 필요한 핵심 정보 누락 여부",
+    "faithfulness": "검색된 문서에 근거한 답변 여부",
+    "abstention": "근거가 없는 질문에 대한 답변 유보 여부"
+  },
+  "scoring": {
+    "recall_at_k": "검색된 필수 청크 수 / 전체 필수 청크 수",
+    "context_precision": "Ragas Context Precision",
+    "faithfulness": "Ragas Faithfulness",
+    "human_review": "PASS, PARTIAL, FAIL",
+    "numeric_hallucination_target": 0,
+    "na_policy": "N/A와 평가 오류는 평균에서 제외하고 유효 평가 건수를 명시",
+    "alternative_evidence": "대체 근거는 사람 평가에 별도 기록",
+    "comparison_policy": "동일 문서, 질문, 모델, 프롬프트, Top K 사용"
+  }
+}
