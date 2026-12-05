@@ -230,6 +230,25 @@ def format_log(scenario: dict, runs: list[dict], elapsed: float) -> str:
         else:
             lines.append("  (Tool 호출 없음)")
 
+        # 세션 상태 변화 출력 (멀티스텝 시나리오)
+        session_lines = []
+        sb = run.get("session_before")
+        sa = run.get("session_after")
+        if sb is None and sa is not None:
+            session_lines.append(
+                f"[세션 상태 변화]  없음 → 저장됨 "
+                f"(지역: {sa['region_name']}({sa['region_code']}), 월: {sa['year_month']})"
+            )
+        elif sb is not None and sa is not None:
+            session_lines.append(
+                f"[세션 상태]  유지됨 — 지역: {sa['region_name']}({sa['region_code']}), 월: {sa['year_month']}"
+            )
+        if run.get("has_session_overlap"):
+            session_lines.append(
+                "[중첩 효과]  MemorySaver(이전 대화 히스토리) + 세션 prefix 동시 주입 → "
+                "모델이 두 맥락 소스를 모두 참조함"
+            )
+
         lines += [
             "",
             "[최종 응답]",
@@ -240,8 +259,7 @@ def format_log(scenario: dict, runs: list[dict], elapsed: float) -> str:
             f"[Tool 호출 수]  {run['tool_calls_count']}회",
             f"[재시도 합계]  {run['total_retries']}회",
             f"[총 스텝]  {run['total_steps']} / {run['step_limit']}",
-            "",
-        ]
+        ] + session_lines + [""]
 
     lines += [
         f"[전체 실행 시간]  {elapsed:.2f}초",
@@ -328,13 +346,18 @@ def run_single(scenario: dict) -> tuple[list[dict], float]:
 
 def run_multistep(scenario: dict) -> tuple[list[dict], float]:
     """다단계 시나리오를 실행하고 (runs, elapsed)를 반환한다."""
+    from session import load_session
+
     step_limit = scenario.get("step_limit", GLOBAL_STEP_LIMIT)
     runs = []
     total_elapsed = 0.0
 
-    for step in scenario["steps"]:
+    for i, step in enumerate(scenario["steps"]):
         query = step["query"]
         thread_id = step["thread_id"]
+
+        # 실행 전 세션 스냅샷
+        session_before = load_session(thread_id)
 
         start = time.time()
         hit_limit = False
@@ -349,8 +372,15 @@ def run_multistep(scenario: dict) -> tuple[list[dict], float]:
         elapsed = time.time() - start
         total_elapsed += elapsed
 
+        # 실행 후 세션 스냅샷
+        session_after = load_session(thread_id)
+
         run = parse_run(messages, hit_limit=hit_limit, step_limit=step_limit)
         run["query"] = query
+        run["session_before"] = session_before
+        run["session_after"] = session_after
+        # 2단계 이상이고 이전 세션이 있었으면 MemorySaver + 세션 prefix 중첩 효과 플래그
+        run["has_session_overlap"] = (i > 0 and session_before is not None)
         runs.append(run)
 
     return runs, total_elapsed

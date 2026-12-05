@@ -7,6 +7,7 @@ API keys are loaded from environment variables — never hardcoded here.
 
 import os
 import time
+from datetime import datetime
 import xml.etree.ElementTree as ET
 
 import requests
@@ -16,7 +17,7 @@ MAX_TOOL_RETRIES = 2   # 모듈 상수
 
 
 def _http_get_with_retry(url, params, max_retries=MAX_TOOL_RETRIES, base_delay=1.0):
-    """재시도 포함 HTTP GET. (response, retry_count) 반환.
+    """재시도 포함 HTTP GET. (response, retry_count, call_time_str, elapsed_sec) 반환.
 
     SIMULATE_API_FAIL_ONCE=1 환경변수 설정 시 첫 번째 시도를 강제 실패시켜
     재시도 동작을 재현 가능하게 검증할 수 있다.
@@ -25,9 +26,12 @@ def _http_get_with_retry(url, params, max_retries=MAX_TOOL_RETRIES, base_delay=1
         try:
             if os.environ.get("SIMULATE_API_FAIL_ONCE") == "1" and attempt == 0:
                 raise requests.RequestException("시뮬레이션된 일시적 API 오류")
+            call_time_str = datetime.now().strftime("%H:%M:%S")
+            t0 = time.time()
             resp = requests.get(url, params=params, timeout=10)
+            elapsed_sec = time.time() - t0
             resp.raise_for_status()
-            return resp, attempt
+            return resp, attempt, call_time_str, elapsed_sec
         except requests.RequestException as e:
             if attempt == max_retries:
                 raise
@@ -74,7 +78,7 @@ def search_apartment_rentals(
     }
 
     try:
-        resp, retry_count = _http_get_with_retry(url, params)
+        resp, retry_count, call_time, elapsed = _http_get_with_retry(url, params)
     except requests.RequestException as e:
         return f"[재시도 {MAX_TOOL_RETRIES}회 모두 실패] 오류: {e}"
 
@@ -129,9 +133,10 @@ def search_apartment_rentals(
         else ""
     )
     retry_note = f"[재시도 {retry_count}회 후 성공] " if retry_count > 0 else ""
+    api_meta = f"호출시각={call_time} / 소요={elapsed:.2f}s / HTTP {resp.status_code}"
     lines = [
         f"{retry_note}[아파트 전월세 실거래가] 지역코드={region_code} / 계약월={year_month}"
-        f" / 조건={deal_type} / {count_note}{len(rows)}건 표시\n"
+        f" / 조건={deal_type} / {count_note}{len(rows)}건 표시 | {api_meta}\n"
     ]
     for r in rows:
         lines.append(
@@ -181,7 +186,7 @@ def search_apartment_sales(
     }
 
     try:
-        resp, retry_count = _http_get_with_retry(url, params)
+        resp, retry_count, call_time, elapsed = _http_get_with_retry(url, params)
     except requests.RequestException as e:
         return f"[재시도 {MAX_TOOL_RETRIES}회 모두 실패] 오류: {e}"
 
@@ -227,9 +232,10 @@ def search_apartment_sales(
 
     total = root.findtext(".//totalCount", "?")
     retry_note = f"[재시도 {retry_count}회 후 성공] " if retry_count > 0 else ""
+    api_meta = f"호출시각={call_time} / 소요={elapsed:.2f}s / HTTP {resp.status_code}"
     lines = [
         f"{retry_note}[아파트 매매 실거래가] 지역코드={region_code} / 계약월={year_month}"
-        f" / 전체{total}건 중 {len(rows)}건 표시 (해제 거래 제외)\n"
+        f" / 전체{total}건 중 {len(rows)}건 표시 (해제 거래 제외) | {api_meta}\n"
     ]
     for r in rows:
         lines.append(
@@ -270,7 +276,7 @@ def list_statistics_tables(keyword: str = "") -> str:
     }
 
     try:
-        resp, retry_count = _http_get_with_retry(url, params)
+        resp, retry_count, call_time, elapsed = _http_get_with_retry(url, params)
     except requests.RequestException as e:
         return f"[재시도 {MAX_TOOL_RETRIES}회 모두 실패] 오류: {e}"
 
@@ -299,7 +305,8 @@ def list_statistics_tables(keyword: str = "") -> str:
         return f"'{keyword}'에 해당하는 통계표가 없습니다."
 
     retry_note = f"[재시도 {retry_count}회 후 성공] " if retry_count > 0 else ""
-    lines = [f"{retry_note}[한국부동산원 통계표 목록] 키워드='{keyword}' / {len(items)}건\n"]
+    api_meta = f"호출시각={call_time} / 소요={elapsed:.2f}s / HTTP {resp.status_code}"
+    lines = [f"{retry_note}[한국부동산원 통계표 목록] 키워드='{keyword}' / {len(items)}건 | {api_meta}\n"]
     for it in items:
         lines.append(
             f"- STATBL_ID={it.findtext('STATBL_ID','').strip()} "
@@ -353,7 +360,7 @@ def get_statistics_data(
         params["END_WRTTIME"] = end_wrttime
 
     try:
-        resp, retry_count = _http_get_with_retry(url, params)
+        resp, retry_count, call_time, elapsed = _http_get_with_retry(url, params)
     except requests.RequestException as e:
         return f"[재시도 {MAX_TOOL_RETRIES}회 모두 실패] 오류: {e}"
 
@@ -373,10 +380,11 @@ def get_statistics_data(
         return "조회된 통계 데이터가 없습니다."
 
     retry_note = f"[재시도 {retry_count}회 후 성공] " if retry_count > 0 else ""
+    api_meta = f"호출시각={call_time} / 소요={elapsed:.2f}s / HTTP {resp.status_code}"
     lines = [
         f"{retry_note}[한국부동산원 통계] STATBL_ID={statbl_id} / 주기={dtacycle_cd}"
         + (f" / {start_wrttime}~{end_wrttime}" if start_wrttime else "")
-        + f" / {len(rows)}건\n"
+        + f" / {len(rows)}건 | {api_meta}\n"
     ]
     for r in rows:
         val = r.findtext("DTA_VAL", "").strip()

@@ -36,6 +36,27 @@ MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-
 - API로 확인할 수 없는 조건이 요청에 포함된 경우, 확인한 조건과 확인하지 못한 조건이 최종 응답에 명시되어 있다.
 - `total_steps`(model_calls + tool_calls + retries)가 step_limit 미만에 종료된다.
 
+### 유지할 상태
+
+| 상태 | 저장 위치 | 유지 범위 | 내용 |
+|---|---|---|---|
+| 대화 히스토리 | `MemorySaver` (인메모리) | thread_id 단위 | 같은 thread_id로 연속 호출 시 이전 메시지 맥락 보존 |
+| 마지막 조회 지역·월 | `session_store.json` | thread_id 단위, 프로세스 간 영속 | `invoke_with_session()` 호출 시 다음 쿼리에 prefix로 주입 |
+| API 호출 실패 여부 | `_http_get_with_retry` 내부 | 단일 Tool 호출 범위 | 재시도 횟수·성공 여부를 Tool 반환 헤더에 포함, 하네스가 집계 |
+
+> `MemorySaver`는 프로세스 종료 시 초기화된다. 프로세스 간 대화 히스토리 영속이 필요하면 `SqliteSaver` 등으로 교체해야 한다.
+
+### 예상 오류와 멈춰야 할 조건
+
+| 오류 / 조건 | 발생 시점 | 처리 방식 | 멈춤 여부 |
+|---|---|---|---|
+| `requests.RequestException` (네트워크·타임아웃) | Tool 실행 중 | `_http_get_with_retry`: 최대 2회 재시도 후에도 실패하면 오류 메시지 반환 | 재시도 소진 시 해당 Tool 호출 종료 |
+| HTTP 4xx / 5xx | Tool 실행 중 | `raise_for_status()` → `RequestException`으로 처리, 위와 동일 | 위와 동일 |
+| `GraphRecursionError` | LangGraph 실행 중 | 하네스가 포착 → "목표 미달성: 반복 한도 초과" 기록 | 에이전트 강제 종료 |
+| `total_steps >= step_limit` | 하네스 집계 후 | 에이전트 출력은 그대로 반환하되 목표 미달성으로 기록 | 현재 실행 종료, 추가 호출 없음 |
+| `ANTHROPIC_API_KEY` 누락 | 에이전트 초기화 시 | `AuthenticationError` 발생, 프로세스 종료 | 즉시 종료 |
+| 세션 파일 손상 (`session_store.json`) | `load_session()` 호출 시 | `json.JSONDecodeError` → `None` 반환, 세션 없이 계속 진행 | 멈추지 않음 |
+
 ---
 
 ## 3. Tools
@@ -75,7 +96,7 @@ MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-
 |---|---|---|---|---|---|---|
 | B-0 | 실행 통제 | 성동구 10월 매매 정상 조회 | API 직접 호출, 목표 달성 | 3/15 | 0 | 달성 |
 | B-1 | 실행 통제 | `SIMULATE_API_FAIL_ONCE=1`, 성동구 매매 | 재시도 1회 후 성공, 헤더에 `[재시도 1회 후 성공]`, total_steps+1 반영 | 4/15 | 1 | 달성 |
-| B-2 | 실행 통제 | `step_limit=4`, 복잡 쿼리 | 한도 초과 → 하네스가 미달성 기록 | 9/4 | 0 | 미달성 |
+| B-2 | 실행 통제 | `step_limit=4`, 복잡 쿼리 | 한도 초과 → 하네스가 미달성 기록 | 12/4 | 0 | 미달성 |
 | M-1 | 작업 맥락 | thread_A 1차: 마포구 10월 매매 → 2차: "전세도 보여줘" | 2차 쿼리에 세션 prefix 주입, region_code=11440 사용 | 3→6/15 | 0 | 달성 |
 | M-2 | 작업 맥락 | thread_B: "전세도 보여줘" (세션 없음) | prefix 없음, 모델이 지역·월 정보 요구 | 1/15 | 0 | 미달성 |
 
