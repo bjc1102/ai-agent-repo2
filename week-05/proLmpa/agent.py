@@ -42,6 +42,9 @@ agent = create_agent(
         "## 한국부동산원 통계 조회 절차\n"
         "- 통계 데이터가 필요할 때는 반드시 list_statistics_tables를 먼저 호출해\n"
         "  적절한 STATBL_ID와 DTACYCLE_CD를 확인한 뒤 get_statistics_data를 호출합니다.\n\n"
+        "## 데이터 해석 주의사항\n"
+        "- search_apartment_rentals의 결과 건수는 deal_type 필터 후 표시된 건수입니다.\n"
+        "  이 건수를 전세 또는 월세 거래 전체 건수인 것처럼 인용하지 마십시오.\n\n"
         "## 행동 규칙\n"
         "- 정보가 부족해 목표를 달성할 수 없을 경우, 확인한 조건과 확인하지 못한 조건을 명시합니다."
     ),
