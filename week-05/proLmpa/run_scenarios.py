@@ -19,6 +19,7 @@ from dotenv import load_dotenv
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 from langchain_core.messages import AIMessage, ToolMessage
+from langgraph.errors import GraphRecursionError
 
 load_dotenv()
 
@@ -72,7 +73,7 @@ def _extract_text(content) -> str:
     return str(content)
 
 
-def parse_run(messages: list) -> dict:
+def parse_run(messages: list, hit_limit: bool = False) -> dict:
     """메시지 리스트에서 Tool 호출 순서, 모델 호출 수, 최종 응답을 추출합니다."""
 
     # tool_call_id → 결과 텍스트 매핑 (ToolMessage 순회)
@@ -107,11 +108,12 @@ def parse_run(messages: list) -> dict:
                 final_answer = _extract_text(msg.content)
                 break
 
-    stop_reason = (
-        f"반복 한도 초과 ({TOOL_CALL_LIMIT}회 제한)"
-        if len(tool_calls) >= TOOL_CALL_LIMIT
-        else "정상 완료 — 모델이 최종 응답 생성"
-    )
+    # hit_limit=True면 GraphRecursionError로 강제 종료된 것 (목표 미달성)
+    # 최종 응답이 있으면 모델이 정상 완료한 것 (Tool을 5회 쓰고도 답변 생성 가능)
+    if hit_limit:
+        stop_reason = f"목표 미달성: 반복 한도 초과 ({TOOL_CALL_LIMIT}회 제한, GraphRecursionError)"
+    else:
+        stop_reason = "정상 완료 — 모델이 최종 응답 생성"
 
     return {
         "tool_calls": tool_calls,
@@ -194,13 +196,19 @@ def main():
         print("─" * 40)
 
         start = time.time()
-        result = agent.invoke(
-            {"messages": [{"role": "user", "content": scenario["query"]}]},
-            config={"recursion_limit": 12},  # 최대 5회 Tool 호출 (node 2개 × 5 + 여유 2)
-        )
+        hit_limit = False
+        messages = []
+        try:
+            result = agent.invoke(
+                {"messages": [{"role": "user", "content": scenario["query"]}]},
+                config={"recursion_limit": 2 * TOOL_CALL_LIMIT + 1},  # 2×5+1=11: 5회 후 최종 응답 1회
+            )
+            messages = result["messages"]
+        except GraphRecursionError:
+            hit_limit = True
         elapsed = time.time() - start
 
-        run = parse_run(result["messages"])
+        run = parse_run(messages, hit_limit=hit_limit)
         log = format_log(scenario, run, elapsed)
 
         print(log)

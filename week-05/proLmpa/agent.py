@@ -43,8 +43,6 @@ agent = create_agent(
         "- 통계 데이터가 필요할 때는 반드시 list_statistics_tables를 먼저 호출해\n"
         "  적절한 STATBL_ID와 DTACYCLE_CD를 확인한 뒤 get_statistics_data를 호출합니다.\n\n"
         "## 행동 규칙\n"
-        "- Tool 호출은 최대 5회로 제한합니다.\n"
-        "- 한도에 도달하면 '목표 미달성: 반복 한도 초과'로 기록하고 종료합니다.\n"
         "- 정보가 부족해 목표를 달성할 수 없을 경우, 확인한 조건과 확인하지 못한 조건을 명시합니다."
     ),
 )
@@ -54,6 +52,6 @@ if __name__ == "__main__":
     query = "마포구에서 2024년 10월 전세 거래 사례를 찾아줘."
     result = agent.invoke(
         {"messages": [{"role": "user", "content": query}]},
-        config={"recursion_limit": 12},
+        config={"recursion_limit": 11},  # 2 * 5(Tool 한도) + 1(최종 응답) = 11
     )
     print(result["messages"][-1].content)

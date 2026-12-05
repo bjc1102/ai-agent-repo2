@@ -102,7 +102,7 @@ def search_apartment_rentals(
     total = root.findtext(".//totalCount", "?")
     lines = [
         f"[아파트 전월세 실거래가] 지역코드={region_code} / 계약월={year_month}"
-        f" / 조건={deal_type} / 전체{total}건 중 {len(rows)}건 표시\n"
+        f" / 조건={deal_type} / 전월세 합산 전체{total}건(전세+월세 포함) 중 {len(rows)}건 표시\n"
     ]
     for r in rows:
         lines.append(
