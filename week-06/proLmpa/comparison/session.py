@@ -8,7 +8,7 @@ import json
 import os
 import re
 
-SESSION_FILE = "session_store.json"
+SESSION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "session_store.json")
 
 REGION_CODE_TO_NAME = {
     "11110": "종로구", "11140": "중구", "11170": "용산구",

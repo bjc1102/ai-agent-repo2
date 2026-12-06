@@ -2,25 +2,17 @@
 
 ## 1. 개념 조사
 
-**Q1. Agent Harness란 무엇이고, 무엇을 제어하나요?**
+**Agent Harness**는 모델이 제안한 행동을 실제 시스템에서 실행할 수 있게 해 주는 프로그램과 실행 환경이다. 모델은 "어떤 도구를 쓸까, 무엇을 고칠까, 작업이 끝났다고 볼까"를 제안하지만, 그 제안을 API 호출·파일 변경으로 연결하고, 모델이 보는 맥락·사용할 수 있는 도구·행동 범위·멈춰야 하는 시점·기록을 함께 관리한다. 한 문장으로: 모델은 제안하고, Harness는 실행·제한·기록한다.
 
-Agent Harness는 에이전트를 외부에서 감싸는 실행 제어 계층이다. 에이전트 내부 로직(모델·Tool)은 그대로 두고, 호출자 쪽에서 실행 한도·재시도·세션 주입 등의 정책을 적용해 에이전트가 원하는 범위 안에서만 동작하도록 보장한다.
+| 묶음 | 실제 사례 | 어떤 문제를 다루나 |
+| --- | --- | --- |
+| 연결과 접근 관리 | AWS AgentCore는 모델·도구·skills·instructions를 선언하면 환경·컴퓨팅·메모리·identity·네트워킹·관찰성을 제공한다. 세션 중 모델 공급자를 전환하거나 호출 단위로 모델·도구를 재정의할 수도 있다. | 모델·도구·자격 증명·권한이 흩어지면 관리가 어렵고 허용하지 않은 도구에 접근할 수 있다. 도구 허용 목록은 "어떤 도구를 쓸 수 있는지"를 정하지만, 클라우드 자원·외부 API의 실제 권한은 별도의 IAM·네트워크 정책이 필요하다. |
+| 작업 맥락과 기억 | Claude Code는 `--continue`/`--resume`으로 이전 세션을 이어가고, `--fork-session`으로 기존 대화를 복사한 새 경로를 만든다. 세션이 끝난 뒤에도 남는 지침은 `CLAUDE.md`와 auto memory에 저장된다. | 에이전트가 앞 단계 결과를 잊거나 서로 다른 세션·사용자의 정보를 섞을 수 있다. 세션 연속성·분기·장기 기억·사용자 격리는 "기억"처럼 보이지만 서로 다른 문제다. |
+| 도구 실행 환경 | OpenAI Codex는 OS가 강제하는 샌드박스로 파일 접근을 현재 작업 공간으로 제한하고, 경계를 넘는 행동 전에 승인 정책을 적용한다. 네트워크 접근은 기본 차단이며 전체 허용·프록시 제한 옵션을 제공한다. | 에이전트가 실행한 명령이 의도하지 않은 파일·프로세스·외부 서비스에 영향을 줄 수 있다. 샌드박스와 승인 정책은 대체 관계가 아니라 서로 다른 층의 방어선이다. |
+| 실행 통제 | OpenAI Agents SDK에서 `needs_approval=True`로 설정된 도구 호출은 실행이 중단되며, `RunState.approve()`/`reject()`로 승인·거절한 뒤 재개할 수 있다. `max_turns`로 최대 턴 수를 제한하고, 초과 시 `MaxTurnsExceeded`가 발생한다. | 모델이 의도를 넘어 실행하거나 실패한 행동을 끝없이 반복할 수 있다. 되돌릴 수 없는 행동(배포·결제·삭제)은 사후 복구보다 사전 통제가 중요하다. [OpenAI Agents SDK Human-in-the-loop](https://openai.github.io/openai-agents-python/human_in_the_loop/) |
+| 관찰과 검증 | OpenAI Codex의 OTel 기반 로그는 `codex.tool_decision` 이벤트로 도구 이름·승인 여부·결정 경로를 기록한다. Anthropic은 `claude-progress.txt`와 초기 git commit으로 장기 작업의 상태를 남기도록 권장한다. | 최종 답변만으로는 에이전트가 실제로 무엇을 했는지, 통제가 어떤 경로로 적용됐는지 알기 어렵다. 관찰은 기록이고 검증은 요구사항 충족 판단이며, 검증 실패가 다음 행동을 바꾸면 "통제의 근거"가 된다. |
 
-**Q2. Tool 재시도와 전체 실행 한도를 함께 두는 이유는 무엇인가요?**
-
-재시도는 일시적 오류를 복구해 성공률을 높이지만, 재시도 자체도 스텝(비용·지연)을 소비한다. 전체 실행 한도는 재시도를 포함한 모든 스텝 합산에 상한선을 두어 "재시도로 한도가 우회되는" 상황을 막는다.
-
-**Q3. 세션 메타데이터를 쿼리 prefix로 주입하는 방식의 장단점은 무엇인가요?**
-
-| 장점 | 단점 |
-|---|---|
-| 모델 코드 무수정 — 기존 프롬프트 그대로 재사용 | 쿼리가 길어져 토큰 소비 증가 |
-| thread_id만 바꾸면 세션 격리 가능 | 모델이 prefix를 무시하면 효과 없음 |
-| 외부 파일(session_store.json)로 간단하게 영속화 | 쿼리 prefix 형식이 모델 행동에 의존 |
-
-**Q4. 실행 통제와 작업 맥락을 함께 구현할 때 주의점은 무엇인가요?**
-
-MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-0·B-1·B-2처럼 스텝 한도 테스트를 위해 반복 실행할 때는 thread_id를 고정하지 않거나 별도로 격리해야 이전 대화가 누적되어 결과가 오염되지 않는다. `run_scenarios.py`에서 B-* 시나리오는 thread_id 없이 실행한다.
+**남은 질문** MemorySaver가 이전 대화 히스토리를 보존하고 세션 파일도 같은 지역·월을 주입한다면, 두 맥락이 충돌할 때 어느 쪽을 우선해야 할까? 모델이 MemorySaver 히스토리에서 파악한 지역과 세션 prefix의 지역이 다를 때, 어느 쪽이 실제 사용자 의도에 가까운가?
 
 ---
 
@@ -76,17 +68,17 @@ MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-
 
 | 기능 | 구현 위치 | 내용 |
 |---|---|---|
-| Tool 재시도 | `tools.py` | `_http_get_with_retry`: 최대 2회, 지수 백오프 1 s → 2 s |
-| 실패 시뮬레이션 | `tools.py` | `SIMULATE_API_FAIL_ONCE=1` 환경변수로 첫 번째 호출 강제 실패 |
-| 전체 실행 한도 | `run_scenarios.py` | `GLOBAL_STEP_LIMIT=15`: model + tool + retry 합산 초과 시 목표 미달성 기록 |
+| Tool 재시도 | `comparison/tools.py` | `_http_get_with_retry`: 최대 2회, 지수 백오프 1 s → 2 s |
+| 실패 시뮬레이션 | `comparison/tools.py` | `SIMULATE_API_FAIL_ONCE=1` 환경변수로 첫 번째 호출 강제 실패 |
+| 전체 실행 한도 | `comparison/run_scenarios.py` | `GLOBAL_STEP_LIMIT=15`: model + tool + retry 합산 초과 시 목표 미달성 기록 |
 
 ### 묶음 2 — 작업 맥락과 기억
 
 | 기능 | 구현 위치 | 내용 |
 |---|---|---|
-| MemorySaver | `agent.py` | thread_id별 대화 맥락 유지 |
-| 세션 파일 | `session.py` | `session_store.json`: 마지막 조회 지역·월 저장 |
-| 세션 주입 | `agent.py` | `invoke_with_session()`: 세션 prefix를 쿼리 앞에 추가 |
+| MemorySaver | `comparison/agent.py` | thread_id별 대화 맥락 유지 |
+| 세션 파일 | `comparison/session.py` | `session_store.json`: 마지막 조회 지역·월 저장 |
+| 세션 주입 | `comparison/agent.py` | `invoke_with_session()`: 세션 prefix를 쿼리 앞에 추가 |
 
 ---
 
@@ -102,7 +94,7 @@ MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-
 
 > B-2·M-2는 통제 시나리오로, 미달성 판정이 출력되는 것이 올바른 결과임.
 
-상세 로그는 `run_log.md`, 요약 표는 `results.md` 참조.
+상세 로그는 `comparison/run_log.md`, 요약 표는 `comparison/results.md` 참조.
 
 ---
 
@@ -110,13 +102,24 @@ MemorySaver는 thread_id 단위로 메시지 히스토리를 유지하므로, B-
 
 ```
 week-06/proLmpa/
-├── agent.py              # MemorySaver 체크포인터, invoke_with_session()
-├── tools.py              # _http_get_with_retry, 4개 Tool 함수
-├── session.py            # 세션 영속화 (load/save/extract)
-├── run_scenarios.py      # 5개 시나리오 실행, results.md 자동 생성
-├── baseline_run_log.md   # week-05 기준선 실행 기록
-├── run_log.md            # 최근 실행 로그 (run_scenarios.py가 덮어씀)
-├── results.md            # 시나리오 요약 표 (run_scenarios.py가 자동 생성)
+├── baseline/
+│   ├── __init__.py
+│   ├── tools.py               # _http_get_once (재시도 없음), 4개 Tool 함수
+│   ├── agent.py               # checkpointer=None 에이전트
+│   ├── run_baseline.py        # 5개 시나리오 기준선 실행 → baseline_log.md 생성
+│   └── baseline_log.md        # 자동 생성 (사람이 판정 필드 채움)
+├── comparison/
+│   ├── __init__.py
+│   ├── agent.py               # MemorySaver 체크포인터, SYSTEM_PROMPT, invoke_with_session()
+│   ├── tools.py               # _http_get_with_retry (재시도 포함), 4개 Tool 함수
+│   ├── session.py             # 세션 영속화 (load/save/extract)
+│   ├── session_store.json     # thread_id별 마지막 조회 지역·월 (자동 생성)
+│   ├── run_scenarios.py       # 5개 시나리오 실행 → run_log.md + results.md 생성
+│   ├── run_log.md             # 최근 실행 로그 (run_scenarios.py가 덮어씀)
+│   ├── results.md             # 시나리오 요약 표 (run_scenarios.py가 자동 생성)
+│   ├── run_comparison.py      # baseline_log.md + run_log.md 비교 → comparison_log.md 생성
+│   └── comparison_log.md      # 자동 생성 (사람이 판정 필드 채움)
+├── baseline_run_log.md        # 초기 수동 기록 (참고용)
 └── requirements.txt
 ```
 
@@ -147,12 +150,15 @@ cp .env.example .env        # 이후 .env에 실제 키 입력
 ### 실행
 
 ```bash
-# 5개 시나리오 전체 실행 — run_log.md + results.md 자동 생성
-python run_scenarios.py
+# 1. week-06 에이전트 실행 — comparison/run_log.md + comparison/results.md 생성
+python comparison/run_scenarios.py
 
-# 단일 쿼리 테스트 (invoke_with_session 사용)
-python agent.py
+# 2. 기준선(week-05 스타일) 실행 — baseline/baseline_log.md 생성
+python baseline/run_baseline.py
 
-# API 재시도 시뮬레이션 테스트
-SIMULATE_API_FAIL_ONCE=1 python run_scenarios.py
+# 3. 전후 비교 로그 생성 — comparison/comparison_log.md 생성
+python comparison/run_comparison.py
+
+# API 재시도 시뮬레이션 테스트 (week-06)
+SIMULATE_API_FAIL_ONCE=1 python comparison/run_scenarios.py
 ```

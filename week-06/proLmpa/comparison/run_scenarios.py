@@ -18,6 +18,9 @@ import sys
 import time
 from datetime import datetime
 
+# comparison/ 디렉터리를 sys.path에 추가 → 패키지로 임포트될 때도 agent/tools/session 탐색 가능
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from dotenv import load_dotenv
 
 # Windows 콘솔 cp949 인코딩 오류 방지
@@ -100,6 +103,7 @@ SCENARIOS = [
         "env_override": {},
         "step_limit": GLOBAL_STEP_LIMIT,
         "thread_id": "thread_B",
+        "control": True,
     },
 ]
 
@@ -246,14 +250,22 @@ def format_log(scenario: dict, runs: list[dict], elapsed: float) -> str:
         if run.get("has_session_overlap"):
             session_lines.append(
                 "[중첩 효과]  MemorySaver(이전 대화 히스토리) + 세션 prefix 동시 주입 → "
-                "모델이 두 맥락 소스를 모두 참조함"
+                "모델이 두 맥락 소스를 모두 참조함 — "
+                "두 기능이 함께 작동했으므로 기능 하나만의 효과로 단정할 수 없음"
             )
+
+        control_lines = []
+        if scenario.get("control") and run["tool_calls_count"] == 0:
+            control_lines = [
+                "[통제 작동]  세션 없음 → 모델이 지역·월 정보 요구 (API 호출 0회)"
+            ]
 
         lines += [
             "",
             "[최종 응답]",
             run["final_answer"],
             "",
+        ] + control_lines + [
             f"[종료 지점]  {run['stop_reason']}",
             f"[모델 호출 수]  {run['model_calls']}회",
             f"[Tool 호출 수]  {run['tool_calls_count']}회",
@@ -424,7 +436,8 @@ def main():
 
     # run_log.md 저장
     output = "\n\n".join(logs)
-    log_path = "run_log.md"
+    _script_dir = os.path.dirname(os.path.abspath(__file__))
+    log_path = os.path.join(_script_dir, "run_log.md")
     with open(log_path, "w", encoding="utf-8") as f:
         f.write(output)
     print(f"\n로그 저장 완료 → {log_path}")
@@ -451,7 +464,7 @@ def main():
         "상세 Tool 호출 로그는 `run_log.md` 참조.",
     ])
 
-    results_path = "results.md"
+    results_path = os.path.join(_script_dir, "results.md")
     with open(results_path, "w", encoding="utf-8") as f:
         f.write(results_md)
     print(f"결과 저장 완료 → {results_path}")
