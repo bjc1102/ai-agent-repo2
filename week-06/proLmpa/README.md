@@ -33,7 +33,7 @@
 | 상태 | 저장 위치 | 유지 범위 | 내용 |
 |---|---|---|---|
 | 대화 히스토리 | `MemorySaver` (인메모리) | thread_id 단위 | 같은 thread_id로 연속 호출 시 이전 메시지 맥락 보존 |
-| 마지막 조회 지역·월 | `session_store.json` | thread_id 단위, 프로세스 간 영속 | `invoke_with_session()` 호출 시 다음 쿼리에 prefix로 주입 |
+| 마지막 조회 지역·월 | `session_store.json` | thread_id 단위, 프로세스 간 영속 | `invoke_with_session_stream()` 호출 시 다음 쿼리에 prefix로 주입 |
 | API 호출 실패 여부 | `_http_get_with_retry` 내부 | 단일 Tool 호출 범위 | 재시도 횟수·성공 여부를 Tool 반환 헤더에 포함, 하네스가 집계 |
 
 > `MemorySaver`는 프로세스 종료 시 초기화된다. 프로세스 간 대화 히스토리 영속이 필요하면 `SqliteSaver` 등으로 교체해야 한다.
@@ -45,7 +45,7 @@
 | `requests.RequestException` (네트워크·타임아웃) | Tool 실행 중 | `_http_get_with_retry`: 최대 2회 재시도 후에도 실패하면 오류 메시지 반환 | 재시도 소진 시 해당 Tool 호출 종료 |
 | HTTP 4xx / 5xx | Tool 실행 중 | `raise_for_status()` → `RequestException`으로 처리, 위와 동일 | 위와 동일 |
 | `GraphRecursionError` | LangGraph 실행 중 | 하네스가 포착 → "목표 미달성: 반복 한도 초과" 기록 | 에이전트 강제 종료 |
-| `total_steps >= step_limit` | 하네스 집계 후 | 에이전트 출력은 그대로 반환하되 목표 미달성으로 기록 | 현재 실행 종료, 추가 호출 없음 |
+| `total_steps >= step_limit` | 스트리밍 실행 중 (실시간) | `stream_with_limit()`이 step_count 도달 순간 스트리밍 중단 · `MemorySaver` 체크포인트 제거 · 목표 미달성으로 기록 | 현재 실행 즉시 중단, 추가 호출 없음 |
 | `ANTHROPIC_API_KEY` 누락 | 에이전트 초기화 시 | `AuthenticationError` 발생, 프로세스 종료 | 즉시 종료 |
 | 세션 파일 손상 (`session_store.json`) | `load_session()` 호출 시 | `json.JSONDecodeError` → `None` 반환, 세션 없이 계속 진행 | 멈추지 않음 |
 
@@ -70,7 +70,7 @@
 |---|---|---|
 | Tool 재시도 | `comparison/tools.py` | `_http_get_with_retry`: 최대 2회, 지수 백오프 1 s → 2 s |
 | 실패 시뮬레이션 | `comparison/tools.py` | `SIMULATE_API_FAIL_ONCE=1` 환경변수로 첫 번째 호출 강제 실패 |
-| 전체 실행 한도 | `comparison/run_scenarios.py` | `GLOBAL_STEP_LIMIT=15`: model + tool + retry 합산 초과 시 목표 미달성 기록 |
+| 전체 실행 한도 | `comparison/agent.py`, `comparison/run_scenarios.py` | `stream_with_limit()`: step_count >= step_limit 순간 스트리밍 즉시 차단 (실시간) · `GLOBAL_STEP_LIMIT=15` |
 
 ### 묶음 2 — 작업 맥락과 기억
 
@@ -78,7 +78,7 @@
 |---|---|---|
 | MemorySaver | `comparison/agent.py` | thread_id별 대화 맥락 유지 |
 | 세션 파일 | `comparison/session.py` | `session_store.json`: 마지막 조회 지역·월 저장 |
-| 세션 주입 | `comparison/agent.py` | `invoke_with_session()`: 세션 prefix를 쿼리 앞에 추가 |
+| 세션 주입 | `comparison/agent.py` | `invoke_with_session_stream()`: 세션 prefix 주입 + 스트리밍 실행 통합 |
 
 ---
 
@@ -88,8 +88,8 @@
 |---|---|---|---|---|---|---|
 | B-0 | 실행 통제 | 성동구 10월 매매 정상 조회 | API 직접 호출, 목표 달성 | 3/15 | 0 | 달성 |
 | B-1 | 실행 통제 | `SIMULATE_API_FAIL_ONCE=1`, 성동구 매매 | 재시도 1회 후 성공, 헤더에 `[재시도 1회 후 성공]`, total_steps+1 반영 | 4/15 | 1 | 달성 |
-| B-2 | 실행 통제 | `step_limit=4`, 복잡 쿼리 | 한도 초과 → 하네스가 미달성 기록 | 12/4 | 0 | 미달성 |
-| M-1 | 작업 맥락 | thread_A 1차: 마포구 10월 매매 → 2차: "전세도 보여줘" | 2차 쿼리에 세션 prefix 주입, region_code=11440 사용 | 3→6/15 | 0 | 달성 |
+| B-2 | 실행 통제 | `step_limit=4`, 복잡 쿼리 | 4스텝 도달 직후 즉시 차단 · 최종 응답 없음 · 미달성 기록 (기준선은 9/4로 완전 실행 후 사후 판정) | 5/4 | 0 | 미달성 |
+| M-1 | 작업 맥락 | thread_A 1차: 마포구 10월 매매 → 2차: "전세도 보여줘" | 2차 쿼리에 세션 prefix 주입, region_code=11440 사용 | 3/15 · 3/15 | 0 | 달성 |
 | M-2 | 작업 맥락 | thread_B: "전세도 보여줘" (세션 없음) | prefix 없음, 모델이 지역·월 정보 요구 | 1/15 | 0 | 미달성 |
 
 > B-2·M-2는 통제 시나리오로, 미달성 판정이 출력되는 것이 올바른 결과임.
@@ -110,7 +110,7 @@ week-06/proLmpa/
 │   └── baseline_log.md        # 자동 생성 (사람이 판정 필드 채움)
 ├── comparison/
 │   ├── __init__.py
-│   ├── agent.py               # MemorySaver 체크포인터, SYSTEM_PROMPT, invoke_with_session()
+│   ├── agent.py               # MemorySaver 체크포인터, SYSTEM_PROMPT, stream_with_limit(), clear_thread(), invoke_with_session_stream()
 │   ├── tools.py               # _http_get_with_retry (재시도 포함), 4개 Tool 함수
 │   ├── session.py             # 세션 영속화 (load/save/extract)
 │   ├── session_store.json     # thread_id별 마지막 조회 지역·월 (자동 생성)
