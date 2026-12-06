@@ -45,7 +45,7 @@
 | `requests.RequestException` (네트워크·타임아웃) | Tool 실행 중 | `_http_get_with_retry`: 최대 2회 재시도 후에도 실패하면 오류 메시지 반환 | 재시도 소진 시 해당 Tool 호출 종료 |
 | HTTP 4xx / 5xx | Tool 실행 중 | `raise_for_status()` → `RequestException`으로 처리, 위와 동일 | 위와 동일 |
 | `GraphRecursionError` | LangGraph 실행 중 | 하네스가 포착 → "목표 미달성: 반복 한도 초과" 기록 | 에이전트 강제 종료 |
-| `total_steps >= step_limit` | 스트리밍 실행 중 (실시간) | `stream_with_limit()`이 step_count 도달 순간 스트리밍 중단 · `MemorySaver` 체크포인트 제거 · 목표 미달성으로 기록 | 현재 실행 즉시 중단, 추가 호출 없음 |
+| `total_steps >= step_limit` | 스트리밍 실행 중 (실시간) | `stream_with_limit()`이 step_count 도달 순간 스트리밍 중단 · `MemorySaver` 체크포인트 제거 · `final_answer`가 없으면 차단 메시지로 대체 · 목표 미달성으로 기록 | 현재 실행 즉시 중단, 추가 호출 없음 |
 | `ANTHROPIC_API_KEY` 누락 | 에이전트 초기화 시 | `AuthenticationError` 발생, 프로세스 종료 | 즉시 종료 |
 | 세션 파일 손상 (`session_store.json`) | `load_session()` 호출 시 | `json.JSONDecodeError` → `None` 반환, 세션 없이 계속 진행 | 멈추지 않음 |
 
@@ -93,6 +93,7 @@
 | M-2 | 작업 맥락 | thread_B: "전세도 보여줘" (세션 없음) | prefix 없음, 모델이 지역·월 정보 요구 | 1/15 | 0 | 미달성 |
 
 > B-2·M-2는 통제 시나리오로, 미달성 판정이 출력되는 것이 올바른 결과임.
+> B-2 트레이드오프: 기준선(invoke)은 9/4 스텝으로 완전한 답변을 생성했으나 사후 미달성 기록. week-06(stream_with_limit)은 5/4에서 즉시 차단되어 최종 응답 없음. 실시간 차단은 과잉 실행을 막지만, 차단 시점에 따라 사용자에게 아무 답변도 전달되지 않는 트레이드오프가 있다.
 
 상세 로그는 `comparison/run_log.md`, 요약 표는 `comparison/results.md` 참조.
 
