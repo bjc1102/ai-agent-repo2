@@ -32,7 +32,7 @@ from langgraph.errors import GraphRecursionError
 
 load_dotenv()
 
-from agent import agent, invoke_with_session  # noqa: E402
+from agent import agent, invoke_with_session, stream_with_limit, invoke_with_session_stream, clear_thread  # noqa: E402
 
 TOOL_CALL_LIMIT = 5
 GLOBAL_STEP_LIMIT = 15  # model_calls + tool_calls + retries 합산 한도
@@ -177,6 +177,9 @@ def parse_run(messages: list, hit_limit: bool = False, step_limit: int = GLOBAL_
         stop_reason = f"목표 미달성: 전체 실행 한도 초과 ({total_steps}/{step_limit} 스텝)"
     else:
         stop_reason = "정상 완료 — 모델이 최종 응답 생성"
+
+    if not final_answer:
+        final_answer = "(한도 도달로 차단 — 모델이 추가 Tool 호출을 준비 중이었음)"
 
     return {
         "tool_calls": tool_calls,
@@ -324,22 +327,29 @@ def run_single(scenario: dict) -> tuple[list[dict], float]:
         # B-* 시나리오는 세션 연속성이 불필요하므로 실행마다 고유 ID를 부여한다.
         effective_thread_id = thread_id or f"harness_{scenario['id']}_{int(time.time())}"
 
+        hit_step_limit = False
         try:
             if thread_id:
                 # M-* 시나리오: 세션 주입 포함
-                result = invoke_with_session(query, thread_id=effective_thread_id)
+                messages, hit_step_limit = invoke_with_session_stream(
+                    query, thread_id=effective_thread_id, step_limit=step_limit
+                )
             else:
                 # B-* 시나리오: 세션 주입 없이 실행, thread_id만 configurable에 전달
-                result = agent.invoke(
+                messages, hit_step_limit = stream_with_limit(
                     {"messages": [{"role": "user", "content": query}]},
                     config={
                         "configurable": {"thread_id": effective_thread_id},
                         "recursion_limit": 2 * TOOL_CALL_LIMIT + 1,
                     },
+                    step_limit=step_limit,
                 )
-            messages = result["messages"]
         except GraphRecursionError:
             hit_limit = True
+
+        # 중단 시 MemorySaver 체크포인트 정리
+        if hit_step_limit:
+            clear_thread(effective_thread_id)
 
         elapsed = time.time() - start
 
@@ -375,9 +385,11 @@ def run_multistep(scenario: dict) -> tuple[list[dict], float]:
         hit_limit = False
         messages = []
 
+        hit_step_limit = False
         try:
-            result = invoke_with_session(query, thread_id=thread_id)
-            messages = result["messages"]
+            messages, hit_step_limit = invoke_with_session_stream(
+                query, thread_id=thread_id, step_limit=step_limit
+            )
         except GraphRecursionError:
             hit_limit = True
 
@@ -394,6 +406,11 @@ def run_multistep(scenario: dict) -> tuple[list[dict], float]:
         # 2단계 이상이고 이전 세션이 있었으면 MemorySaver + 세션 prefix 중첩 효과 플래그
         run["has_session_overlap"] = (i > 0 and session_before is not None)
         runs.append(run)
+
+        # 한도 초과 시 체크포인트 정리 후 다음 단계 실행 안 함
+        if hit_step_limit:
+            clear_thread(thread_id)
+            break
 
     return runs, total_elapsed
 

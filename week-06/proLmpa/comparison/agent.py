@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 
 # comparison/ 디렉터리를 sys.path에 추가 → tools/session을 패키지 임포트 시에도 탐색 가능
@@ -6,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
+from langchain_core.messages import AIMessage, ToolMessage
 from langgraph.checkpoint.memory import MemorySaver
 
 from tools import (
@@ -96,6 +98,98 @@ def invoke_with_session(query: str, thread_id: str) -> dict:
         save_session(thread_id, region_code, year_month)
 
     return result
+
+
+def _msg_text(content) -> str:
+    """AIMessage.content가 str 또는 list일 수 있어 텍스트를 추출합니다."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, dict) and block.get("type") == "text":
+                parts.append(block.get("text", ""))
+            elif isinstance(block, str):
+                parts.append(block)
+        return "\n".join(parts)
+    return str(content)
+
+
+def stream_with_limit(
+    input_dict: dict,
+    config: dict,
+    step_limit: int,
+) -> tuple[list, bool]:
+    """agent.stream()을 step 단위로 소비하다가 step_count >= step_limit이면 즉시 중단.
+
+    반환: (messages, hit_step_limit)
+    - messages: 중단 시점까지 수집된 메시지 목록
+    - hit_step_limit: True이면 step_limit 도달로 중단됨
+    """
+    all_messages: list = []
+    step_count = 0
+
+    for chunk in agent.stream(input_dict, config=config, stream_mode="updates"):
+        for _node, update in chunk.items():
+            for msg in update.get("messages", []):
+                all_messages.append(msg)
+                if isinstance(msg, AIMessage):
+                    step_count += 1
+                elif isinstance(msg, ToolMessage):
+                    step_count += 1
+                    m = re.search(r"\[재시도 (\d+)회", _msg_text(msg.content))
+                    if m:
+                        step_count += int(m.group(1))
+
+        if step_count >= step_limit:
+            return all_messages, True
+
+    return all_messages, False
+
+
+def clear_thread(thread_id: str) -> None:
+    """MemorySaver에서 thread_id의 체크포인트를 제거한다.
+
+    stream_with_limit()으로 중단된 경우 불완전한 체크포인트가 남으므로
+    다음 실행 전에 반드시 호출해야 한다.
+    """
+    memory.storage.pop(thread_id, None)
+
+
+def invoke_with_session_stream(
+    query: str,
+    thread_id: str,
+    step_limit: int,
+) -> tuple[list, bool]:
+    """세션 주입 + 스트리밍 실행. step_limit 도달 시 즉시 중단.
+
+    반환: (messages, hit_step_limit)
+    """
+    from session import load_session, save_session, extract_session_from_messages
+
+    session = load_session(thread_id)
+    if session:
+        prefix = (
+            f"[이전 세션 — 지역: {session['region_name']}({session['region_code']}), "
+            f"월: {session['year_month']}]\n"
+        )
+        query = prefix + query
+
+    config = {
+        "configurable": {"thread_id": thread_id},
+        "recursion_limit": 2 * TOOL_CALL_LIMIT + 1,
+    }
+    messages, hit_step_limit = stream_with_limit(
+        {"messages": [{"role": "user", "content": query}]},
+        config=config,
+        step_limit=step_limit,
+    )
+
+    region_code, year_month = extract_session_from_messages(messages)
+    if region_code:
+        save_session(thread_id, region_code, year_month)
+
+    return messages, hit_step_limit
 
 
 if __name__ == "__main__":
