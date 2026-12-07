@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-11-28T21:40:31.015947+09:00",
+  "request": "2026년 11월 2~6일 일반청약 일정만 보여줘.",
+  "model": "gpt-6-luna",
+  "max_turns": 12,
+  "model_calls": 2,
+  "elapsed_seconds": 5.462,
+  "events": [
+    {
+      "event": "tool_call",
+      "turn": 1,
+      "call_id": "call_b74bd92722c74c669f289ce05363b233",
+      "name": "find_subscription_candidates",
+      "arguments": "{\"start\":\"2026-11-02\",\"end\":\"2026-11-06\"}"
+    },
+    {
+      "event": "tool_result",
+      "turn": 1,
+      "call_id": "call_b74bd92722c74c669f289ce05363b233",
+      "name": "find_subscription_candidates",
+      "result": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "candidates": [
+          {
+            "company": "동원파츠",
+            "stock_code": "0162D0",
+            "opens_on": "2026-11-02",
+            "closes_on": "2026-11-03",
+            "filing": {
+              "receipt_no": "20261030000113",
+              "report_name": "증권신고서(지분증권) · 증권발행조건확정",
+              "filed_on": "2026-10-30"
+            }
+          },
+          {
+            "company": "바로팜",
+            "stock_code": "0153R0",
+            "opens_on": "2026-11-02",
+            "closes_on": "2026-11-03",
+            "filing": {
+              "receipt_no": "20261030000396",
+              "report_name": "증권신고서(지분증권) · 증권발행조건확정",
+              "filed_on": "2026-10-30"
+            }
+          },
+          {
+            "company": "넥스아이",
+            "stock_code": "493410",
+            "opens_on": "2026-11-03",
+            "closes_on": "2026-11-04",
+            "filing": {
+              "receipt_no": "20261030000467",
+              "report_name": "증권신고서(지분증권) · 증권발행조건확정",
+              "filed_on": "2026-10-30"
+            }
+          },
+          {
+            "company": "영광와이케이엠씨",
+            "stock_code": "345290",
+            "opens_on": "2026-11-04",
+            "closes_on": "2026-11-05",
+            "filing": null
+          },
+          {
+            "company": "옵토닉스",
+            "stock_code": "493260",
+            "opens_on": "2026-11-05",
+            "closes_on": "2026-11-06",
+            "filing": null
+          },
+          {
+            "company": "에이엘로봇",
+            "stock_code": "471800",
+            "opens_on": "2026-11-06",
+            "closes_on": "2026-11-09",
+            "filing": null
+          }
+        ],
+        "analysis_companies": [
+          "동원파츠",
+          "바로팜",
+          "넥스아이"
+        ],
+        "issues": []
+      }
+    }
+  ],
+  "final_answer": "**일반청약 일정 (2026년 11월 2~6일)**\n\n| 종목 | 청약 기간 |\n|---|---|\n| 동원파츠 | 11월 2~3일 |\n| 바로팜 | 11월 2~3일 |\n| 넥스아이 | 11월 3~4일 |\n| 영광와이케이엠씨 | 11월 4~5일 |\n| 옵토닉스 | 11월 5~6일 |\n| 에이엘로봇 | 11월 6~9일 |\n\n상세 분석 대상: 동원파츠, 바로팜, 넥스아이. 영광와이케이엠씨·옵토닉스·에이엘로봇은 공시가 없어 PDF 미확보입니다.",
+  "stop_reason": "모델이 최종 답변을 반환했습니다."
+}
