@@ -293,8 +293,8 @@ def main():
         "",
         f"- 생성 시각: {timestamp}",
         "- 비교 기준: baseline (재시도·세션·메모리 없음) vs week-06 (재시도 + 세션 + MemorySaver)",
-        f"- 기준선 로그: {BASELINE_LOG}",
-        f"- week-06 로그: {WEEK06_LOG}",
+        "- 기준선 로그: baseline/baseline_log.md",
+        "- week-06 로그: comparison/run_log.md",
     ]
 
     if missing:

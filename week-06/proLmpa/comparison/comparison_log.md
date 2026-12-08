@@ -2,8 +2,8 @@
 
 - 생성 시각: 2026-12-06 11:48:13
 - 비교 기준: baseline (재시도·세션·메모리 없음) vs week-06 (재시도 + 세션 + MemorySaver)
-- 기준선 로그: C:\Users\user\OneDrive\바탕 화면\ai-agent-repo2\week-06\proLmpa\baseline\baseline_log.md
-- week-06 로그: C:\Users\user\OneDrive\바탕 화면\ai-agent-repo2\week-06\proLmpa\comparison\run_log.md
+- 기준선 로그: baseline/baseline_log.md
+- week-06 로그: comparison/run_log.md
 
 ---
 
