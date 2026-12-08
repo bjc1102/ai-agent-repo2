@@ -120,7 +120,10 @@ def stream_with_limit(
     config: dict,
     step_limit: int,
 ) -> tuple[list, bool]:
-    """agent.stream()을 step 단위로 소비하다가 step_count >= step_limit이면 즉시 중단.
+    """agent.stream()을 step 단위로 소비하다가 한도 초과 직전에 중단.
+
+    AIMessage에 tool_calls가 있고 step_count + pending_tools > step_limit이면
+    tools 노드가 실행되기 전에 즉시 중단한다 (pre-call blocking).
 
     반환: (messages, hit_step_limit)
     - messages: 중단 시점까지 수집된 메시지 목록
@@ -135,6 +138,10 @@ def stream_with_limit(
                 all_messages.append(msg)
                 if isinstance(msg, AIMessage):
                     step_count += 1
+                    # pre-call blocking: tool 실행 전에 한도 검사
+                    pending = len(getattr(msg, "tool_calls", None) or [])
+                    if pending > 0 and step_count + pending >= step_limit:
+                        return all_messages, True
                 elif isinstance(msg, ToolMessage):
                     step_count += 1
                     m = re.search(r"\[재시도 (\d+)회", _msg_text(msg.content))

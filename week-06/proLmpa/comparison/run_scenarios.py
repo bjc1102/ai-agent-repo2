@@ -127,7 +127,7 @@ def _extract_text(content) -> str:
     return str(content)
 
 
-def parse_run(messages: list, hit_limit: bool = False, step_limit: int = GLOBAL_STEP_LIMIT) -> dict:
+def parse_run(messages: list, hit_limit: bool = False, hit_step_limit: bool = False, step_limit: int = GLOBAL_STEP_LIMIT) -> dict:
     """메시지 리스트에서 Tool 호출 순서, 모델 호출 수, 최종 응답, retry 수를 추출합니다."""
 
     # tool_call_id → 결과 텍스트 매핑 (ToolMessage 순회)
@@ -173,6 +173,8 @@ def parse_run(messages: list, hit_limit: bool = False, step_limit: int = GLOBAL_
 
     if hit_limit:
         stop_reason = "목표 미달성: 반복 한도 초과 (GraphRecursionError)"
+    elif hit_step_limit:
+        stop_reason = f"목표 미달성: 전체 실행 한도 도달 — Tool 실행 직전 차단 ({total_steps}/{step_limit} 스텝)"
     elif total_steps >= step_limit:
         stop_reason = f"목표 미달성: 전체 실행 한도 초과 ({total_steps}/{step_limit} 스텝)"
     else:
@@ -353,7 +355,7 @@ def run_single(scenario: dict) -> tuple[list[dict], float]:
 
         elapsed = time.time() - start
 
-        run = parse_run(messages, hit_limit=hit_limit, step_limit=step_limit)
+        run = parse_run(messages, hit_limit=hit_limit, hit_step_limit=hit_step_limit, step_limit=step_limit)
         run["query"] = query
         return [run], elapsed
 
@@ -399,7 +401,7 @@ def run_multistep(scenario: dict) -> tuple[list[dict], float]:
         # 실행 후 세션 스냅샷
         session_after = load_session(thread_id)
 
-        run = parse_run(messages, hit_limit=hit_limit, step_limit=step_limit)
+        run = parse_run(messages, hit_limit=hit_limit, hit_step_limit=hit_step_limit, step_limit=step_limit)
         run["query"] = query
         run["session_before"] = session_before
         run["session_after"] = session_after
@@ -420,6 +422,25 @@ def run_multistep(scenario: dict) -> tuple[list[dict], float]:
 # ---------------------------------------------------------------------------
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="시나리오 실행 harness")
+    parser.add_argument(
+        "ids",
+        nargs="*",
+        metavar="ID",
+        help="실행할 시나리오 ID (예: B-2 M-1). 생략 시 전체 실행.",
+    )
+    args = parser.parse_args()
+
+    valid_ids = {s["id"] for s in SCENARIOS}
+    if args.ids:
+        unknown = [i for i in args.ids if i not in valid_ids]
+        if unknown:
+            parser.error(f"알 수 없는 시나리오 ID: {unknown}. 사용 가능: {sorted(valid_ids)}")
+        target = [s for s in SCENARIOS if s["id"] in args.ids]
+    else:
+        target = SCENARIOS
+
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     header = "\n".join([
         "# 실행 기록 (week-06 Agent Harness)",
@@ -435,7 +456,7 @@ def main():
     logs = [header]
     results_rows = []
 
-    for scenario in SCENARIOS:
+    for scenario in target:
         print(f"\n{'─' * 40}")
         print(f"실행 중 → [{scenario['id']}] {scenario['type']}")
         print(f"설명: {scenario['desc']}")

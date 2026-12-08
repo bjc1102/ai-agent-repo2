@@ -32,7 +32,16 @@ def _http_get_with_retry(url, params, max_retries=MAX_TOOL_RETRIES, base_delay=1
             elapsed_sec = time.time() - t0
             resp.raise_for_status()
             return resp, attempt, call_time_str, elapsed_sec
+        except requests.HTTPError as e:
+            # 4xx 클라이언트 오류: 재시도해도 무의미하므로 즉시 실패
+            if e.response is not None and 400 <= e.response.status_code < 500:
+                raise
+            # 5xx 서버 오류: 일시적 오류로 간주해 재시도
+            if attempt == max_retries:
+                raise
+            time.sleep(base_delay * (2 ** attempt))
         except requests.RequestException as e:
+            # 타임아웃·연결 오류: 일시적 오류로 간주해 재시도
             if attempt == max_retries:
                 raise
             time.sleep(base_delay * (2 ** attempt))
