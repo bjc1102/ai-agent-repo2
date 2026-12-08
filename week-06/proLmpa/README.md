@@ -12,7 +12,7 @@
 | 실행 통제 | OpenAI Agents SDK에서 `needs_approval=True`로 설정된 도구 호출은 실행이 중단되며, `RunState.approve()`/`reject()`로 승인·거절한 뒤 재개할 수 있다. `max_turns`로 최대 턴 수를 제한하고, 초과 시 `MaxTurnsExceeded`가 발생한다. | 모델이 의도를 넘어 실행하거나 실패한 행동을 끝없이 반복할 수 있다. 되돌릴 수 없는 행동(배포·결제·삭제)은 사후 복구보다 사전 통제가 중요하다. [OpenAI Agents SDK Human-in-the-loop](https://openai.github.io/openai-agents-python/human_in_the_loop/) |
 | 관찰과 검증 | OpenAI Codex의 OTel 기반 로그는 `codex.tool_decision` 이벤트로 도구 이름·승인 여부·결정 경로를 기록한다. Anthropic은 `claude-progress.txt`와 초기 git commit으로 장기 작업의 상태를 남기도록 권장한다. | 최종 답변만으로는 에이전트가 실제로 무엇을 했는지, 통제가 어떤 경로로 적용됐는지 알기 어렵다. 관찰은 기록이고 검증은 요구사항 충족 판단이며, 검증 실패가 다음 행동을 바꾸면 "통제의 근거"가 된다. |
 
-**남은 질문** MemorySaver가 이전 대화 히스토리를 보존하고 세션 파일도 같은 지역·월을 주입한다면, 두 맥락이 충돌할 때 어느 쪽을 우선해야 할까? 모델이 MemorySaver 히스토리에서 파악한 지역과 세션 prefix의 지역이 다를 때, 어느 쪽이 실제 사용자 의도에 가까운가?
+**설계 한계** 같은 실행 안에서 MemorySaver(인메모리 체크포인터)와 `session_store.json`(파일 기반 prefix 주입)이 동시에 작동하면 두 맥락 소스가 겹친다. 세션 prefix는 사용자 메시지 앞에 명시적으로 삽입되므로 모델이 MemorySaver 히스토리보다 우선 참조하는 경향이 있지만, 충돌 시 어느 쪽이 실제 의도에 가까운지는 단정할 수 없다. 대화 히스토리와 장기 상태를 분리하려면 `SqliteSaver` 등 영속 체크포인터 하나로 통합하거나 역할을 명확히 나누는 것이 더 깔끔하다.
 
 ---
 
@@ -32,8 +32,8 @@
 
 | 상태 | 저장 위치 | 유지 범위 | 내용 |
 |---|---|---|---|
-| 대화 히스토리 | `MemorySaver` (인메모리) | thread_id 단위 | 같은 thread_id로 연속 호출 시 이전 메시지 맥락 보존 |
-| 마지막 조회 지역·월 | `session_store.json` | thread_id 단위, 프로세스 간 영속 | `invoke_with_session_stream()` 호출 시 다음 쿼리에 prefix로 주입 |
+| 대화 히스토리 | `MemorySaver` (인메모리) | thread_id 단위, 프로세스 종료 시 초기화 | 같은 thread_id로 연속 호출 시 이전 메시지 맥락 보존 |
+| 마지막 조회 지역·월 | `session_store.json` | thread_id 단위, 프로세스 간 영속 | `invoke_with_session_stream()` 호출 시 다음 쿼리에 prefix로 주입; `run_scenarios.py` 실행 시 자동 초기화 |
 | API 호출 실패 여부 | `_http_get_with_retry` 내부 | 단일 Tool 호출 범위 | 재시도 횟수·성공 여부를 Tool 반환 헤더에 포함, 하네스가 집계 |
 
 > `MemorySaver`는 프로세스 종료 시 초기화된다. 프로세스 간 대화 히스토리 영속이 필요하면 `SqliteSaver` 등으로 교체해야 한다.
@@ -43,7 +43,8 @@
 | 오류 / 조건 | 발생 시점 | 처리 방식 | 멈춤 여부 |
 |---|---|---|---|
 | `requests.RequestException` (네트워크·타임아웃) | Tool 실행 중 | `_http_get_with_retry`: 최대 2회 재시도 후에도 실패하면 오류 메시지 반환 | 재시도 소진 시 해당 Tool 호출 종료 |
-| HTTP 4xx / 5xx | Tool 실행 중 | `raise_for_status()` → `RequestException`으로 처리, 위와 동일 | 위와 동일 |
+| HTTP 4xx | Tool 실행 중 | `raise_for_status()` → `HTTPError` · 클라이언트 오류는 재시도 없이 즉시 실패 | 해당 Tool 호출 종료 |
+| HTTP 5xx | Tool 실행 중 | `raise_for_status()` → `HTTPError` · 서버 오류는 일시적 오류로 간주, 위와 동일하게 재시도 | 재시도 소진 시 해당 Tool 호출 종료 |
 | `GraphRecursionError` | LangGraph 실행 중 | 하네스가 포착 → "목표 미달성: 반복 한도 초과" 기록 | 에이전트 강제 종료 |
 | `total_steps >= step_limit` | 스트리밍 실행 중 (실시간) | `stream_with_limit()`이 step_count 도달 순간 스트리밍 중단 · `MemorySaver` 체크포인트 제거 · `final_answer`가 없으면 차단 메시지로 대체 · 목표 미달성으로 기록 | 현재 실행 즉시 중단, 추가 호출 없음 |
 | `ANTHROPIC_API_KEY` 누락 | 에이전트 초기화 시 | `AuthenticationError` 발생, 프로세스 종료 | 즉시 종료 |
@@ -68,7 +69,7 @@
 
 | 기능 | 구현 위치 | 내용 |
 |---|---|---|
-| Tool 재시도 | `comparison/tools.py` | `_http_get_with_retry`: 최대 2회, 지수 백오프 1 s → 2 s |
+| Tool 재시도 | `comparison/tools.py` | `_http_get_with_retry`: 4xx 즉시 실패, 5xx·타임아웃·연결 오류는 최대 2회 재시도, 지수 백오프 1 s → 2 s |
 | 실패 시뮬레이션 | `comparison/tools.py` | `SIMULATE_API_FAIL_ONCE=1` 환경변수로 첫 번째 호출 강제 실패 |
 | 전체 실행 한도 | `comparison/agent.py`, `comparison/run_scenarios.py` | `stream_with_limit()`: step_count >= step_limit 순간 스트리밍 즉시 차단 (실시간) · `GLOBAL_STEP_LIMIT=15` |
 
@@ -154,6 +155,10 @@ cp .env.example .env        # 이후 .env에 실제 키 입력
 # 1. week-06 에이전트 실행 — comparison/run_log.md + comparison/results.md 생성
 python comparison/run_scenarios.py
 
+# 특정 시나리오만 실행 (session_store.json은 항상 초기화됨)
+python comparison/run_scenarios.py B-2
+python comparison/run_scenarios.py B-1 M-1
+
 # 2. 기준선(week-05 스타일) 실행 — baseline/baseline_log.md 생성
 python baseline/run_baseline.py
 
@@ -161,5 +166,5 @@ python baseline/run_baseline.py
 python comparison/run_comparison.py
 
 # API 재시도 시뮬레이션 테스트 (week-06)
-SIMULATE_API_FAIL_ONCE=1 python comparison/run_scenarios.py
+SIMULATE_API_FAIL_ONCE=1 python comparison/run_scenarios.py B-1
 ```

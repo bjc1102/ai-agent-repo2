@@ -441,6 +441,11 @@ def main():
     else:
         target = SCENARIOS
 
+    # 세션 파일 초기화 — 이전 실행 상태가 비교 결과에 영향을 주지 않도록
+    _session_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "session_store.json")
+    with open(_session_path, "w", encoding="utf-8") as _f:
+        _f.write("{}")
+
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     header = "\n".join([
         "# 실행 기록 (week-06 Agent Harness)",
