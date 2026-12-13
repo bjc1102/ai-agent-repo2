@@ -16,6 +16,11 @@ from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.checkpoint.memory import MemorySaver
 
+try:
+    from opentelemetry.trace import StatusCode as _OTStatusCode
+except ImportError:
+    _OTStatusCode = None
+
 from tools import (
     get_statistics_data,
     list_statistics_tables,
@@ -32,8 +37,8 @@ MODEL_NAME = os.environ.get("AGENT_MODEL", "anthropic:claude-sonnet-4-6")
 TOOL_CALL_LIMIT = 5
 GLOBAL_STEP_LIMIT = 20
 
-# 기법 3: Prompt Caching
-_USE_CACHE = os.environ.get("USE_PROMPT_CACHE", "0") == "1"
+# 기법 3-b: Tool 정의 캐싱
+_USE_TOOL_CACHE = os.environ.get("USE_TOOL_CACHE", "0") == "1"
 # 기법 4: ToolMessage 히스토리 트리밍
 _TRIM_HISTORY = os.environ.get("TRIM_TOOL_HISTORY", "0") == "1"
 
@@ -52,7 +57,24 @@ except ImportError:
     _HAS_CREATE_REACT_AGENT = False
 
 
+if _USE_TOOL_CACHE:
+    from langchain_anthropic import ChatAnthropic as _ChatAnthropic
+
+    class _ToolCachingChatAnthropic(_ChatAnthropic):
+        """bind_tools() 반환 결과의 마지막 tool에 cache_control을 삽입한다."""
+
+        def bind_tools(self, tools, **kwargs):
+            result = super().bind_tools(tools, **kwargs)
+            if hasattr(result, "kwargs") and result.kwargs.get("tools"):
+                result.kwargs["tools"][-1]["cache_control"] = {"type": "ephemeral"}
+            return result
+
+
 def _build_agent(model, tools, system_prompt, checkpointer, pre_model_hook=None):
+    if _USE_TOOL_CACHE:
+        model_name = model.replace("anthropic:", "") if isinstance(model, str) else model
+        model = _ToolCachingChatAnthropic(model=model_name)
+
     # pre_model_hook requires langgraph's create_react_agent
     if pre_model_hook is not None and _HAS_CREATE_REACT_AGENT:
         return _create_react_agent(
@@ -116,15 +138,7 @@ def _trim_tool_history_hook(state: dict) -> dict:
     return {"llm_input_messages": trimmed}
 
 
-# 기법 3: 캐시 적용 여부에 따라 프롬프트 입력 형식 분기
-if _USE_CACHE:
-    _prompt_input = SystemMessage(content=[{
-        "type": "text",
-        "text": SYSTEM_PROMPT,
-        "cache_control": {"type": "ephemeral"},
-    }])
-else:
-    _prompt_input = SYSTEM_PROMPT
+_prompt_input = SYSTEM_PROMPT
 
 _agent = _build_agent(
     model=MODEL_NAME,
@@ -229,9 +243,19 @@ def run_scenario(
 
     with span_ctx as root_span:
         if root_span and hasattr(root_span, "set_attribute"):
+            root_span.set_attribute("openinference.span.kind", "CHAIN")
             root_span.set_attribute("scenario.id", scenario["id"])
-            root_span.set_attribute("model", MODEL_NAME)
+            root_span.set_attribute("llm.model_name", MODEL_NAME)
             root_span.set_attribute("step_limit", GLOBAL_STEP_LIMIT)
+            first_step = scenario["steps"][0] if scenario.get("steps") else {}
+            root_span.set_attribute(
+                "input.value",
+                first_step.get("query", scenario.get("desc", scenario["id"])),
+            )
+            root_span.set_attribute(
+                "user.id",
+                first_step.get("thread_id", f"scenario_{scenario['id']}"),
+            )
 
         runs = []
         for step in scenario["steps"]:
@@ -298,6 +322,17 @@ def run_scenario(
                 "session_before": session,
                 "session_after": session_after,
             })
+
+        if root_span and hasattr(root_span, "set_attribute") and runs:
+            final_text = ""
+            for msg in reversed(runs[-1]["messages"]):
+                if isinstance(msg, AIMessage):
+                    final_text = _msg_text(msg)
+                    if final_text:
+                        break
+            root_span.set_attribute("output.value", final_text[:2000])
+        if root_span and _OTStatusCode and hasattr(root_span, "set_status"):
+            root_span.set_status(_OTStatusCode.OK)
 
         return {"id": scenario["id"], "runs": runs}
 

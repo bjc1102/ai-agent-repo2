@@ -108,7 +108,7 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 | LLM 호출 (입출력 토큰, 모델명, 지연시간) | `LangChainInstrumentor` 자동 수집 |
 | Tool 호출 (이름, 인자, 결과) | `LangChainInstrumentor` 자동 수집 |
 | 세션 주입 (`session_injection` Span) | `agent.py` 커스텀 Span |
-| 시나리오 실행 단위 (`run_scenario` Span) | `agent.py` 커스텀 Span |
+| 시나리오 실행 단위 (`run_scenario` Span) | `agent.py` 커스텀 Span (`openinference.span.kind`, `input.value`, `output.value`, `llm.model_name`, `user.id`, span status 포함) |
 | 스트림 종료 판정 (`stream_with_limit`) | `agent.py` 커스텀 Span |
 | 세션 저장 (`session_save`) | `agent.py` 커스텀 Span |
 
@@ -132,11 +132,12 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 - **내용**: 매매 조회 결과에서 `거래유형`·`매도→매수 당사자` 필드 제거, 전세 조회 결과에서 `거래유형` 제거
 - **근거**: 거래 당사자 정보는 모델의 가격 분석에 사용되지 않음
 
-#### 기법 3 — Prompt Caching (`USE_PROMPT_CACHE=1`)
+#### 기법 3 — Tool 정의 캐싱 (`USE_TOOL_CACHE=1`)
 
-- **코드 위치**: `agent.py` `_USE_CACHE` 플래그 → `SystemMessage(content=[{..., "cache_control": {"type": "ephemeral"}}])`
-- **내용**: 시스템 프롬프트를 Anthropic 캐시 블록으로 감쌈
-- **실제 효과**: 기법 1 적용 후 시스템 프롬프트가 Haiku 최소 캐시 임계값(2,048 토큰) 미만이 되어 이번 실행에서는 캐시 히트 발생하지 않음 (`cache_read_input_tokens=0`)
+- **코드 위치**: `agent.py` `_USE_TOOL_CACHE` 플래그 → `_ToolCachingChatAnthropic.bind_tools()` 오버라이드 — Anthropic API 포맷으로 변환된 tool 목록의 마지막 항목에 `cache_control: {"type": "ephemeral"}` 삽입
+- **내용**: `ChatAnthropic`을 서브클래싱해 `create_react_agent` 내부에서 호출되는 `bind_tools()`를 가로챈다. Tool 정의 블록은 압축과 무관하게 고정 크기를 유지하므로 기법 1과 충돌 없음. 시스템 프롬프트는 일반 문자열로 직접 전달 (`SystemMessage` cache_control 블록 불필요)
+- **모델 변경**: `claude-haiku-4-5`의 캐싱 최소 임계값은 4,096 토큰이나 tool 정의 합계가 약 3,772 토큰으로 미달 → `claude-haiku-5-5`(최소 512 토큰)로 교체
+- **실제 효과**: B-0 1번째 호출 `캐시쓰기=1887`, 2번째 호출 `캐시읽기=1887`. 이후 B-1·M-1 모든 LLM 호출(10회)에서 `캐시읽기=1887`씩 적중, 추가 캐시 쓰기 비용 없음
 - **단가**: 캐시 쓰기 $1.00/MTok, 캐시 읽기 $0.08/MTok (추정치)
 
 #### 기법 4 — ToolMessage 히스토리 트리밍 (`TRIM_TOOL_HISTORY=1`)
@@ -163,7 +164,7 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 |------|------|--------------|-----------|
 | 기준선 | claude-sonnet-4-6 | 100 | 없음 |
 | 최적화1 | claude-haiku-4-5 | 20 | 없음 |
-| 최적화2 | claude-haiku-4-5 | 20 | 기법 1~4 모두 적용 |
+| 최적화2 | claude-haiku-5-5 | 20 | 기법 1~4 모두 적용 |
 
 단가 (추정치):
 - Sonnet: 입력 $3.0/MTok, 출력 $15.0/MTok
@@ -174,11 +175,13 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 
 | 지표 | 기준선(Sonnet+100) | 최적화1(Haiku+20) | 최적화2(+4기법) |
 |------|-------------------|------------------|----------------|
-| 입력 토큰 합계 | 87,548 | 54,422 | 43,093 |
-| 출력 토큰 합계 | 7,235 | 4,619 | 4,139 |
-| 추정 비용 합계 (USD) | $0.371169 | $0.062014 | $0.051030 |
-| 기준선 대비 절감 | — | -83.3% | -86.3% |
-| 최적화1 대비 절감 | — | — | -17.7% |
+| 입력 토큰 합계 (비캐시) | 87,548 | 54,422 | 15,969 |
+| 캐시 쓰기 토큰 | — | — | 1,887 |
+| 캐시 읽기 토큰 | — | — | 13,209 |
+| 출력 토큰 합계 | 7,235 | 4,619 | 8,640 |
+| 추정 비용 합계 (USD) | $0.371169 | $0.062014 | $0.050278 |
+| 기준선 대비 절감 | — | -83.3% | -86.5% |
+| 최적화1 대비 절감 | — | — | -18.9% |
 
 **목표 달성**: 3개 시나리오(B-0, B-1, M-1) 모두 `step_limit` 미도달, 목표 달성 Y
 
@@ -188,8 +191,8 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 ### 주요 관찰
 
 - **M-1 (멀티스텝)**: 기법 4 히스토리 트리밍으로 step2 입력 토큰이 optimized1 대비 약 8,000토큰 감소. 최적화1→2 비용 -31.2%, 실행 시간 -30.6%
-- **B-0/B-1 (단일스텝)**: 입력 토큰은 약 1,400개 감소했으나 출력 토큰이 optimized1 대비 42~53% 증가해 비용이 소폭 상승(+1.6~+2.6%). 같은 Haiku 모델이라도 실행마다 출력 길이 편차가 존재함
-- **캐시 미적중**: 기법 1 적용으로 시스템 프롬프트가 Haiku 최소 캐시 임계값(2,048 토큰) 미만이 되어 캐시 효과 없음. 더 긴 시스템 프롬프트를 사용하는 환경에서는 멀티스텝 시나리오에서 캐시 읽기 절감 효과가 발생할 수 있음
+- **B-0/B-1 (단일스텝)**: 비캐시 입력 토큰이 optimized1(~22,800) 대비 약 85% 감소(~3,130). 출력 토큰은 claude-haiku-5-5가 더 장황해 optimized1 대비 증가했으나, 캐시 읽기 절감으로 비용은 유사 수준 유지
+- **Tool 정의 캐싱 적중**: `claude-haiku-5-5`(최소 512 토큰) 채택으로 tool 정의 1,887 토큰이 캐시에 기록됨. B-0 이후 모든 LLM 호출(10회)에서 캐시 읽기 적중 — 총 캐시읽기 13,209 토큰, 캐시쓰기 1,887 토큰. `claude-haiku-4-5`는 최소 임계값이 4,096 토큰이라 tool 정의(3,772 토큰)로는 캐시 발동 불가였음
 
 ---
 
@@ -211,7 +214,7 @@ MOLIT_API_KEY=...        # 국토교통부 실거래가 API 키
 ### Phoenix 관측 서버 실행 (선택)
 
 ```bash
-python -m phoenix.server.main
+phoenix serve
 # → http://localhost:6006 에서 Trace 확인
 ```
 
@@ -246,7 +249,7 @@ PYTHONIOENCODING=utf-8 python run_optimized2.py
 | `AGENT_MODEL` | `anthropic:claude-sonnet-4-6` | 사용할 모델 |
 | `MAX_TOOL_ROWS` | `100` | Tool 응답 최대 행 수 |
 | `TRIM_FIELDS` | `0` | `1` 설정 시 Tool 출력 비필수 필드 제거 |
-| `USE_PROMPT_CACHE` | `0` | `1` 설정 시 시스템 프롬프트 캐시 활성화 |
+| `USE_TOOL_CACHE` | `0` | `1` 설정 시 Tool 정의 캐시 활성화 (`_ToolCachingChatAnthropic` 사용) |
 | `TRIM_TOOL_HISTORY` | `0` | `1` 설정 시 이전 턴 ToolMessage LLM 입력 제외 |
 | `SIMULATE_API_FAIL_ONCE` | `0` | `1` 설정 시 첫 번째 API 호출 강제 실패 (B-1 시나리오용) |
 

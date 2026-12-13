@@ -2,9 +2,9 @@
 run_optimized2.py — 추가 비용 최적화 4기법 적용 실행.
 
 환경:
-  AGENT_MODEL=anthropic:claude-haiku-4-5
+  AGENT_MODEL=anthropic:claude-haiku-5-5
   MAX_TOOL_ROWS=20
-  USE_PROMPT_CACHE=1
+  USE_TOOL_CACHE=1
   TRIM_FIELDS=1
   TRIM_TOOL_HISTORY=1
 
@@ -19,9 +19,9 @@ from datetime import datetime
 from pathlib import Path
 
 # 4기법 모두 활성화 (임포트 전에 설정)
-os.environ["AGENT_MODEL"] = "anthropic:claude-haiku-4-5"
+os.environ["AGENT_MODEL"] = "anthropic:claude-haiku-5-5"
 os.environ["MAX_TOOL_ROWS"] = "20"
-os.environ["USE_PROMPT_CACHE"] = "1"
+os.environ["USE_TOOL_CACHE"] = "1"
 os.environ["TRIM_FIELDS"] = "1"
 os.environ["TRIM_TOOL_HISTORY"] = "1"
 
@@ -52,7 +52,7 @@ from agent import run_scenario
 from scenarios import SCENARIOS
 
 LABEL = "optimized2"
-MODEL_LABEL = os.environ.get("AGENT_MODEL", "anthropic:claude-haiku-4-5")
+MODEL_LABEL = os.environ.get("AGENT_MODEL", "anthropic:claude-haiku-5-5")
 MAX_ROWS = int(os.environ.get("MAX_TOOL_ROWS", "20"))
 
 # Haiku 단가 (캐시 포함, 추정치)
@@ -116,7 +116,7 @@ def format_run_log(scenario: dict, runs: list, elapsed: float) -> str:
     lines.append("=" * 72)
     lines.append(f"시나리오 {scenario['id']} | {scenario['bundle']} | {scenario['type']}")
     lines.append(f"[설명] {scenario['desc']}")
-    lines.append(f"[모델] {MODEL_LABEL}  [MAX_TOOL_ROWS] {MAX_ROWS}  [캐시/필드트림/히스토리트림] ON")
+    lines.append(f"[모델] {MODEL_LABEL}  [MAX_TOOL_ROWS] {MAX_ROWS}  [Tool캐시/필드트림/히스토리트림] ON")
     lines.append("")
 
     total_input = 0
@@ -183,7 +183,7 @@ def main():
         f"- 실행 시각: {now}",
         f"- 모델: {MODEL_LABEL}",
         f"- MAX_TOOL_ROWS: {MAX_ROWS}",
-        f"- 적용 기법: 시스템프롬프트압축 + 필드축소(TRIM_FIELDS) + 프롬프트캐싱(USE_PROMPT_CACHE) + 히스토리트리밍(TRIM_TOOL_HISTORY)",
+        f"- 적용 기법: 시스템프롬프트압축 + 필드축소(TRIM_FIELDS) + Tool정의캐싱(USE_TOOL_CACHE) + 히스토리트리밍(TRIM_TOOL_HISTORY)",
         "",
         "────────────────────────────────────────",
         "",
