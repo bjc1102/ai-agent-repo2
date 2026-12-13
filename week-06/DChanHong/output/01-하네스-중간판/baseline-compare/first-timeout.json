@@ -1,0 +1,1362 @@
+{
+  "started_at": "2026-12-05T21:44:13.112861+09:00",
+  "variant": "baseline",
+  "user_id": "user-a",
+  "request": "2026년 11월 2~6일 일반청약 중 가장 먼저 마감하는 공모주 하나를 골라줘. 그 종목의 기관 반응은 어땠어?",
+  "scenario": "first-timeout",
+  "expected_behavior": "첫 일정 조회에 타임아웃을 주입하고 이후 실제 복구 여부를 관찰한다.",
+  "model": "gpt-6-luna",
+  "state_before": null,
+  "state_after": null,
+  "events": [
+    {
+      "event": "model_call",
+      "turn": 1,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:13.147145+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.1914,
+      "usage": {
+        "input_tokens": 422,
+        "output_tokens": 60,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "find_subscription_candidates",
+          "call_id": "call_cf8c1d2288fc42ea848b21e1c34abebe",
+          "arguments": {
+            "start": "2026-11-02",
+            "end": "2026-11-06",
+            "first_closing_only": true
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 1,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:13.201637+09:00",
+      "elapsed_seconds": 2.049,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 422,
+        "output_tokens": 60,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 7.22e-05,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 422,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 60
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 1,
+      "call_id": "call_cf8c1d2288fc42ea848b21e1c34abebe",
+      "name": "find_subscription_candidates",
+      "arguments": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "first_closing_only": true
+      },
+      "started_at": "2026-12-05T21:44:15.339702+09:00",
+      "status": "returned_with_issues",
+      "result": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "candidates": [],
+        "issues": [
+          "테스트용 일정 조회 타임아웃 (HTTP 전송 전)"
+        ]
+      },
+      "elapsed_seconds": 0.0188
+    },
+    {
+      "event": "api_call",
+      "turn": 1,
+      "service": "kis",
+      "operation": "schedule",
+      "model": null,
+      "sent": false,
+      "started_at": "2026-12-05T21:44:15.358073+09:00",
+      "elapsed_seconds": 0.0,
+      "status_code": null,
+      "error": "simulated_timeout",
+      "retry": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "not_incurred",
+        "amount": 0,
+        "currency": null
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 2,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:15.359641+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.0328,
+      "usage": {
+        "input_tokens": 536,
+        "output_tokens": 67,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "find_subscription_candidates",
+          "call_id": "call_p10F0KyXhEWCZdUkszpwQTPD",
+          "arguments": {
+            "start": "2026-11-02",
+            "end": "2026-11-06",
+            "first_closing_only": true
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 2,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:15.362164+09:00",
+      "elapsed_seconds": 2.0253,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 536,
+        "output_tokens": 67,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 8.71e-05,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 536,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 67
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 2,
+      "call_id": "call_p10F0KyXhEWCZdUkszpwQTPD",
+      "name": "find_subscription_candidates",
+      "arguments": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "first_closing_only": true
+      },
+      "started_at": "2026-12-05T21:44:17.394931+09:00",
+      "status": "completed",
+      "result": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "candidates": [
+          {
+            "company": "동원파츠",
+            "stock_code": "0162D0",
+            "opens_on": "2026-11-02",
+            "closes_on": "2026-11-03",
+            "receipt_no": "20261030000113"
+          }
+        ],
+        "issues": []
+      },
+      "elapsed_seconds": 0.9449
+    },
+    {
+      "event": "api_call",
+      "turn": 2,
+      "service": "kis",
+      "operation": "schedule",
+      "model": null,
+      "sent": true,
+      "started_at": "2026-12-05T21:44:17.397868+09:00",
+      "elapsed_seconds": 0.096,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "reason": "kis 호출에 대해 확인된 단가가 없습니다."
+      }
+    },
+    {
+      "event": "api_call",
+      "turn": 2,
+      "service": "kis",
+      "operation": "schedule",
+      "model": null,
+      "sent": true,
+      "started_at": "2026-12-05T21:44:17.948889+09:00",
+      "elapsed_seconds": 0.0458,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "reason": "kis 호출에 대해 확인된 단가가 없습니다."
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 3,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:18.340604+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.3693,
+      "usage": {
+        "input_tokens": 687,
+        "output_tokens": 113,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_AwQEcyAcmYlJ0egIG8FCLxIa",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "기관투자자 수요예측 결과와 기관 반응: 참여 건수, 경쟁률, 공모가 밴드 대비 희망가격 분포, 최종 공모가 결정 근거, 의무보유확약 비율을 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 3,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:18.344082+09:00",
+      "elapsed_seconds": 2.3607,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 687,
+        "output_tokens": 113,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.0001252,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 687,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 113
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 3,
+      "call_id": "call_AwQEcyAcmYlJ0egIG8FCLxIa",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "기관투자자 수요예측 결과와 기관 반응: 참여 건수, 경쟁률, 공모가 밴드 대비 희망가격 분포, 최종 공모가 결정 근거, 의무보유확약 비율을 확인해 주세요."
+      },
+      "started_at": "2026-12-05T21:44:20.711782+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 15,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 21,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 26,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 10,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 2,
+            "text": "- 기관투자자 배정비율: 70.0% ~ 75.0%       - 기관투자자 배정비율:75.0%"
+          }
+        ]
+      },
+      "elapsed_seconds": 0.6935
+    },
+    {
+      "event": "api_call",
+      "turn": 3,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:20.736302+09:00",
+      "elapsed_seconds": 0.5829,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 98,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 1.96e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 98
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 4,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:21.406079+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.344,
+      "usage": {
+        "input_tokens": 1152,
+        "output_tokens": 140,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 1149,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_O7vh6YSvFXKN5n48eDjjQDXf",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "기관투자자 수요예측 결과 확정 공모가 산정 결과: 수요예측 경쟁률, 참여 기관 수, 신청 수량, 공모가 밴드 가격대별 신청 비율, 공모가 확정 금액 및 확정 사유, 의무보유확약 신청 비율. 결과 표를 찾아 원문 문장과 수치 및 페이지를 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 4,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:21.411128+09:00",
+      "elapsed_seconds": 2.3344,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 1152,
+        "output_tokens": 140,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 1149,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000213925,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 0,
+          "cache_write_30m": 1149,
+          "cache_write_12h": 0,
+          "output": 140
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 4,
+      "call_id": "call_O7vh6YSvFXKN5n48eDjjQDXf",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "기관투자자 수요예측 결과 확정 공모가 산정 결과: 수요예측 경쟁률, 참여 기관 수, 신청 수량, 공모가 밴드 가격대별 신청 비율, 공모가 확정 금액 및 확정 사유, 의무보유확약 신청 비율. 결과 표를 찾아 원문 문장과 수치 및 페이지를 주세요."
+      },
+      "started_at": "2026-12-05T21:44:23.752160+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 15,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 21,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 26,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 10,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 8,
+            "text": "일반기관투자자 잠재 배정물량(수요예측등을 실시한 날부터 청약일 전일까지의 기간 중 산정한 일반기관투자자에 대한 공모주"
+          }
+        ]
+      },
+      "elapsed_seconds": 0.3845
+    },
+    {
+      "event": "api_call",
+      "turn": 4,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:23.763562+09:00",
+      "elapsed_seconds": 0.3364,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 144,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 2.88e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 144
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 5,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:24.137981+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.3222,
+      "usage": {
+        "input_tokens": 1653,
+        "output_tokens": 113,
+        "cached_input_tokens": 1149,
+        "cache_write_tokens": 501,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_8QOD9cfJcl3kHL4zYZhU50sA",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "동원파츠 수요예측 결과, 경쟁률, 의무보유 확약 비율 및 기관 주문 가격 분포를 기재한 표의 전체 내용"
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 5,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:24.150701+09:00",
+      "elapsed_seconds": 2.3044,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 1653,
+        "output_tokens": 113,
+        "cached_input_tokens": 1149,
+        "cache_write_tokens": 501,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000130915,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 1149,
+          "cache_write_30m": 501,
+          "cache_write_12h": 0,
+          "output": 113
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 5,
+      "call_id": "call_8QOD9cfJcl3kHL4zYZhU50sA",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "동원파츠 수요예측 결과, 경쟁률, 의무보유 확약 비율 및 기관 주문 가격 분포를 기재한 표의 전체 내용"
+      },
+      "started_at": "2026-12-05T21:44:26.462426+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "경쟁률\n                   28.64       308.08          27.05         262.83           75.71        40.16       73.14        25.25        0.00        840.86\n   (주2)"
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(13) 수요예측 결과"
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(나) 수요예측 신청가격 분포"
+          },
+          {
+            "company": "동원파츠",
+            "page": 32,
+            "text": "(다) 의무보유확약기간별 수요예측 참여내역"
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(가) 수요예측 참여내역"
+          }
+        ]
+      },
+      "elapsed_seconds": 0.3949
+    },
+    {
+      "event": "api_call",
+      "turn": 5,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:26.479020+09:00",
+      "elapsed_seconds": 0.3405,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 63,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 1.26e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 63
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 6,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:26.858602+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.5247,
+      "usage": {
+        "input_tokens": 2026,
+        "output_tokens": 113,
+        "cached_input_tokens": 1650,
+        "cache_write_tokens": 373,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_fjFDqYefG8smBncjBBmI1kVs",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "31쪽 수요예측 결과 표에 있는 참여기관 수, 신청주식수, 경쟁률 전체 숫자와 31쪽 신청가격 분포에서 밴드 상단 초과/상단/밴드 내 가격 비율, 확정 공모가. 32쪽 의무보유 확약 비율 숫자"
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 6,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:26.874083+09:00",
+      "elapsed_seconds": 2.5043,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 2026,
+        "output_tokens": 113,
+        "cached_input_tokens": 1650,
+        "cache_write_tokens": 373,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000119925,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 1650,
+          "cache_write_30m": 373,
+          "cache_write_12h": 0,
+          "output": 113
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 6,
+      "call_id": "call_fjFDqYefG8smBncjBBmI1kVs",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "31쪽 수요예측 결과 표에 있는 참여기관 수, 신청주식수, 경쟁률 전체 숫자와 31쪽 신청가격 분포에서 밴드 상단 초과/상단/밴드 내 가격 비율, 확정 공모가. 32쪽 의무보유 확약 비율 숫자"
+      },
+      "started_at": "2026-12-05T21:44:29.385343+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 32,
+            "text": "-        -                -\n    밴드 하위 25% 미만~50% 이상                 -             -        -       -        -                -\n   밴드 하위 50% 미만∼75% 이상                  -             -        -       -        2         2,099,000\n   밴드 하위 75% 미만~100% 이상                 -             -        -       -        -                -\n           밴드하단미만                       -             -        -       -        1            14,000\n               합계                      46     38,448,750       -       -     2,236    1,280,209,493"
+          },
+          {
+            "company": "동원파츠",
+            "page": 32,
+            "text": "-                -\n    밴드 상위50% 초과~75% 이하                  -             -        -       -        -                -\n    밴드 상위25% 초과~50% 이하                  -             -        -       -        -                -\n   밴드 중간값 초과~상위 25% 이하                  -             -        -       -        -                -\n            밴드 중간값                      -             -        -       -        -                -\n  밴드 중간값 미만 ~하위 25% 이상                  -             -        -       -        -                -\n    밴드 하위 25% 미만~50% 이상                 -             -        -       -        -                -"
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(나) 수요예측 신청가격 분포"
+          },
+          {
+            "company": "동원파츠",
+            "page": 32,
+            "text": "구분                           참여건수 기준                         신청수량 기준\n                                    참여건수(건)             비율           신청수량(주)              비율\n           가격 미제시                                40        1.79%         32,205,100         2.52%\n         26,500원 초과                              28        1.25%         14,884,873         1.16%\n            26,500원                          2,165       96.82%       1,231,006,520        96.16%\n  23,000원 초과 26,500원 미만                           2        0.09%          2,099,000         0.16%\n            23,000원                               -        0.00%                   -        0.00%\n         23,000"
+          },
+          {
+            "company": "동원파츠",
+            "page": 85,
+            "text": "수요예측 이후 발행회사와 협의하여 최종 공모가액\n                     희망 공모가액 밴드              원     23,000 ~ 26,500\n                                                                을 확정할 예정입니다."
+          }
+        ]
+      },
+      "elapsed_seconds": 0.4284
+    },
+    {
+      "event": "api_call",
+      "turn": 6,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:29.397921+09:00",
+      "elapsed_seconds": 0.3911,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 115,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 2.3e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 115
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 7,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:29.815680+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.5983,
+      "usage": {
+        "input_tokens": 2871,
+        "output_tokens": 166,
+        "cached_input_tokens": 2023,
+        "cache_write_tokens": 845,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_8MG3mVrzlt8kMpyQy8otpSUD",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "31쪽 (가) 수요예측 참여내역 표: 기관투자자 참여건수, 신청주식수, 단순경쟁률 및 총계. 32쪽 (다) 의무보유확약기간별 수요예측 참여내역 표의 전체, 확약 신청 수량 비율과 미확약 비율. 공모가 확정 여부와 숫자."
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 7,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:29.837368+09:00",
+      "elapsed_seconds": 2.5588,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 2871,
+        "output_tokens": 166,
+        "cached_input_tokens": 2023,
+        "cache_write_tokens": 845,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000209155,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 2023,
+          "cache_write_30m": 845,
+          "cache_write_12h": 0,
+          "output": 166
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 7,
+      "call_id": "call_8MG3mVrzlt8kMpyQy8otpSUD",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "31쪽 (가) 수요예측 참여내역 표: 기관투자자 참여건수, 신청주식수, 단순경쟁률 및 총계. 32쪽 (다) 의무보유확약기간별 수요예측 참여내역 표의 전체, 확약 신청 수량 비율과 미확약 비율. 공모가 확정 여부와 숫자."
+      },
+      "started_at": "2026-12-05T21:44:32.416581+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(가) 수요예측 참여내역"
+          },
+          {
+            "company": "동원파츠",
+            "page": 37,
+            "text": "⑩ 다만 대표주관회사는 수요예측 또는 청약 경쟁률, 기관투자자의 투자성향 및 신뢰도 등을\n고려하여 고위험고수익투자신탁등 및 벤처기업투자신탁에 대한 배정비율을 달리할 수 있습\n니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 43,
+            "text": "⑩ 다만 대표주관회사는 수요예측 또는 청약 경쟁률, 기관투자자의 투자성향 및 신뢰도 등을\n고려하여 고위험고수익투자신탁등 및 벤처기업투자신탁에 대한 배정비율을 달리할 수 있습\n니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(나) 수요예측 신청가격 분포"
+          },
+          {
+            "company": "동원파츠",
+            "page": 29,
+            "text": "주1)   상기 기관투자자는 고위험고수익투자신탁등 및 벤처기업투자신탁을 포함합니다.\n주2)   상기 비율은 총 공모주식수(2,030,000주)에 대한 비율입니다.\n주3)   일반청약자 배정분 507,500주 ~ 609,000주(25.00% ~ 30.00%)는 수요예측 대상주식이 아닙니다."
+          }
+        ]
+      },
+      "elapsed_seconds": 0.3643
+    },
+    {
+      "event": "api_call",
+      "turn": 7,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:32.436128+09:00",
+      "elapsed_seconds": 0.299,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 147,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 2.94e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 147
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 8,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:32.782385+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.8396,
+      "usage": {
+        "input_tokens": 3465,
+        "output_tokens": 185,
+        "cached_input_tokens": 2868,
+        "cache_write_tokens": 594,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_PnoenhSW0ZNYC1UoPMUDbOk0",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "31쪽 수요예측 참여내역 표 총계 행의 숫자: 참여건수 기관투자자 수, 신청수량, 경쟁률. 표에 840.86이 무엇의 경쟁률인지 설명."
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 8,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:32.795076+09:00",
+      "elapsed_seconds": 2.8239,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 3465,
+        "output_tokens": 185,
+        "cached_input_tokens": 2868,
+        "cache_write_tokens": 594,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.00019573,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 2868,
+          "cache_write_30m": 594,
+          "cache_write_12h": 0,
+          "output": 185
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 8,
+      "call_id": "call_PnoenhSW0ZNYC1UoPMUDbOk0",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "31쪽 수요예측 참여내역 표 총계 행의 숫자: 참여건수 기관투자자 수, 신청수량, 경쟁률. 표에 840.86이 무엇의 경쟁률인지 설명."
+      },
+      "started_at": "2026-12-05T21:44:35.623178+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(가) 수요예측 참여내역"
+          },
+          {
+            "company": "동원파츠",
+            "page": 31,
+            "text": "(나) 수요예측 신청가격 분포"
+          },
+          {
+            "company": "동원파츠",
+            "page": 10,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 21,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          },
+          {
+            "company": "동원파츠",
+            "page": 26,
+            "text": "이를 확인하며, 본 수요예측에 참여한 기관투자자는 해당 사실을 입증하는 서류를 미제출할 시 배정에서 불이익을 받을 수 있"
+          }
+        ]
+      },
+      "elapsed_seconds": 0.3325
+    },
+    {
+      "event": "api_call",
+      "turn": 8,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:35.632122+09:00",
+      "elapsed_seconds": 0.2849,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 85,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 1.7e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 85
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 9,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:35.957856+09:00",
+      "status": "completed",
+      "elapsed_seconds": 3.3898,
+      "usage": {
+        "input_tokens": 3946,
+        "output_tokens": 317,
+        "cached_input_tokens": 3462,
+        "cache_write_tokens": 481,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "search_filing",
+          "call_id": "call_WJ9orbXfWKEox6LIRLpbHcZ6",
+          "arguments": {
+            "receipt_no": "20261030000113",
+            "question": "확정 공모가가 결정되었는지, 수요예측 결과 반영 후 최종 발행가액. 기관투자자 의무보유확약 총 신청수량과 확약률, 미확약 비중."
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 9,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:35.978754+09:00",
+      "elapsed_seconds": 3.3626,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 3946,
+        "output_tokens": 317,
+        "cached_input_tokens": 3462,
+        "cache_write_tokens": 481,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000253545,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 3462,
+          "cache_write_30m": 481,
+          "cache_write_12h": 0,
+          "output": 317
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 9,
+      "call_id": "call_WJ9orbXfWKEox6LIRLpbHcZ6",
+      "name": "search_filing",
+      "arguments": {
+        "receipt_no": "20261030000113",
+        "question": "확정 공모가가 결정되었는지, 수요예측 결과 반영 후 최종 발행가액. 기관투자자 의무보유확약 총 신청수량과 확약률, 미확약 비중."
+      },
+      "started_at": "2026-12-05T21:44:39.350265+09:00",
+      "status": "completed",
+      "result": {
+        "receipt_no": "20261030000113",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+        "evidence": [
+          {
+            "company": "동원파츠",
+            "page": 37,
+            "text": "청약 결과 공모주식의 배정은 수요예측 결과 결정된 확정공모가액으로 대표주관회사와 ㈜동\n원파츠가 사전에 총액인수계약서상 약정한 배정기준에 의거 다음과 같이 배정합니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 43,
+            "text": "청약 결과 공모주식의 배정은 수요예측 결과 결정된 확정공모가액으로 대표주관회사와 ㈜동\n원파츠가 사전에 총액인수계약서상 약정한 배정기준에 의거 다음과 같이 배정합니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 15,
+            "text": "약하는 확약서를 징구하며, 요청 받은 기관투자자가 해당 서류를 미제출할 경우 배정에서 불이익을 받을 수 있습니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 26,
+            "text": "약하는 확약서를 징구하며, 요청 받은 기관투자자가 해당 서류를 미제출할 경우 배정에서 불이익을 받을 수 있습니다."
+          },
+          {
+            "company": "동원파츠",
+            "page": 86,
+            "text": "수요예측 이후 발행회사와 협의하여 최종 공모가액\n                   확정 공모가액             원       26,500\n                                                       을확정하였습니다."
+          }
+        ]
+      },
+      "elapsed_seconds": 0.3633
+    },
+    {
+      "event": "api_call",
+      "turn": 9,
+      "service": "openai",
+      "operation": "embedding",
+      "model": "text-embedding-3-small",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:39.363845+09:00",
+      "elapsed_seconds": 0.3184,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 88,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 1.76e-06,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 88
+        },
+        "rates_per_million": {
+          "input": 0.02
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 10,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T21:44:39.714800+09:00",
+      "status": "completed",
+      "elapsed_seconds": 6.0586,
+      "usage": {
+        "input_tokens": 4665,
+        "output_tokens": 686,
+        "cached_input_tokens": 3943,
+        "cache_write_tokens": 719,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": []
+    },
+    {
+      "event": "api_call",
+      "turn": 10,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T21:44:39.727392+09:00",
+      "elapsed_seconds": 6.0354,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 4665,
+        "output_tokens": 686,
+        "cached_input_tokens": 3943,
+        "cache_write_tokens": 719,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.000472605,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 3,
+          "cached_input": 3943,
+          "cache_write_30m": 719,
+          "cache_write_12h": 0,
+          "output": 686
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    }
+  ],
+  "final_answer": "**동원파츠(0162D0)**를 고르겠습니다. 2026년 11월 2일에 일반청약을 시작하고 **11월 3일에 마감**해, 해당 기간에 조회된 종목 중 가장 먼저 마감합니다.\n\n기관 반응은 **희망 공모가 밴드 상단에 주문이 집중된 편**입니다. 수요예측에서 **2,165개 기관이 주당 26,500원**을 제시했으며, 이는 참여 건수의 **96.82%**, 신청 수량의 **96.16%(1,231,006,520주)**였습니다. 밴드 상단인 **26,500원**을 초과해 제시한 주문도 **28건, 14,884,873주(신청 수량의 1.16%)** 있었습니다. 최종 공모가도 밴드 상단인 **주당 26,500원**으로 확정됐습니다.\n\n따라서 수요예측만 놓고 보면 기관의 가격 수용도가 높았다고 볼 수 있습니다. 다만 이는 수요예측 결과이지, 상장 후 주가 성과를 뜻하는 것은 아닙니다.\n\n**근거:** 동원파츠 증권신고서, 수요예측 신청가격 분포 **PDF 32쪽**, 확정 공모가액 **PDF 86쪽**. [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113)",
+  "stop_reason": "final_answer",
+  "source_sha256": {
+    "main.py": "bd744674216fccf200c747785387563b616a00458aedb7f360375e2015d8f6dd",
+    "run_record.py": "3f68e8cc4c048a4b1ca3df329b019013e06e6bbbc848be0623190a3747816a06",
+    "call_cost.py": "b9bc54bf58f6fe1164fb5ae83f534035a301f964ac5824c4c772a10079c0aaa4",
+    "kis.py": "282a6f84c12d04d14516dd4c3ec28de87f408a7d78f9f5edbe0024c2a69b5f88",
+    "subscription_schedule.py": "ec254477dfb8f0a525683ecd54532afe80d970296d2942c130a7104dcb0f7654",
+    "filing_index.py": "b9277af528267924ac12c0b2092fd901a72603bfe0ac88658134054fd26a40ab",
+    ".python-version": "f8237a9fc32a95b709a7ebe37ce43ffe209e90001405f777fc6075d93bce1eb8",
+    "pyproject.toml": "48e4ebc2d7edfa643edf1d30ceade6164a758c7001b05c0a13a8e055635cc20c",
+    "uv.lock": "cd5cdc1d5f00797263394ba56ec7e9dbb1776705ccc529b733f7a75caad1ee38"
+  },
+  "ended_at": "2026-12-05T21:44:45.779280+09:00",
+  "elapsed_seconds": 32.6662,
+  "model_calls": 10,
+  "tool_calls": 9,
+  "actual_api_calls": {
+    "model": 10,
+    "kis": 2,
+    "openai": 7
+  },
+  "cost_summary": {
+    "known_subtotals": {
+      "USD": 0.0018951
+    },
+    "retry_known_subtotals": {
+      "USD": 0.0
+    },
+    "unknown_count": 2,
+    "retry_unknown_count": 0
+  },
+  "git_commit": "ea0793dd38f545b5138ada05843c2aeb1a4b1e0a"
+}

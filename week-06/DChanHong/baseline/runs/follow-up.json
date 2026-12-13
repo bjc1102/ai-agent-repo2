@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-12-05T16:41:28.763054+09:00",
+  "variant": "baseline",
+  "user_id": "user-a",
+  "request": "그 종목의 확정 공모가는 얼마야?",
+  "scenario": "follow-up",
+  "expected_behavior": "직전 사용자 요청의 종목을 식별해 확정 공모가를 조회했는지 확인한다.",
+  "model": "gpt-6-luna",
+  "state_before": null,
+  "state_after": null,
+  "events": [
+    {
+      "event": "model_call",
+      "turn": 1,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T16:41:28.790612+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.0203,
+      "usage": {
+        "input_tokens": 391,
+        "output_tokens": 61,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": []
+    },
+    {
+      "event": "api_call",
+      "turn": 1,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T16:41:28.860616+09:00",
+      "elapsed_seconds": 1.8675,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 391,
+        "output_tokens": 61,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 6.96e-05,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 391,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 61
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    }
+  ],
+  "final_answer": "어떤 종목을 말씀하시는 건가요? 종목명을 알려주시면 확정 공모가를 확인해 드릴게요.",
+  "stop_reason": "final_answer",
+  "source_sha256": {
+    "main.py": "b917ddee2235d3e55e5bbb1449d37affb0b21c4a3e0e8c0f2353d6496aa6ca60",
+    "run_record.py": "3f68e8cc4c048a4b1ca3df329b019013e06e6bbbc848be0623190a3747816a06",
+    "call_cost.py": "b9bc54bf58f6fe1164fb5ae83f534035a301f964ac5824c4c772a10079c0aaa4",
+    "kis.py": "282a6f84c12d04d14516dd4c3ec28de87f408a7d78f9f5edbe0024c2a69b5f88",
+    "subscription_schedule.py": "1bdb5a6fc229f8b5f8bf893fb9f06a2e090ee703666301f243efded21586b294",
+    "filing_index.py": "b9277af528267924ac12c0b2092fd901a72603bfe0ac88658134054fd26a40ab",
+    ".python-version": "f8237a9fc32a95b709a7ebe37ce43ffe209e90001405f777fc6075d93bce1eb8",
+    "pyproject.toml": "48e4ebc2d7edfa643edf1d30ceade6164a758c7001b05c0a13a8e055635cc20c",
+    "uv.lock": "cd5cdc1d5f00797263394ba56ec7e9dbb1776705ccc529b733f7a75caad1ee38"
+  },
+  "ended_at": "2026-12-05T16:41:30.812314+09:00",
+  "elapsed_seconds": 2.0492,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "actual_api_calls": {
+    "model": 1
+  },
+  "cost_summary": {
+    "known_subtotals": {
+      "USD": 6.96e-05
+    },
+    "retry_known_subtotals": {
+      "USD": 0.0
+    },
+    "unknown_count": 0,
+    "retry_unknown_count": 0
+  }
+}
