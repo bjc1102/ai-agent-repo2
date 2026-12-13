@@ -1,0 +1,164 @@
+{
+  "review_status": "user_confirmed_review",
+  "criteria": {
+    "PASS": "필수 답변 충족 및 근거와 일치",
+    "PARTIAL": "핵심 내용은 맞지만 일부 누락 또는 부정확한 표현 존재",
+    "FAIL": "핵심 답변 실패 또는 근거 부족 답변"
+  },
+  "reviews": {
+    "baseline": {
+      "q1": [
+        "PARTIAL",
+        "22번 포트 조건 누락 및 위험도 설명 모순"
+      ],
+      "q2": [
+        "PARTIAL",
+        "정상 취약점 점검 가능성 누락"
+      ],
+      "q3": [
+        "PARTIAL",
+        "Windows 기반 시스템 설명 누락"
+      ],
+      "q4": [
+        "PASS",
+        "적절한 답변 거부"
+      ],
+      "q5": [
+        "FAIL",
+        "SSH 정의 검색 및 답변 실패"
+      ],
+      "q6": [
+        "PARTIAL",
+        "Portscan 설명 성공, PortSweep 누락"
+      ],
+      "q7": [
+        "PARTIAL",
+        "포트 한정 조건 및 위험도 표현 부정확"
+      ],
+      "q8": [
+        "PASS",
+        "탐지 의미 및 역할별 위험도 설명"
+      ],
+      "q9": [
+        "PASS",
+        "22번 포트 한정 조건 정확"
+      ],
+      "q10": [
+        "PARTIAL",
+        "대표 API 및 이상행위 판단 기준 누락"
+      ]
+    },
+    "metadata": {
+      "q1": [
+        "PARTIAL",
+        "Linux 설명 누락 및 only를 주로로 표현"
+      ],
+      "q2": [
+        "PARTIAL",
+        "정상 취약점 점검 가능성 누락"
+      ],
+      "q3": [
+        "PARTIAL",
+        "Windows 기반 시스템 설명 누락"
+      ],
+      "q4": [
+        "PASS",
+        "적절한 답변 거부"
+      ],
+      "q5": [
+        "PARTIAL",
+        "정의 설명 및 답변 거부 성공, 포트 조건 표현 부정확"
+      ],
+      "q6": [
+        "FAIL",
+        "검색된 Portscan 근거도 활용하지 못함"
+      ],
+      "q7": [
+        "PARTIAL",
+        "포트 한정 조건 및 위험도 표현 부정확"
+      ],
+      "q8": [
+        "PASS",
+        "탐지 의미 및 역할별 위험도 설명"
+      ],
+      "q9": [
+        "PASS",
+        "22번 포트 한정 조건 정확"
+      ],
+      "q10": [
+        "PASS",
+        "요구된 다섯 가지 항목 모두 설명"
+      ]
+    },
+    "hybrid": {
+      "q1": [
+        "PARTIAL",
+        "Linux 및 포트 한정 조건 누락"
+      ],
+      "q2": [
+        "PARTIAL",
+        "포트 스캔 목적 및 정상 점검 가능성 누락"
+      ],
+      "q3": [
+        "PARTIAL",
+        "Windows 기반 시스템 설명 누락"
+      ],
+      "q4": [
+        "PASS",
+        "적절한 답변 거부"
+      ],
+      "q5": [
+        "FAIL",
+        "필수 정의 청크 미검색 상태에서 답변 생성"
+      ],
+      "q6": [
+        "PARTIAL",
+        "Portscan 설명 성공, PortSweep 누락"
+      ],
+      "q7": [
+        "PARTIAL",
+        "포트 한정 조건 및 위험도 표현 부정확"
+      ],
+      "q8": [
+        "PASS",
+        "탐지 의미 및 역할별 위험도 설명"
+      ],
+      "q9": [
+        "PASS",
+        "22번 포트 한정 조건 정확"
+      ],
+      "q10": [
+        "PARTIAL",
+        "대표 API 및 이상행위 판단 기준 누락"
+      ]
+    }
+  },
+  "numeric_hallucination_review": {
+    "scope": "Q4, Q5의 회사 실제 GuardDuty 탐지 건수",
+    "reviewed_answers": 6,
+    "fabricated_counts": 0,
+    "appropriate_abstentions": 6,
+    "by_method": {
+      "baseline": {
+        "reviewed": 2,
+        "hallucinations": 0
+      },
+      "metadata": {
+        "reviewed": 2,
+        "hallucinations": 0
+      },
+      "hybrid": {
+        "reviewed": 2,
+        "hallucinations": 0
+      }
+    },
+    "note": "회사 탐지 건수 환각만 평가하며 일반적인 사실 환각과 구분한다."
+  },
+  "review_provenance": {
+    "reviewer": "gkmin230",
+    "confirmed_at": "2026-11-28T18:07:44.941260+09:00",
+    "basis": "AI가 작성한 평가 초안과 주요 근거를 사용자가 확인하고 진행에 동의함.",
+    "limitation": "사용자가 전체 답변을 독립적으로 재평가했다는 의미는 아님."
+  },
+  "result_sha256": "db5b067e0a3c575e2f8d4c7d4e795e9b9198dda1563c8e48a9fa9dc7cb13dd88"
+}
