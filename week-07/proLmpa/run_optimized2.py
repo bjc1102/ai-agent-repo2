@@ -25,7 +25,7 @@ os.environ["USE_TOOL_CACHE"] = "1"
 os.environ["TRIM_FIELDS"] = "1"
 os.environ["TRIM_TOOL_HISTORY"] = "1"
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from dotenv import load_dotenv
 
@@ -55,11 +55,11 @@ LABEL = "optimized2"
 MODEL_LABEL = os.environ.get("AGENT_MODEL", "anthropic:claude-haiku-5-5")
 MAX_ROWS = int(os.environ.get("MAX_TOOL_ROWS", "20"))
 
-# Haiku 단가 (캐시 포함, 추정치)
-INPUT_PRICE_PER_MTOK = 0.80       # 일반 입력
-CACHE_WRITE_PRICE_PER_MTOK = 1.00 # 캐시 쓰기
-CACHE_READ_PRICE_PER_MTOK = 0.08  # 캐시 읽기
-OUTPUT_PRICE_PER_MTOK = 4.00      # 출력
+# claude-haiku-5-5 단가 (공식 단가, 출처: https://www.anthropic.com/pricing, 100K 토큰 이하)
+INPUT_PRICE_PER_MTOK = 0.10        # 일반 입력
+CACHE_WRITE_PRICE_PER_MTOK = 0.125 # 캐시 쓰기 (5분)
+CACHE_READ_PRICE_PER_MTOK = 0.01   # 캐시 읽기
+OUTPUT_PRICE_PER_MTOK = 0.50       # 출력
 
 
 def extract_tokens(messages: list) -> tuple[int, int, int, int]:
@@ -162,10 +162,10 @@ def format_run_log(scenario: dict, runs: list, elapsed: float) -> str:
     lines.append(f"[전체 토큰] 입력={total_input}  캐시쓰기={total_cache_write}  캐시읽기={total_cache_read}  출력={total_output}")
     lines.append(
         f"[추정 비용] ${cost:.6f} USD  "
-        f"(Haiku+캐시: 입력 ${INPUT_PRICE_PER_MTOK}/MTok, "
-        f"캐시쓰기 ${CACHE_WRITE_PRICE_PER_MTOK}/MTok, "
+        f"(claude-haiku-5-5: 입력 ${INPUT_PRICE_PER_MTOK}/MTok, "
+        f"캐시쓰기(5분) ${CACHE_WRITE_PRICE_PER_MTOK}/MTok, "
         f"캐시읽기 ${CACHE_READ_PRICE_PER_MTOK}/MTok, "
-        f"출력 ${OUTPUT_PRICE_PER_MTOK}/MTok — 추정치)"
+        f"출력 ${OUTPUT_PRICE_PER_MTOK}/MTok — 출처: anthropic.com/pricing)"
     )
     lines.append(f"[전체 실행 시간]  {elapsed:.2f}s")
     lines.append("[목표 달성 여부]  < 사람이 판정 후 기록 >")
@@ -210,7 +210,7 @@ def main():
         log_lines.append(format_run_log(scenario, result["runs"], elapsed))
         log_lines.append("")
 
-    out_path = Path(__file__).parent / "optimized2_log.md"
+    out_path = Path(__file__).parent / "logs" / "optimized2_log.md"
     out_path.write_text("\n".join(log_lines), encoding="utf-8")
     print(f"\n최적화2 로그 저장 완료 → {out_path}")
 

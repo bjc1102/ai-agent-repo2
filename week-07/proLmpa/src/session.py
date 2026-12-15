@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 
-_SESSION_FILE = Path(__file__).parent / "session_store.json"
+_SESSION_FILE = Path(__file__).parent.parent / "session_store.json"
 
 REGION_NAMES = {
     "11110": "종로구",

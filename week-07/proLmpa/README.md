@@ -138,7 +138,7 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 - **내용**: `ChatAnthropic`을 서브클래싱해 `create_react_agent` 내부에서 호출되는 `bind_tools()`를 가로챈다. Tool 정의 블록은 압축과 무관하게 고정 크기를 유지하므로 기법 1과 충돌 없음. 시스템 프롬프트는 일반 문자열로 직접 전달 (`SystemMessage` cache_control 블록 불필요)
 - **모델 변경**: `claude-haiku-4-5`의 캐싱 최소 임계값은 4,096 토큰이나 tool 정의 합계가 약 3,772 토큰으로 미달 → `claude-haiku-5-5`(최소 512 토큰)로 교체
 - **실제 효과**: B-0 1번째 호출 `캐시쓰기=1887`, 2번째 호출 `캐시읽기=1887`. 이후 B-1·M-1 모든 LLM 호출(10회)에서 `캐시읽기=1887`씩 적중, 추가 캐시 쓰기 비용 없음
-- **단가**: 캐시 쓰기 $1.00/MTok, 캐시 읽기 $0.08/MTok (추정치)
+- **단가**: claude-haiku-5-5 캐시쓰기(5분) $0.125/MTok, 캐시읽기 $0.01/MTok (출처: https://www.anthropic.com/pricing, 100K 토큰 이하)
 
 #### 기법 4 — ToolMessage 히스토리 트리밍 (`TRIM_TOOL_HISTORY=1`)
 
@@ -166,10 +166,10 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 | 최적화1 | claude-haiku-4-5 | 20 | 없음 |
 | 최적화2 | claude-haiku-5-5 | 20 | 기법 1~4 모두 적용 |
 
-단가 (추정치):
-- Sonnet: 입력 $3.0/MTok, 출력 $15.0/MTok
-- Haiku: 입력 $0.8/MTok, 출력 $4.0/MTok
-- Haiku 캐시: 쓰기 $1.0/MTok, 읽기 $0.08/MTok
+단가 (공식 단가, 출처: https://www.anthropic.com/pricing, 100K 토큰 이하):
+- Sonnet 4.6: 입력 $3.0/MTok, 출력 $15.0/MTok
+- Haiku 4.5 (최적화1): 입력 $1.0/MTok, 출력 $5.0/MTok
+- Haiku 5.5 (최적화2): 입력 $0.10/MTok, 출력 $0.50/MTok, 캐시쓰기(5분) $0.125/MTok, 캐시읽기 $0.01/MTok
 
 ### 전체 비용 비교 요약
 
@@ -179,20 +179,21 @@ week-06 Agent(Harness 포함)를 기반으로 관측 연결과 비용 최적화�
 | 캐시 쓰기 토큰 | — | — | 1,887 |
 | 캐시 읽기 토큰 | — | — | 13,209 |
 | 출력 토큰 합계 | 7,235 | 4,619 | 8,640 |
-| 추정 비용 합계 (USD) | $0.371169 | $0.062014 | $0.050278 |
-| 기준선 대비 절감 | — | -83.3% | -86.5% |
-| 최적화1 대비 절감 | — | — | -18.9% |
+| 추정 비용 합계 (USD) | $0.371169 | $0.077517 | $0.006285 |
+| 기준선 대비 절감 | — | -79.1% | -98.3% |
+| 최적화1 대비 절감 | — | — | -91.9% |
 
-**목표 달성**: 3개 시나리오(B-0, B-1, M-1) 모두 `step_limit` 미도달, 목표 달성 Y
+**목표 달성**: B-0·M-1 전체, B-1(기준선·최적화2) 목표 달성 Y. **B-1(최적화1)은 가격 단위 오류로 목표 미달성(N)** — 비용 집계에 포함되어 있으나 품질 기준 미충족
 
-> 상세 수치 및 판정 근거: [`comparison.md`](comparison.md)
-> 실행 로그: [`baseline_log.md`](baseline_log.md) / [`optimized_log.md`](optimized_log.md) / [`optimized2_log.md`](optimized2_log.md)
+> 상세 수치 및 판정 근거: [`comparison.md`](logs/comparison.md)
+> 실행 로그: [`baseline_log.md`](logs/baseline_log.md) / [`optimized_log.md`](logs/optimized_log.md) / [`optimized2_log.md`](logs/optimized2_log.md)
 
 ### 주요 관찰
 
-- **M-1 (멀티스텝)**: 기법 4 히스토리 트리밍으로 step2 입력 토큰이 optimized1 대비 약 8,000토큰 감소. 최적화1→2 비용 -31.2%, 실행 시간 -30.6%
-- **B-0/B-1 (단일스텝)**: 비캐시 입력 토큰이 optimized1(~22,800) 대비 약 85% 감소(~3,130). 출력 토큰은 claude-haiku-5-5가 더 장황해 optimized1 대비 증가했으나, 캐시 읽기 절감으로 비용은 유사 수준 유지
-- **Tool 정의 캐싱 적중**: `claude-haiku-5-5`(최소 512 토큰) 채택으로 tool 정의 1,887 토큰이 캐시에 기록됨. B-0 이후 모든 LLM 호출(10회)에서 캐시 읽기 적중 — 총 캐시읽기 13,209 토큰, 캐시쓰기 1,887 토큰. `claude-haiku-4-5`는 최소 임계값이 4,096 토큰이라 tool 정의(3,772 토큰)로는 캐시 발동 불가였음
+- **최적화1→2 차이는 모델+기법의 합산 효과**: haiku-4-5(최적화1)→haiku-5-5(최적화2) 세대 변경으로 단가가 10배 감소(입력 $1.0→$0.10/MTok, 출력 $5.0→$0.50/MTok)하고, 4개 기법으로 토큰도 추가 절감. 두 효과가 겹쳐 총 -91.9% 절감. 각 요인의 단독 기여는 분리하지 않았음
+- **M-1 (멀티스텝)**: 기법 4 히스토리 트리밍으로 전체 입력 토큰이 optimized1(30,490) 대비 68.2% 감소(9,703). 최적화1→2 비용 -93.9%, 실행 시간 -31.9%
+- **B-0/B-1 (단일스텝)**: 비캐시 입력 토큰이 optimized1(~12,000) 대비 73.8% 감소(~3,130). 출력 토큰은 haiku-5-5가 더 장황해 증가했으나, 단가 10배 감소로 단일 스텝에서도 최적화1→2 비용 -88~90%
+- **Tool 정의 캐싱 적중**: `claude-haiku-5-5`(최소 512 토큰) 채택으로 tool 정의 1,887 토큰이 캐시에 기록됨. B-0 이후 모든 LLM 호출(10회)에서 캐시 읽기 적중 — 총 캐시읽기 13,209 토큰. 단가 기준($0.125/$0.01/MTok) 비용 기여는 미미하며, `claude-haiku-4-5`는 최소 임계값(4,096 토큰) 미달로 캐시 불가였음
 
 ---
 
@@ -257,18 +258,20 @@ PYTHONIOENCODING=utf-8 python run_optimized2.py
 
 ```
 week-07/proLmpa/
-├── agent.py              # 에이전트 (기법 1·3·4 적용)
-├── tools.py              # Tool 함수 (기법 2 적용)
-├── session.py            # 세션 저장/로드
-├── tracing.py            # Arize Phoenix 관측 초기화
-├── scenarios.py          # 테스트 시나리오 정의 (B-0, B-1, M-1)
 ├── run_baseline.py       # 기준선 실행
 ├── run_optimized.py      # 최적화1 실행
 ├── run_optimized2.py     # 최적화2 실행 (4기법 모두 활성화)
 ├── run_comparison.py     # 3-way 비교표 생성
-├── baseline_log.md       # 기준선 실행 결과
-├── optimized_log.md      # 최적화1 실행 결과
-├── optimized2_log.md     # 최적화2 실행 결과
-├── comparison.md         # 3-way 비교 보고서
-└── requirements.txt
+├── requirements.txt
+├── src/
+│   ├── agent.py          # 에이전트 (기법 1·3·4 적용)
+│   ├── tools.py          # Tool 함수 (기법 2 적용)
+│   ├── session.py        # 세션 저장/로드
+│   ├── tracing.py        # Arize Phoenix 관측 초기화
+│   └── scenarios.py      # 테스트 시나리오 정의 (B-0, B-1, M-1)
+└── logs/
+    ├── baseline_log.md   # 기준선 실행 결과
+    ├── optimized_log.md  # 최적화1 실행 결과
+    ├── optimized2_log.md # 최적화2 실행 결과
+    └── comparison.md     # 3-way 비교 보고서
 ```

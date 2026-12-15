@@ -16,7 +16,7 @@ from pathlib import Path
 os.environ["AGENT_MODEL"] = "anthropic:claude-haiku-4-5"
 os.environ["MAX_TOOL_ROWS"] = "20"
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from dotenv import load_dotenv
 
@@ -41,9 +41,9 @@ LABEL = "optimized"
 MODEL_LABEL = os.environ.get("AGENT_MODEL", "anthropic:claude-haiku-4-5")
 MAX_ROWS = int(os.environ.get("MAX_TOOL_ROWS", "20"))
 
-# Haiku 단가 (추정, 실제 청구와 구분)
-INPUT_PRICE_PER_MTOK = 0.80
-OUTPUT_PRICE_PER_MTOK = 4.00
+# claude-haiku-4-5 단가 (공식 단가, 출처: https://www.anthropic.com/pricing, 100K 토큰 이하)
+INPUT_PRICE_PER_MTOK = 1.00
+OUTPUT_PRICE_PER_MTOK = 5.00
 
 
 def extract_tokens(messages: list) -> tuple[int, int]:
@@ -134,7 +134,7 @@ def format_run_log(scenario: dict, runs: list, elapsed: float) -> str:
 
     cost = calc_cost(total_input, total_output)
     lines.append(f"[전체 토큰] 입력={total_input}  출력={total_output}")
-    lines.append(f"[추정 비용] ${cost:.6f} USD  (Haiku: 입력 ${INPUT_PRICE_PER_MTOK}/MTok, 출력 ${OUTPUT_PRICE_PER_MTOK}/MTok — 추정치)")
+    lines.append(f"[추정 비용] ${cost:.6f} USD  (claude-haiku-4-5: 입력 ${INPUT_PRICE_PER_MTOK}/MTok, 출력 ${OUTPUT_PRICE_PER_MTOK}/MTok — 출처: anthropic.com/pricing)")
     lines.append(f"[전체 실행 시간]  {elapsed:.2f}s")
     lines.append("[목표 달성 여부]  < 사람이 판정 후 기록 >")
     lines.append("[판정 근거]  < >")
@@ -176,7 +176,7 @@ def main():
         log_lines.append(format_run_log(scenario, result["runs"], elapsed))
         log_lines.append("")
 
-    out_path = Path(__file__).parent / "optimized_log.md"
+    out_path = Path(__file__).parent / "logs" / "optimized_log.md"
     out_path.write_text("\n".join(log_lines), encoding="utf-8")
     print(f"\n최적화 로그 저장 완료 → {out_path}")
 

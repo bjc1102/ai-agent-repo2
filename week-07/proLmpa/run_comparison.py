@@ -9,15 +9,17 @@ import re
 import sys
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent / "logs"
 
-# 단가 (추정치)
-SONNET_INPUT = 3.00    # USD/MTok
-SONNET_OUTPUT = 15.00  # USD/MTok
-HAIKU_INPUT = 0.80     # USD/MTok
-HAIKU_OUTPUT = 4.00    # USD/MTok
-HAIKU_CACHE_WRITE = 1.00  # USD/MTok
-HAIKU_CACHE_READ = 0.08   # USD/MTok
+# 단가 (공식 단가, 출처: https://www.anthropic.com/pricing, 100K 토큰 이하)
+SONNET46_INPUT = 3.00        # USD/MTok (Claude Sonnet 4.6)
+SONNET46_OUTPUT = 15.00      # USD/MTok
+HAIKU45_INPUT = 1.00         # USD/MTok (Claude Haiku 4.5 — 최적화1)
+HAIKU45_OUTPUT = 5.00        # USD/MTok
+HAIKU55_INPUT = 0.10         # USD/MTok (Claude Haiku 5.5 — 최적화2)
+HAIKU55_OUTPUT = 0.50        # USD/MTok
+HAIKU55_CACHE_WRITE = 0.125  # USD/MTok (5분 캐시 쓰기)
+HAIKU55_CACHE_READ = 0.01    # USD/MTok (캐시 읽기)
 
 SCENARIO_IDS = ["B-0", "B-1", "M-1"]
 
@@ -130,10 +132,10 @@ def build_comparison(baseline: dict, optimized: dict, optimized2: dict) -> str:
     lines.append(f"| 최적화1 | {o_first.get('model', '?')} | {o_first.get('max_rows', '?')} | 없음 |")
     lines.append(f"| 최적화2 | {o2_first.get('model', '?')} | {o2_first.get('max_rows', '?')} | 프롬프트압축+필드축소+캐시+히스토리트리밍 |")
     lines.append("")
-    lines.append("단가 (추정치, 실제 청구와 구분):")
-    lines.append(f"- Sonnet: 입력 ${SONNET_INPUT}/MTok, 출력 ${SONNET_OUTPUT}/MTok")
-    lines.append(f"- Haiku:  입력 ${HAIKU_INPUT}/MTok, 출력 ${HAIKU_OUTPUT}/MTok")
-    lines.append(f"- Haiku 캐시: 쓰기 ${HAIKU_CACHE_WRITE}/MTok, 읽기 ${HAIKU_CACHE_READ}/MTok")
+    lines.append("단가 (공식 단가, 출처: https://www.anthropic.com/pricing, 100K 토큰 이하):")
+    lines.append(f"- Sonnet 4.6: 입력 ${SONNET46_INPUT}/MTok, 출력 ${SONNET46_OUTPUT}/MTok")
+    lines.append(f"- Haiku 4.5 (최적화1): 입력 ${HAIKU45_INPUT}/MTok, 출력 ${HAIKU45_OUTPUT}/MTok")
+    lines.append(f"- Haiku 5.5 (최적화2): 입력 ${HAIKU55_INPUT}/MTok, 출력 ${HAIKU55_OUTPUT}/MTok, 캐시쓰기(5분) ${HAIKU55_CACHE_WRITE}/MTok, 캐시읽기 ${HAIKU55_CACHE_READ}/MTok")
     lines.append("")
     lines.append("---")
     lines.append("")

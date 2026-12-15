@@ -16,7 +16,7 @@ from pathlib import Path
 os.environ.setdefault("AGENT_MODEL", "anthropic:claude-sonnet-4-6")
 os.environ.setdefault("MAX_TOOL_ROWS", "100")
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from dotenv import load_dotenv
 
@@ -181,7 +181,7 @@ def main():
         log_lines.append(format_run_log(scenario, result["runs"], elapsed))
         log_lines.append("")
 
-    out_path = Path(__file__).parent / "baseline_log.md"
+    out_path = Path(__file__).parent / "logs" / "baseline_log.md"
     out_path.write_text("\n".join(log_lines), encoding="utf-8")
     print(f"\n기준선 로그 저장 완료 → {out_path}")
 
