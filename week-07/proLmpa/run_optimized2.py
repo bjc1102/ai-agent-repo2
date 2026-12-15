@@ -177,6 +177,11 @@ def main():
     # 모듈 레벨에서 이미 초기화됨 (agent import 이전에 호출)
     tracer = _TRACER
 
+    # 실행 전 세션 초기화 — 직전 실행의 잔류 상태 제거
+    session_file = Path(__file__).parent / "session_store.json"
+    if session_file.exists():
+        session_file.unlink()
+
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     log_lines = [
         f"# 최적화2 실행 기록 (week-07 — {LABEL})",

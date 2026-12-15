@@ -31,11 +31,15 @@ for _env in [
         break
 load_dotenv(override=False)
 
+# ── 핵심: setup_tracing을 agent import보다 먼저 호출 ──────────────────────
+# LangChainInstrumentor는 그래프 컴파일 이전에 등록되어야 LLM 노드에 hook이 걸린다.
+from tracing import setup_tracing
+_TRACER, _TRACER_PROVIDER = setup_tracing("realestate-baseline")
+
 from langchain_core.messages import AIMessage, ToolMessage
 
 from agent import run_scenario
 from scenarios import SCENARIOS
-from tracing import setup_tracing
 
 LABEL = "baseline"
 MODEL_LABEL = os.environ.get("AGENT_MODEL", "anthropic:claude-sonnet-4-6")
@@ -146,7 +150,13 @@ def format_run_log(scenario: dict, runs: list, elapsed: float) -> str:
 
 
 def main():
-    tracer, tracer_provider = setup_tracing("realestate-baseline")
+    # 모듈 레벨에서 이미 초기화됨 (agent import 이전에 호출)
+    tracer = _TRACER
+
+    # 실행 전 세션 초기화 — 직전 실행의 잔류 상태 제거
+    session_file = Path(__file__).parent / "session_store.json"
+    if session_file.exists():
+        session_file.unlink()
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     log_lines = [
@@ -185,8 +195,8 @@ def main():
     out_path.write_text("\n".join(log_lines), encoding="utf-8")
     print(f"\n기준선 로그 저장 완료 → {out_path}")
 
-    if tracer_provider:
-        tracer_provider.shutdown()
+    if _TRACER_PROVIDER:
+        _TRACER_PROVIDER.shutdown()
 
 
 if __name__ == "__main__":
