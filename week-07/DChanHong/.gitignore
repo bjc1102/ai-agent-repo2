@@ -1,0 +1,21 @@
+# Local agent configuration
+/.agent/
+/.agents/
+/.codex/
+
+# Raw traces and execution logs
+/output/
+
+# Local Week 6 backup
+/week6-backup/
+
+# Local Chroma databases and runtime caches
+.cache/
+
+# Local Python tooling
+venv/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/

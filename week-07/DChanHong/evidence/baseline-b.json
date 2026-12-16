@@ -1,0 +1,323 @@
+{
+  "langfuse_root_observation": {
+    "traceId": "49d3bdcaae911130b280a4a70e27009c",
+    "id": "2e3cf433f7eb3a0d",
+    "parentObservationId": "",
+    "name": "ipo-agent.run",
+    "traceName": "ipo-agent.run",
+    "type": "AGENT",
+    "startTime": "2026-12-12 13:41:14.363000",
+    "endTime": "2026-12-12 13:41:28.163000",
+    "latencyMs": 13800,
+    "input": "{\"scenario\": \"normal\"}",
+    "output": "{\"stop_reason\": \"final_answer\", \"has_answer\": true}",
+    "metadata": {
+      "run_id": "600aa35f836d47e7b859f6207c855dc1",
+      "stage": "baseline",
+      "comparison_id": "comparison-01",
+      "tool_limit": "10",
+      "memory_write": "saved",
+      "cost_summary.known_subtotals.USD": "0.00112922",
+      "cost_summary.unknown_count": "2",
+      "cost_summary.retry_known_subtotals.USD": "0",
+      "cost_summary.retry_unknown_count": "0"
+    }
+  },
+  "local_run": {
+    "langfuse_trace_id": "49d3bdcaae911130b280a4a70e27009c",
+    "run_id": "600aa35f836d47e7b859f6207c855dc1",
+    "stage": "baseline",
+    "comparison_id": "comparison-01",
+    "scenario": "normal",
+    "model": "gpt-6-luna",
+    "git_commit": "73e21925272f3dd6ea52211747fec61b28b41c5e",
+    "started_at": "2026-12-12T22:41:14.363342+09:00",
+    "ended_at": "2026-12-12T22:41:28.163189+09:00",
+    "elapsed_seconds": 13.7997,
+    "stop_reason": "final_answer",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "automatic_retries": 0,
+    "actual_api_calls": {
+      "model": 3,
+      "kis": 2,
+      "openai": 1
+    },
+    "cost_summary": {
+      "known_subtotals": {
+        "USD": 0.00112922
+      },
+      "retry_known_subtotals": {
+        "USD": 0.0
+      },
+      "unknown_count": 2,
+      "retry_unknown_count": 0
+    },
+    "events": [
+      {
+        "event": "model_call",
+        "turn": 1,
+        "model": "gpt-6-luna",
+        "started_at": "2026-12-12T22:41:14.409167+09:00",
+        "elapsed_seconds": 1.6179,
+        "status": "completed",
+        "requested_tools": [
+          {
+            "name": "find_subscription_candidates",
+            "call_id": "call_f28b9cb902784134a513530bb68c864a"
+          }
+        ],
+        "usage": {
+          "input_tokens": 885,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 72
+        }
+      },
+      {
+        "event": "api_call",
+        "turn": 1,
+        "model": "gpt-6-luna",
+        "service": "model",
+        "operation": "inference",
+        "started_at": "2026-12-12T22:41:14.411432+09:00",
+        "elapsed_seconds": 1.612,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": 885,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 72
+        },
+        "cost": {
+          "status": "estimated",
+          "currency": "USD",
+          "amount": 0.0001245
+        }
+      },
+      {
+        "event": "tool_call",
+        "turn": 1,
+        "call_id": "call_f28b9cb902784134a513530bb68c864a",
+        "name": "find_subscription_candidates",
+        "started_at": "2026-12-12T22:41:16.029214+09:00",
+        "elapsed_seconds": 0.7481,
+        "status": "completed"
+      },
+      {
+        "event": "lookup_attempt",
+        "turn": 1,
+        "call_id": "call_f28b9cb902784134a513530bb68c864a",
+        "attempt": 1,
+        "request_attempt": 1,
+        "name": "find_subscription_candidates",
+        "started_at": "2026-12-12T22:41:16.030058+09:00",
+        "elapsed_seconds": 0.7469,
+        "status": "completed",
+        "retry": false
+      },
+      {
+        "event": "api_call",
+        "turn": 1,
+        "call_id": "call_f28b9cb902784134a513530bb68c864a",
+        "request_attempt": 1,
+        "model": null,
+        "service": "kis",
+        "operation": "schedule",
+        "started_at": "2026-12-12T22:41:16.030863+09:00",
+        "elapsed_seconds": 0.0777,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null
+        },
+        "cost": {
+          "status": "unknown",
+          "currency": null,
+          "amount": null
+        }
+      },
+      {
+        "event": "api_call",
+        "turn": 1,
+        "call_id": "call_f28b9cb902784134a513530bb68c864a",
+        "request_attempt": 1,
+        "model": null,
+        "service": "kis",
+        "operation": "schedule",
+        "started_at": "2026-12-12T22:41:16.584039+09:00",
+        "elapsed_seconds": 0.0488,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null
+        },
+        "cost": {
+          "status": "unknown",
+          "currency": null,
+          "amount": null
+        }
+      },
+      {
+        "event": "model_call",
+        "turn": 2,
+        "model": "gpt-6-luna",
+        "started_at": "2026-12-12T22:41:16.778532+09:00",
+        "elapsed_seconds": 2.0335,
+        "status": "completed",
+        "requested_tools": [
+          {
+            "name": "search_filing",
+            "call_id": "call_la6FvngEzGSyNCXUseN0drXs"
+          }
+        ],
+        "usage": {
+          "input_tokens": 1041,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1038,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 91
+        }
+      },
+      {
+        "event": "api_call",
+        "turn": 2,
+        "model": "gpt-6-luna",
+        "service": "model",
+        "operation": "inference",
+        "started_at": "2026-12-12T22:41:16.781118+09:00",
+        "elapsed_seconds": 2.0274,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": 1041,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1038,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 91
+        },
+        "cost": {
+          "status": "estimated",
+          "currency": "USD",
+          "amount": 0.00017555
+        }
+      },
+      {
+        "event": "tool_call",
+        "turn": 2,
+        "call_id": "call_la6FvngEzGSyNCXUseN0drXs",
+        "name": "search_filing",
+        "started_at": "2026-12-12T22:41:18.813766+09:00",
+        "elapsed_seconds": 0.4479,
+        "status": "completed"
+      },
+      {
+        "event": "lookup_attempt",
+        "turn": 2,
+        "call_id": "call_la6FvngEzGSyNCXUseN0drXs",
+        "attempt": 1,
+        "request_attempt": 2,
+        "name": "search_filing",
+        "started_at": "2026-12-12T22:41:18.814488+09:00",
+        "elapsed_seconds": 0.4468,
+        "status": "completed",
+        "retry": false
+      },
+      {
+        "event": "api_call",
+        "turn": 2,
+        "call_id": "call_la6FvngEzGSyNCXUseN0drXs",
+        "request_attempt": 2,
+        "model": "text-embedding-3-small",
+        "service": "openai",
+        "operation": "embedding",
+        "started_at": "2026-12-12T22:41:18.839348+09:00",
+        "elapsed_seconds": 0.3571,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": 87,
+          "cached_input_tokens": null,
+          "output_tokens": null
+        },
+        "cost": {
+          "status": "estimated",
+          "currency": "USD",
+          "amount": 1.74e-06
+        }
+      },
+      {
+        "event": "local_operation",
+        "turn": 2,
+        "call_id": "call_la6FvngEzGSyNCXUseN0drXs",
+        "request_attempt": 2,
+        "name": "chroma.query",
+        "started_at": "2026-12-12T22:41:19.197532+09:00",
+        "elapsed_seconds": 0.0339,
+        "status": "completed"
+      },
+      {
+        "event": "local_operation",
+        "turn": 2,
+        "call_id": "call_la6FvngEzGSyNCXUseN0drXs",
+        "request_attempt": 2,
+        "name": "chroma.table_context",
+        "started_at": "2026-12-12T22:41:19.231581+09:00",
+        "elapsed_seconds": 0.0295,
+        "status": "completed"
+      },
+      {
+        "event": "model_call",
+        "turn": 3,
+        "model": "gpt-6-luna",
+        "started_at": "2026-12-12T22:41:19.263179+09:00",
+        "elapsed_seconds": 8.8914,
+        "status": "completed",
+        "requested_tools": [],
+        "usage": {
+          "input_tokens": 2907,
+          "cached_input_tokens": 1038,
+          "cache_write_tokens": 1866,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 1167
+        }
+      },
+      {
+        "event": "api_call",
+        "turn": 3,
+        "model": "gpt-6-luna",
+        "service": "model",
+        "operation": "inference",
+        "started_at": "2026-12-12T22:41:19.268436+09:00",
+        "elapsed_seconds": 8.8834,
+        "status_code": 200,
+        "sent": true,
+        "retry": false,
+        "usage": {
+          "input_tokens": 2907,
+          "cached_input_tokens": 1038,
+          "cache_write_tokens": 1866,
+          "cache_write_12h_tokens": 0,
+          "output_tokens": 1167
+        },
+        "cost": {
+          "status": "estimated",
+          "currency": "USD",
+          "amount": 0.00082743
+        }
+      }
+    ]
+  }
+}
