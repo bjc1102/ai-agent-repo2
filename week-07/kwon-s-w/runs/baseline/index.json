@@ -1,0 +1,165 @@
+{
+  "project": "auction-rights-week07",
+  "model": "gemini-3.1-flash-lite",
+  "external_mode": "live",
+  "request_set": "law",
+  "requests": {
+    "sale-scope": "집 전체를 사는 건가요? 매각 범위를 문서 근거로 확인하고 법제처 API로 민사집행법 제91조를 찾아 매각 뒤 남는 권리도 구분해 주세요.",
+    "occupancy-deposit": "점유와 보증금 때문에 제가 떠안을 부담이 있나요? 법제처 API로 주택임대차보호법 제3조를 조회하고 이 물건에 더 필요한 증빙을 알려주세요.",
+    "follow-up": "지난번에 확인하지 못한 점유 문제부터 이어서 봐 주세요. 법제처 API로 주택임대차보호법 제3조를 확인하고 이번 문서에서 확인한 것과 미확인 사항을 알려주세요."
+  },
+  "source_files": {
+    "analysis_agent.py": "16e44ca43831a0e2e14bad49d31e33b95c503f8ad8369a571c8ba1499bdbff5a",
+    "appraisal_ocr.py": "147a70df61fadd3350ddec6854efbccee29376729fbc5c4e88da2ac17d56c768",
+    "browser_helper.mjs": "465ff5b025cbb95d746f426d586b3483da00e1febf8ee5047b483c16427a64b7",
+    "collector.py": "fe2dffc76eeb7a3dc5fc95c2c739b5e6f3317b59e2dbef1fd125493eedcd9f2d",
+    "courts.json": "f6525ca2e9a98d0179aa1f3ca928806b3fa454c5cd58912ff774ed66b0d5bc3c",
+    "document_excerpts.py": "85a8ea9f4e845326314e532b32a71880c5dcec23b318c88c025c1c588a24d27b",
+    "document_review.py": "45978b8c64bb00bd197df42c0d808a13683ee3f8a7875b50b43318debda1cec2",
+    "field_labels.json": "cc39f7955ddd942e4691a62b837fa6589e5aea1779d9b23168c0a97697d05e55",
+    "local_config.py": "cbee409d4f75e050122830e6eccaabe4d8d8c16e64938d142384cd645d653332",
+    "package.json": "dec28d665d001ec428e1e459bc0ed0158395b757d26b898bb8f8ade30e6ffbd5",
+    "public_data.py": "e2dc73de302f0858a3692b642bfccc1936ee37775a1805ab4aed68b266515802",
+    "requirements.txt": "5e7a257789f602fbad6509f74cb2bfc992be5f80298e0ee36f7b83469f98c604",
+    "requirements-ocr.txt": "88cc2e2e4a21a4b22056fc7f79ecd221b35196b8e0eae834a72a3d88c372010d",
+    "run_controls.py": "6031f85c45ce32c67c0d60eabe411923c705f79370e024c0a22a26d7368255da",
+    "run_rights_baseline.py": "bc22ea300723b4d747466c846274b54bc890d198694faf87c76c1ff595c2355b",
+    "server.py": "4f5cde9fc627a2a92c2708fe439630f63ecca3e217a2e4f685ad50b6f4ae0669",
+    "start.ps1": "e3735b04577912a0179fdd8975f7297b29b9074beff43ffc468351262d493503",
+    "windows_ocr.py": "f5b537efc4702e106fb565b2f37ce53ceda12c6d7043944e21085dec41f7880b",
+    "web/app.js": "429110e25c413ec82d0c1fc3ef68cd982154009696f6748e7383b06b39f4579d",
+    "web/index.html": "2eefd369b34a0c57878917a395acf560c44c4d8dbbf5f86ce0076c4ebd3acd46",
+    "web/purchase-review.js": "f729219bf3986991d184a34961e7a9300cc98a6fd0e499f4b05823b419690816",
+    "web/styles.css": "cc0fa8823fb23f870f22aec2a9e7829848c316aa65ef041fd235aea540781905",
+    ".env.example": "3a04f1e9f57166781f9d44175143b5c78729f0f569142ac8a6ebbb7bb00ac3b6",
+    "observability.py": "f21af60784549d0abcfdcaf5fd823c4eddfdf64abd2a25ac2cad604cc356625f",
+    "run_phoenix_baseline.py": "e63094be314ede06462598eb28a5eeee8f1c599a1558332b062e247eacf91621",
+    "requirements-observability.txt": "00f6017f1108f57b04e4ecb644690c97e0c81d5fcfada95eb3257d51552a169c"
+  },
+  "initial_files": {
+    "appraisal-round-1.pdf": "c1fd3e0373bbbdac9bb50ee10ebd260c0d96a04943f8a88cbbba6fea222888f1",
+    "manifest.json": "ad2cab319be6c25fd0221e953154d00d4f90321e8176a9dd795c80e30a99345f",
+    "ocr-excerpts.json": "f5ff9e634a087ae38fec1017f0939b670e759052901f05231735fe800f162fae",
+    "reviewed-pages.json": "8d30c4fbb4202ff13e3253072839c9a91fdf7465c0b65d57ac16a253f58011e0",
+    "sale-specification.pdf": "9bf63582149bff2673f8b529fd21093fadae2a39d7f27c90c7edc2bf53e4db62",
+    "status-report-round-1.pdf": "c8568176557892ba644fecccfdf23e2468f714c0d2b1bffecf11f3dfd97dbf77"
+  },
+  "seed_report_sha256": "aa9deeb1747c2be48ff71351ed1639d0a8c5a65c155ce72604504cd53597b136",
+  "code_sha256": "4fc945e79846a04034c44fc7477cc3bb4d4d7530ef8aba57d00d733dbbd70906",
+  "runs": {
+    "sale-scope": {
+      "trace_id": "5625e6641dc5240e46165661596aec2c",
+      "status": "complete",
+      "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+      "verdict": "판단 보류",
+      "model_calls": 2,
+      "tool_calls": 5,
+      "report_rejections": 0,
+      "law_http": [
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:30:39.257005+09:00",
+          "elapsed_seconds": 0.219
+        },
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:30:39.493014+09:00",
+          "elapsed_seconds": 0.25
+        }
+      ],
+      "seconds": 9.86,
+      "usage": {
+        "promptTokenCount": 11319,
+        "candidatesTokenCount": 1423,
+        "cachedContentTokenCount": 6068,
+        "thoughtsTokenCount": 0,
+        "toolUsePromptTokenCount": 0,
+        "totalTokenCount": 12742
+      },
+      "unknown_usage_calls": 0,
+      "flushed": true
+    },
+    "occupancy-deposit": {
+      "trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+      "status": "incomplete",
+      "stop_reason": "Gemini 응답에서 완료된 도구 호출을 받지 못했습니다 (MAX_TOKENS).",
+      "verdict": null,
+      "model_calls": 4,
+      "tool_calls": 6,
+      "report_rejections": 2,
+      "law_http": [
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:30:47.637766+09:00",
+          "elapsed_seconds": 0.188
+        },
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:30:47.834985+09:00",
+          "elapsed_seconds": 0.25
+        }
+      ],
+      "seconds": 21.28,
+      "usage": {
+        "promptTokenCount": 28122,
+        "candidatesTokenCount": 8764,
+        "cachedContentTokenCount": 16187,
+        "thoughtsTokenCount": 0,
+        "toolUsePromptTokenCount": 0,
+        "totalTokenCount": 36886
+      },
+      "unknown_usage_calls": 0,
+      "flushed": true
+    },
+    "follow-up": {
+      "trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+      "status": "complete",
+      "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+      "verdict": "판단 보류",
+      "model_calls": 6,
+      "tool_calls": 9,
+      "report_rejections": 3,
+      "law_http": [
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:31:09.936521+09:00",
+          "elapsed_seconds": 0.203
+        },
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:31:10.136596+09:00",
+          "elapsed_seconds": 0.219
+        },
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:31:17.662027+09:00",
+          "elapsed_seconds": 0.234
+        },
+        {
+          "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+          "status": 200,
+          "started_at": "2026-12-13T00:31:17.884781+09:00",
+          "elapsed_seconds": 0.235
+        }
+      ],
+      "seconds": 18.06,
+      "usage": {
+        "promptTokenCount": 50542,
+        "candidatesTokenCount": 5018,
+        "cachedContentTokenCount": 30369,
+        "thoughtsTokenCount": 0,
+        "toolUsePromptTokenCount": 0,
+        "totalTokenCount": 55560
+      },
+      "unknown_usage_calls": 0,
+      "flushed": true
+    }
+  }
+}

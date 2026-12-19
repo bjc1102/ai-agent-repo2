@@ -1,0 +1,796 @@
+{
+  "request": "이 물건에서 무엇을 사게 되나요? 매각 뒤 남는 권리와 실제 점유, 낙찰자가 추가로 부담할 임차보증금이 있는지도 문서 쪽과 관련 법령을 근거로 알려 주세요.",
+  "state": "complete",
+  "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+  "started_at": "2026-12-18T22:45:29.630140+09:00",
+  "finished_at": "2026-12-18T22:45:45.938654+09:00",
+  "elapsed_seconds": 17.14,
+  "model": "gemini-3.1-flash-lite",
+  "model_calls": 5,
+  "read_pages": {
+    "specification-1": [
+      1,
+      2
+    ],
+    "status_report-1": [
+      1
+    ],
+    "appraisal-1": [
+      4
+    ]
+  },
+  "input_mode": "limited_document_excerpts",
+  "analysis_mode": "document_review",
+  "execution_budget": {
+    "limit": 64,
+    "used": 20,
+    "used_by_event": {
+      "model": 5,
+      "tool": 10,
+      "http": 5
+    },
+    "blocked_event": null
+  },
+  "document_progress": {
+    "read": [
+      "appraisal",
+      "specification",
+      "status_report"
+    ],
+    "unread_required": [],
+    "unavailable": [
+      "registry"
+    ],
+    "unread_specification_parts": []
+  },
+  "external_sources": {
+    "law-001248-000300": {
+      "id": "law-001248-000300",
+      "kind": "law",
+      "label": "주택임대차보호법 제3조",
+      "effective_date": "20260102",
+      "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+      "provider": "법제처 국가법령정보센터"
+    },
+    "law-009290-009100": {
+      "id": "law-009290-009100",
+      "kind": "law",
+      "label": "민사집행법 제91조",
+      "effective_date": "20260201",
+      "url": "https://www.law.go.kr/법령/%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EB%B2%95/%EC%A0%9C91%EC%A1%B0",
+      "provider": "법제처 국가법령정보센터"
+    },
+    "law-001248-000305": {
+      "id": "law-001248-000305",
+      "kind": "law",
+      "label": "주택임대차보호법 제3조의5",
+      "effective_date": "20260102",
+      "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0%EC%9D%985",
+      "provider": "법제처 국가법령정보센터"
+    }
+  },
+  "documents": {
+    "specification-1": {
+      "kind": "specification",
+      "name": "매각물건명세서",
+      "pages": 2,
+      "unreadable_pages": [],
+      "unavailable_excerpts": []
+    },
+    "status_report-1": {
+      "kind": "status_report",
+      "name": "현황조사서 (열람자료 변환본)",
+      "pages": 1,
+      "unreadable_pages": [],
+      "unavailable_excerpts": []
+    },
+    "appraisal-1": {
+      "kind": "appraisal",
+      "name": "감정평가서",
+      "pages": 22,
+      "unreadable_pages": [],
+      "unavailable_excerpts": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  },
+  "model_responses": [
+    {
+      "call": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 6184,
+        "candidatesTokenCount": 115,
+        "totalTokenCount": 6299,
+        "cachedContentTokenCount": 4062,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6184
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4062
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": []
+    },
+    {
+      "call": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 7862,
+        "candidatesTokenCount": 162,
+        "totalTokenCount": 8024,
+        "cachedContentTokenCount": 4052,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7862
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4052
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "call": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 9860,
+        "candidatesTokenCount": 1344,
+        "totalTokenCount": 11204,
+        "cachedContentTokenCount": 6075,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 9860
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6075
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "call": 4,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 11279,
+        "candidatesTokenCount": 1319,
+        "totalTokenCount": 12598,
+        "cachedContentTokenCount": 8105,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 11279
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8105
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "call": 5,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 12932,
+        "candidatesTokenCount": 1352,
+        "totalTokenCount": 14284,
+        "cachedContentTokenCount": 10137,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 12932
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 10137
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "number": 1,
+      "tool": "read_page",
+      "model_call": 1,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_id": "specification-1",
+        "page": 1,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "specification"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": [
+            {
+              "document_id": "specification-1",
+              "page": 2,
+              "part": 1,
+              "sections": [
+                "land_right",
+                "unit"
+              ]
+            }
+          ]
+        },
+        "specification_excerpt_fields": {
+          "1-5": "priority",
+          "1-6": "lien_notice",
+          "1-7": "inherited_section",
+          "1-8": "inherited_lease",
+          "1-9": "unpaid_balance",
+          "1-10": "distribution_filing",
+          "1-11": "filing_note"
+        },
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [
+          "1-10"
+        ],
+        "excerpt_ids": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5",
+          "1-6",
+          "1-7",
+          "1-8",
+          "1-9",
+          "1-10",
+          "1-11"
+        ],
+        "characters": 315
+      }
+    },
+    {
+      "number": 2,
+      "tool": "read_page",
+      "model_call": 1,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_id": "specification-1",
+        "page": 2,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "specification"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": []
+        },
+        "specification_excerpt_fields": {
+          "1-13": "unit",
+          "1-14": "land_right"
+        },
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "excerpt_ids": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5",
+          "1-6",
+          "1-7",
+          "1-8",
+          "1-9",
+          "1-10",
+          "1-11",
+          "1-12",
+          "1-13",
+          "1-14"
+        ],
+        "characters": 263
+      }
+    },
+    {
+      "number": 3,
+      "tool": "read_page",
+      "model_call": 1,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_id": "status_report-1",
+        "page": 1,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [
+            "appraisal"
+          ],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": []
+        },
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "excerpt_ids": [
+          "1-1",
+          "1-2"
+        ],
+        "characters": 27
+      }
+    },
+    {
+      "number": 4,
+      "tool": "read_page",
+      "model_call": 1,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_id": "appraisal-1",
+        "page": 4,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "appraisal",
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": []
+        },
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "excerpt_ids": [
+          "1-1"
+        ],
+        "characters": 4
+      }
+    },
+    {
+      "number": 5,
+      "tool": "lookup_law_article",
+      "model_call": 2,
+      "elapsed_seconds": 0.515,
+      "input": {
+        "law_name": "주택임대차보호법",
+        "article": 3,
+        "sub_article": 0
+      },
+      "result": {
+        "status": "ok",
+        "characters": 768,
+        "source": {
+          "id": "law-001248-000300",
+          "kind": "law",
+          "label": "주택임대차보호법 제3조",
+          "effective_date": "20260102",
+          "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+            "status": 200,
+            "started_at": "2026-12-18T22:45:32.829994+09:00",
+            "elapsed_seconds": 0.265
+          },
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-18T22:45:33.100890+09:00",
+            "elapsed_seconds": 0.234
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "tool": "lookup_law_article",
+      "model_call": 2,
+      "elapsed_seconds": 0.453,
+      "input": {
+        "law_name": "민사집행법",
+        "article": 91,
+        "sub_article": 0
+      },
+      "result": {
+        "status": "ok",
+        "characters": 378,
+        "source": {
+          "id": "law-009290-009100",
+          "kind": "law",
+          "label": "민사집행법 제91조",
+          "effective_date": "20260201",
+          "url": "https://www.law.go.kr/법령/%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EB%B2%95/%EC%A0%9C91%EC%A1%B0",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+            "status": 200,
+            "started_at": "2026-12-18T22:45:33.338206+09:00",
+            "elapsed_seconds": 0.203
+          },
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-18T22:45:33.553989+09:00",
+            "elapsed_seconds": 0.234
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "tool": "lookup_law_article",
+      "model_call": 2,
+      "elapsed_seconds": 0.25,
+      "input": {
+        "law_name": "주택임대차보호법",
+        "article": 3,
+        "sub_article": 5
+      },
+      "result": {
+        "status": "ok",
+        "characters": 133,
+        "source": {
+          "id": "law-001248-000305",
+          "kind": "law",
+          "label": "주택임대차보호법 제3조의5",
+          "effective_date": "20260102",
+          "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0%EC%9D%985",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-18T22:45:33.794902+09:00",
+            "elapsed_seconds": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "tool": "submit_report",
+      "model_call": 3,
+      "elapsed_seconds": 0.016,
+      "input": {
+        "document_checks": [
+          "rights",
+          "property",
+          "liabilities",
+          "occupancy"
+        ]
+      },
+      "result": {
+        "document_progress": {
+          "read": [
+            "appraisal",
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": []
+        },
+        "error": "매각 대상 행의 appraisal_evidence에는 해당 문서 유형에서 읽은 발췌를 넣으세요."
+      }
+    },
+    {
+      "number": 9,
+      "tool": "submit_report",
+      "model_call": 4,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_checks": [
+          "occupancy",
+          "liabilities",
+          "property",
+          "rights"
+        ]
+      },
+      "result": {
+        "document_progress": {
+          "read": [
+            "appraisal",
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [],
+          "unavailable": [
+            "registry"
+          ],
+          "unread_specification_parts": []
+        },
+        "error": "배당요구일과 별도로 명세서의 배당요구종기 날짜를 적고 종기 발췌를 따로 인용하세요. 매각 대상 행에 추가할 감정평가서 인용은 같은 전유면적을 뒷받침해야 합니다. 해당 발췌를 읽지 않았다면 appraisal_evidence를 비우세요. 발췌의 내용과 인용을 함께 추가하세요: priority(specification-1 1쪽 1-5), lien_notice(specification-1 1쪽 1-6)",
+        "issues": [
+          {
+            "field": "document_checks.liabilities",
+            "message": "배당요구일과 별도로 명세서의 배당요구종기 날짜를 적고 종기 발췌를 따로 인용하세요."
+          },
+          {
+            "field": "document_checks.property",
+            "message": "매각 대상 행에 추가할 감정평가서 인용은 같은 전유면적을 뒷받침해야 합니다. 해당 발췌를 읽지 않았다면 appraisal_evidence를 비우세요."
+          },
+          {
+            "field": "document_checks.rights",
+            "message": "발췌의 내용과 인용을 함께 추가하세요: priority(specification-1 1쪽 1-5), lien_notice(specification-1 1쪽 1-6)"
+          }
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "tool": "submit_report",
+      "model_call": 5,
+      "elapsed_seconds": 0.0,
+      "input": {
+        "document_checks": [
+          "rights",
+          "property",
+          "liabilities",
+          "occupancy"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "scope": "documents",
+        "verdict": "판단 보류"
+      }
+    }
+  ],
+  "report": {
+    "document_checks": {
+      "rights": {
+        "status": "추가 확인",
+        "facts": "최선순위 설정은 2022년 5월 3일 압류이며, 유치권 행사 중이라는 표지가 있으나 성립 여부는 불분명합니다. 을구 10번 임차권등기가 존재합니다.",
+        "effect": "명세서상 매수인에게 대항할 수 있는 임차권등기가 기재되어 있습니다. 최신 등기 기록이 확인되지 않아 권리 순위와 인수 여부는 추가 확인이 필요합니다.",
+        "next_evidence": "최신 등기사항증명서",
+        "external_ids": [
+          "law-009290-009100"
+        ],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-5"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-6"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-8"
+          }
+        ]
+      },
+      "property": {
+        "status": "확인",
+        "facts": "명세서상 4층 401호 전체와 대지권이 매각 대상임을 확인했습니다. 유치권 표지가 있으나 성립 여부는 불분명합니다.",
+        "effect": "4층 401호(전유면적 42.09㎡)와 대지권(165분의 26.3033)이 매각 대상입니다. 별도의 지분 매각 표시가 확인되지 않는 일반적인 형태의 매각입니다.",
+        "next_evidence": "최신 등기사항증명서 확인을 통한 대지권 미등기 및 기타 특이사항 대조",
+        "external_ids": [],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 2,
+            "excerpt_id": "1-13"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 2,
+            "excerpt_id": "1-14"
+          }
+        ]
+      },
+      "liabilities": {
+        "status": "추가 확인",
+        "facts": "임차권등기 보증금은 175,000,000원이며, 배당요구 종기는 2026년 1월 8일, 배당요구 접수일은 2025년 10월 2일입니다.",
+        "effect": "매각물건명세서에 따르면 임차권등기(보증금 175,000,000원)가 있으며, 배당에서 전액 변제되지 않으면 잔액을 매수인이 인수할 수 있습니다. 실제 배당액 및 잔액 인수 여부는 미확인입니다.",
+        "next_evidence": "최신 등기사항증명서 및 배당표 초안 등 실제 배당 자료",
+        "external_ids": [
+          "law-001248-000305"
+        ],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-2"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-8"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-9"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-10"
+          }
+        ]
+      },
+      "occupancy": {
+        "status": "추가 확인",
+        "facts": "현황조사서상 폐문부재로 점유자를 만나지 못했으며, 주민등록 전입 세대가 임차인으로 보고되었습니다.",
+        "effect": "조사 당시 폐문부재로 실제 점유자와 전입 세대의 현황을 확인하지 못했습니다. 전입 세대 유무는 기록상 확인이 필요합니다.",
+        "next_evidence": "현장 재조사 및 전입세대 열람 내역 확인",
+        "external_ids": [
+          "law-001248-000300"
+        ],
+        "evidence": [
+          {
+            "document_id": "status_report-1",
+            "page": 1,
+            "excerpt_id": "1-1"
+          },
+          {
+            "document_id": "status_report-1",
+            "page": 1,
+            "excerpt_id": "1-2"
+          }
+        ]
+      }
+    },
+    "assessment": {
+      "scope": "documents",
+      "verdict": "판단 보류",
+      "statement": "본 물건은 매각물건명세서상 매수인에게 대항할 수 있는 임차권등기가 기재되어 있으며, 배당에서 보증금이 전액 변제되지 않을 경우 잔액을 낙찰자가 인수할 수 있습니다. 최신 등기사항증명서가 없어 권리의 선후 관계와 실제 배당 가능액을 단정할 수 없으므로 판단을 보류합니다.",
+      "external_ids": [
+        "law-001248-000305"
+      ],
+      "evidence": [
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-7"
+        },
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-8"
+        },
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-9"
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "item": "인수 가능한 임차보증금 잔액 및 권리 선후 관계",
+        "reason": "최신 등기사항증명서가 부재하여 대항력 있는 임차인의 실제 순위와 배당 후 낙찰자 인수 잔액을 계산할 수 없음",
+        "check": "권리 순위 및 인수 금액 확인"
+      },
+      {
+        "item": "현재 점유자 및 인도 대상자",
+        "reason": "현황조사서상 폐문부재로 실제 점유 여부를 확인하지 못했음",
+        "check": "실제 점유자 확인"
+      }
+    ]
+  }
+}
