@@ -1,0 +1,15 @@
+{
+  "code_sha256": {
+    "analysis_agent.py": "111ac61c55b6fd31fb8a481caa6912564832b469760bc011d755aceb3df468d6",
+    "document_excerpts.py": "4b6363634c31a035598a2d09bca6b8914c9b5e3e8e31bbbab1a065e80a552528",
+    "document_review.py": "c0bd9a6b05e4ee6a1e40df951de833863eb6e99b822adea4f73b2fb0c8e51f08",
+    "public_data.py": "de2e52ce4a609a705e703a894786dc6cfc2f5dd78ee26e805b66e6906a302bc6"
+  },
+  "reference_sha256": "eed2267ecaf70880d2fcea9b8fb9dc4841bf545d14c1d70bfc80eb7d69823441",
+  "input_files": {
+    "appraisal.pdf": "77b55dc8504766703362327514a3e350b27ebff10c4fb400cbdd3dd870fa7fd1",
+    "specification.pdf": "6d120bf38559c448b0763b2e42a7963dfa2c428d344b2a509f9732ab959b464f",
+    "status-report.pdf": "13122a06a4be4f990cfd5e07af527ff37c1d61d8c5553ca7d2119d45db827558"
+  },
+  "model": "gemini-3.1-flash-lite"
+}

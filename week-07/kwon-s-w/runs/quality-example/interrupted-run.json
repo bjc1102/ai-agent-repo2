@@ -1,0 +1,409 @@
+{
+  "state": "incomplete",
+  "stop_reason": "Gemini API 요청 실패 (HTTP 429). AI Studio에서 프로젝트의 모델별 호출 한도와 사용량을 확인하세요.",
+  "started_at": "2026-12-18T22:29:31.596033+09:00",
+  "finished_at": "2026-12-18T22:30:31.877627+09:00",
+  "elapsed_seconds": 61.08,
+  "model": "gemini-3.1-flash-lite",
+  "model_calls": 18,
+  "tool_calls": 22,
+  "report_rejections": 16,
+  "model_responses": [
+    {
+      "call": 1,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 6184,
+        "candidatesTokenCount": 216,
+        "totalTokenCount": 6400,
+        "cachedContentTokenCount": 4062,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6184
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4062
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 2,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 9412,
+        "candidatesTokenCount": 1205,
+        "totalTokenCount": 10617,
+        "cachedContentTokenCount": 6078,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 9412
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6078
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 3,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 10692,
+        "candidatesTokenCount": 1205,
+        "totalTokenCount": 11897,
+        "cachedContentTokenCount": 8107,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 10692
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8107
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 4,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 12323,
+        "candidatesTokenCount": 1187,
+        "totalTokenCount": 13510,
+        "cachedContentTokenCount": 10140,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 12323
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 10140
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 5,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 13604,
+        "candidatesTokenCount": 1191,
+        "totalTokenCount": 14795,
+        "cachedContentTokenCount": 10142,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 13604
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 10142
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 6,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 14990,
+        "candidatesTokenCount": 1269,
+        "totalTokenCount": 16259,
+        "cachedContentTokenCount": 12173,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14990
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 12173
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 7,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 16375,
+        "candidatesTokenCount": 1337,
+        "totalTokenCount": 17712,
+        "cachedContentTokenCount": 14205,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 16375
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14205
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 8,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 17828,
+        "candidatesTokenCount": 1337,
+        "totalTokenCount": 19165,
+        "cachedContentTokenCount": 14207,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 17828
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14207
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 9,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 19281,
+        "candidatesTokenCount": 1343,
+        "totalTokenCount": 20624,
+        "cachedContentTokenCount": 16239,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19281
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 16239
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 10,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 20740,
+        "candidatesTokenCount": 1350,
+        "totalTokenCount": 22090,
+        "cachedContentTokenCount": 18272,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 20740
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18272
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 11,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 22206,
+        "candidatesTokenCount": 1346,
+        "totalTokenCount": 23552,
+        "cachedContentTokenCount": 18274,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22206
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18274
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 12,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 23668,
+        "candidatesTokenCount": 1336,
+        "totalTokenCount": 25004,
+        "cachedContentTokenCount": 20307,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23668
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 20307
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 13,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 25120,
+        "candidatesTokenCount": 1351,
+        "totalTokenCount": 26471,
+        "cachedContentTokenCount": 22340,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25120
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22340
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 14,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 26587,
+        "candidatesTokenCount": 1388,
+        "totalTokenCount": 27975,
+        "cachedContentTokenCount": 24373,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26587
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 24373
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 15,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 28091,
+        "candidatesTokenCount": 1381,
+        "totalTokenCount": 29472,
+        "cachedContentTokenCount": 24375,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28091
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 24375
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 16,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 29588,
+        "candidatesTokenCount": 1385,
+        "totalTokenCount": 30973,
+        "cachedContentTokenCount": 26408,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 29588
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26408
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 17,
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 31089,
+        "candidatesTokenCount": 1387,
+        "totalTokenCount": 32476,
+        "cachedContentTokenCount": 28442,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 31089
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28442
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "call": 18,
+      "status": "error",
+      "error": "Gemini API 요청 실패 (HTTP 429). AI Studio에서 프로젝트의 모델별 호출 한도와 사용량을 확인하세요."
+    }
+  ]
+}

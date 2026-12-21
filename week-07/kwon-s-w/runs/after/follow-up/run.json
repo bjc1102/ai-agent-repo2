@@ -1,0 +1,603 @@
+{
+  "state": "complete",
+  "request": "지난번에 확인하지 못한 점유 문제부터 이어서 봐 주세요. 법제처 API로 주택임대차보호법 제3조를 확인하고 이번 문서에서 확인한 것과 미확인 사항을 알려주세요.",
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "input_mode": "limited_document_excerpts",
+  "model_calls": 4,
+  "started_at": "2026-12-17T21:20:21.518925+09:00",
+  "finished_at": "2026-12-17T21:20:31.449310+09:00",
+  "elapsed_seconds": 11.78,
+  "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+  "trace_id": "67404fbff25e4031e2e3ec45bfcf5c2e",
+  "analysis_mode": "document_review",
+  "document_progress": {
+    "read": [
+      "appraisal",
+      "specification",
+      "status_report"
+    ],
+    "unread_required": [],
+    "unavailable": [
+      "registry"
+    ]
+  },
+  "initial_document_progress": {
+    "read": [],
+    "unread_required": [
+      "appraisal",
+      "specification",
+      "status_report"
+    ],
+    "unavailable": [
+      "registry"
+    ]
+  },
+  "document_check_labels": {
+    "property": "1. 내가 무엇을 사는지",
+    "rights": "2. 매각 뒤 남을 수 있는 권리",
+    "occupancy": "3. 점유와 입주에 미치는 영향",
+    "liabilities": "4. 입찰가 외에 부담할 수 있는 금액"
+  },
+  "read_pages": {
+    "specification-1": [
+      1
+    ],
+    "status_report-1": [
+      2
+    ],
+    "appraisal-1": [
+      2
+    ]
+  },
+  "execution_budget": {
+    "limit": 64,
+    "used": 15,
+    "used_by_event": {
+      "model": 4,
+      "tool": 7,
+      "http": 4
+    },
+    "blocked_event": null
+  },
+  "external_sources": {
+    "law-001248-000300": {
+      "id": "law-001248-000300",
+      "kind": "law",
+      "label": "주택임대차보호법 제3조",
+      "effective_date": "20260102",
+      "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+      "provider": "법제처 국가법령정보센터"
+    },
+    "law-009290-009100": {
+      "id": "law-009290-009100",
+      "kind": "law",
+      "label": "민사집행법 제91조",
+      "effective_date": "20260201",
+      "url": "https://www.law.go.kr/법령/%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EB%B2%95/%EC%A0%9C91%EC%A1%B0",
+      "provider": "법제처 국가법령정보센터"
+    }
+  },
+  "documents": {
+    "specification-1": {
+      "name": "매각물건명세서",
+      "kind": "specification",
+      "pages": 2,
+      "unreadable_pages": [],
+      "unavailable_excerpts": []
+    },
+    "status_report-1": {
+      "name": "현황조사서 (열람자료 변환본)",
+      "kind": "status_report",
+      "pages": 4,
+      "unreadable_pages": [],
+      "unavailable_excerpts": [
+        1,
+        4
+      ]
+    },
+    "appraisal-1": {
+      "name": "감정평가서",
+      "kind": "appraisal",
+      "pages": 22,
+      "reviewed_pages": [
+        2,
+        6,
+        7
+      ],
+      "ocr_pages": [
+        12
+      ],
+      "unreadable_pages": [
+        1,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "unavailable_excerpts": []
+    }
+  },
+  "model_responses": [
+    {
+      "call": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 5608,
+        "candidatesTokenCount": 144,
+        "totalTokenCount": 5752,
+        "cachedContentTokenCount": 2029,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5608
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2029
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": []
+    },
+    {
+      "call": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 7228,
+        "candidatesTokenCount": 1056,
+        "totalTokenCount": 8284,
+        "cachedContentTokenCount": 4048,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7228
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4048
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "call": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 8405,
+        "candidatesTokenCount": 51,
+        "totalTokenCount": 8456,
+        "cachedContentTokenCount": 6075,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8405
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6075
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "call": 4,
+      "model": "gemini-3.1-flash-lite",
+      "status": "STOP",
+      "usage": {
+        "promptTokenCount": 9046,
+        "candidatesTokenCount": 1171,
+        "totalTokenCount": 10217,
+        "cachedContentTokenCount": 6073,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 9046
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6073
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "tool_results_in_input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "session_memory": {
+    "lookup": "hit",
+    "reason": "unchanged_documents",
+    "saved": true
+  },
+  "tool_calls": [
+    {
+      "model_call": 1,
+      "tool": "lookup_law_article",
+      "elapsed_seconds": 0.5,
+      "number": 1,
+      "input": {
+        "law_name": "주택임대차보호법",
+        "article": 3,
+        "sub_article": 0
+      },
+      "result": {
+        "status": "ok",
+        "source": {
+          "id": "law-001248-000300",
+          "kind": "law",
+          "label": "주택임대차보호법 제3조",
+          "effective_date": "20260102",
+          "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+            "status": 200,
+            "started_at": "2026-12-17T21:20:22.909702+09:00",
+            "elapsed_seconds": 0.219
+          },
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-17T21:20:23.138505+09:00",
+            "elapsed_seconds": 0.281
+          }
+        ],
+        "characters": 768
+      }
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "elapsed_seconds": 0.0,
+      "number": 2,
+      "input": {
+        "document_id": "specification-1",
+        "page": 1,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "excerpt_ids": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5"
+        ],
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "characters": 138,
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "specification"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ],
+          "unavailable": [
+            "registry"
+          ]
+        }
+      }
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "elapsed_seconds": 0.0,
+      "number": 3,
+      "input": {
+        "document_id": "status_report-1",
+        "page": 2,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "excerpt_ids": [
+          "1-1",
+          "1-2"
+        ],
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "characters": 15,
+        "reviewed_page": false,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [
+            "appraisal"
+          ],
+          "unavailable": [
+            "registry"
+          ]
+        }
+      }
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "elapsed_seconds": 0.0,
+      "number": 4,
+      "input": {
+        "document_id": "appraisal-1",
+        "page": 2,
+        "part": 1
+      },
+      "result": {
+        "status": "read",
+        "excerpt_ids": [
+          "1-1",
+          "1-2"
+        ],
+        "sale_scope_excerpt_ids": [],
+        "distribution_filing_excerpt_ids": [],
+        "characters": 35,
+        "reviewed_page": true,
+        "ocr_page": false,
+        "document_progress": {
+          "read": [
+            "appraisal",
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [],
+          "unavailable": [
+            "registry"
+          ]
+        }
+      }
+    },
+    {
+      "model_call": 2,
+      "tool": "submit_report",
+      "elapsed_seconds": 0.0,
+      "number": 5,
+      "input": {
+        "section_names": [
+          "document_checks",
+          "unknowns"
+        ]
+      },
+      "result": {
+        "document_progress": {
+          "read": [
+            "appraisal",
+            "specification",
+            "status_report"
+          ],
+          "unread_required": [],
+          "unavailable": [
+            "registry"
+          ]
+        },
+        "error": "등기 권리가 매각으로 소멸하는 원칙에는 민사집행법 제91조를 조회해 인용하세요.",
+        "issues": [
+          {
+            "field": "document_checks.rights",
+            "message": "등기 권리가 매각으로 소멸하는 원칙에는 민사집행법 제91조를 조회해 인용하세요."
+          }
+        ]
+      }
+    },
+    {
+      "model_call": 3,
+      "tool": "lookup_law_article",
+      "elapsed_seconds": 0.516,
+      "number": 6,
+      "input": {
+        "law_name": "민사집행법",
+        "article": 91,
+        "sub_article": 0
+      },
+      "result": {
+        "status": "ok",
+        "source": {
+          "id": "law-009290-009100",
+          "kind": "law",
+          "label": "민사집행법 제91조",
+          "effective_date": "20260201",
+          "url": "https://www.law.go.kr/법령/%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EB%B2%95/%EC%A0%9C91%EC%A1%B0",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+            "status": 200,
+            "started_at": "2026-12-17T21:20:27.582171+09:00",
+            "elapsed_seconds": 0.203
+          },
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-17T21:20:27.781235+09:00",
+            "elapsed_seconds": 0.313
+          }
+        ],
+        "characters": 378
+      }
+    },
+    {
+      "model_call": 4,
+      "tool": "submit_report",
+      "elapsed_seconds": 0.0,
+      "number": 7,
+      "input": {
+        "section_names": [
+          "document_checks",
+          "unknowns"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "scope": "documents",
+        "verdict": "판단 보류"
+      }
+    }
+  ],
+  "report": {
+    "assessment": {
+      "scope": "documents",
+      "verdict": "판단 보류",
+      "statement": "매각물건명세서상 점유자와 임대차 관계가 기재되어 있으나, 주택임대차보호법 제3조가 정하는 인도와 주민등록 요건을 확인할 수 없어 대항력 유무를 판단할 수 없습니다. 또한 등기된 권리의 매각 후 소멸 여부는 민사집행법 제91조에 따라 판단해야 하나, 최신 등기사항증명서가 부재하여 말소기준권리와의 순위를 확정할 수 없습니다. 따라서 모든 권리 및 점유 관계는 판단을 보류합니다.",
+      "external_ids": [
+        "law-001248-000300",
+        "law-009290-009100"
+      ],
+      "evidence": [
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-5"
+        }
+      ]
+    },
+    "document_checks": {
+      "rights": {
+        "status": "추가 확인",
+        "facts": "최선순위 설정은 2018.12.05. 근저당권이며 2025.03.07. 전세권 등기가 있습니다. 최신 등기 변동 사항을 확인해야 합니다.",
+        "effect": "등기 권리의 매각 후 소멸 여부는 확인되지 않습니다. 민사집행법 제91조 제3항에 따라 저당권 등에 대항할 수 없는 권리는 매각으로 소멸하나, 현재 자료로는 순위 확인이 어렵습니다.",
+        "next_evidence": "최신 등기사항증명서(을구) 발급 후 말소기준권리 대조 필요",
+        "external_ids": [
+          "law-009290-009100"
+        ],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-1"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-3"
+          }
+        ]
+      },
+      "liabilities": {
+        "status": "추가 확인",
+        "facts": "명세서상 보증금 5,000,000원 및 전세권 등기가 확인되나, 배당요구 접수 여부는 미확인 상태입니다.",
+        "effect": "임차인의 보증금 인수 여부와 금액은 미확인입니다.",
+        "next_evidence": "배당요구 신청서 및 접수증 확인 필요",
+        "external_ids": [],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-3"
+          },
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-5"
+          }
+        ]
+      },
+      "property": {
+        "status": "추가 확인",
+        "facts": "명세서에는 2분의 1 소유자로 기재되어 있으며, 감정평가액은 981,000,000원입니다. 정확한 지분 확인을 위해 등기 대조가 필요합니다.",
+        "effect": "매각 물건의 범위와 지분 기재가 혼재되어 매각 범위를 단정할 수 없습니다.",
+        "next_evidence": "최신 등기사항증명서(갑구) 확인 후 지분 대조 필요",
+        "external_ids": [],
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-2"
+          },
+          {
+            "document_id": "appraisal-1",
+            "page": 2,
+            "excerpt_id": "1-1"
+          }
+        ]
+      },
+      "occupancy": {
+        "status": "추가 확인",
+        "facts": "현황조사 결과 점유 관계가 미상입니다. 주택임대차보호법 제3조에 따라 인도와 주민등록을 마쳐야 대항력이 발생하므로, 추가적인 입증 자료가 필요합니다.",
+        "effect": "현재 점유자 및 대항력 발생 여부는 미확인입니다.",
+        "next_evidence": "최신 주민등록전입세대 열람 내역 및 현장 방문 확인 필요",
+        "external_ids": [
+          "law-001248-000300"
+        ],
+        "evidence": [
+          {
+            "document_id": "status_report-1",
+            "page": 2,
+            "excerpt_id": "1-1"
+          }
+        ]
+      }
+    },
+    "unknowns": [
+      {
+        "item": "매각 대상 지분의 구체적 범위",
+        "reason": "명세서상 2분의 1 소유자로 기재된 부분의 정확한 확인을 위한 등기자료 부족",
+        "check": "매각 범위 및 지분 확인"
+      },
+      {
+        "item": "실제 점유 여부 및 전입신고일",
+        "reason": "현황조사상 점유 관계 미상이며, 대항력 입증 주민등록 내역 부재",
+        "check": "대항력 요건 확인"
+      },
+      {
+        "item": "임차인 배당요구 접수 여부 및 금액",
+        "reason": "명세서상 배당요구 종기 기재는 있으나 접수 여부를 확인할 증빙 부족",
+        "check": "배당 절차 확인"
+      }
+    ]
+  }
+}

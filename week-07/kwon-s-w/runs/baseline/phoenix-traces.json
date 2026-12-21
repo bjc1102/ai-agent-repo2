@@ -1,0 +1,1659 @@
+{
+  "sale-scope": {
+    "trace": {
+      "id": "VHJhY2U6NA==",
+      "trace_id": "5625e6641dc5240e46165661596aec2c",
+      "project_id": "UHJvamVjdDoy",
+      "start_time": "2026-12-12T15:30:35.451786+00:00",
+      "end_time": "2026-12-12T15:30:45.326887+00:00",
+      "token_count_prompt": 11319,
+      "token_count_completion": 1423,
+      "token_count_total": 12742,
+      "spans": null
+    },
+    "spans": [
+      {
+        "name": "auction.review",
+        "span_kind": "AGENT",
+        "parent_id": null,
+        "start_time": "2026-12-12T15:30:35.451Z",
+        "end_time": "2026-12-12T15:30:45.326Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "34ccf0aa55f20e69",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "scenario": "sale-scope",
+          "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+          "document_review": true,
+          "verdict": "판단 보류",
+          "model_calls": 2,
+          "run_state": "complete",
+          "tool_calls": 5
+        },
+        "attributes.openinference.span.kind": "AGENT",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "documents.prepare",
+        "span_kind": "CHAIN",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:35.486Z",
+        "end_time": "2026-12-12T15:30:35.852Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "e1054d826a3cb17b",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "document_count": 3
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:35.852Z",
+        "end_time": "2026-12-12T15:30:39.254Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "78485afea758beb0",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "model_turn": 1
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 5029.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 4,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 146.0,
+        "attributes.llm.token_count.total": 5175.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 2027.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:39.254Z",
+        "end_time": "2026-12-12T15:30:39.254Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "12c828d5f92b0682",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "page": 1,
+          "model_turn": 1,
+          "document_id": "specification-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:39.254Z",
+        "end_time": "2026-12-12T15:30:39.255Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "7d1b836a7aa7b13e",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "page": 6,
+          "model_turn": 1,
+          "document_id": "appraisal-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": [
+            "status_report"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "lookup_law_article",
+        "span_kind": "TOOL",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:39.255Z",
+        "end_time": "2026-12-12T15:30:39.745Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "42fd944e709e5245",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "model_turn": 1,
+          "http_requests": 2,
+          "law_label": "민사집행법 제91조",
+          "source_id": "law-009290-009100"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:39.255Z",
+        "end_time": "2026-12-12T15:30:39.255Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "8480d05a5f1f3657",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "page": 2,
+          "model_turn": 1,
+          "document_id": "status_report-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": []
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "42fd944e709e5245",
+        "start_time": "2026-12-12T15:30:39.257Z",
+        "end_time": "2026-12-12T15:30:39.492Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "969aecd68d1eb0a8",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawSearch.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "42fd944e709e5245",
+        "start_time": "2026-12-12T15:30:39.493Z",
+        "end_time": "2026-12-12T15:30:39.745Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "1aad246edc0e58a8",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawService.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:39.746Z",
+        "end_time": "2026-12-12T15:30:45.312Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "e6737b732977de83",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "model_turn": 2
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 6290.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1277.0,
+        "attributes.llm.token_count.total": 7567.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 4041.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "34ccf0aa55f20e69",
+        "start_time": "2026-12-12T15:30:45.313Z",
+        "end_time": "2026-12-12T15:30:45.317Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "35a983df8121167e",
+        "context.trace_id": "5625e6641dc5240e46165661596aec2c",
+        "attributes.auction": {
+          "model_turn": 2,
+          "report_accepted": true
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      }
+    ]
+  },
+  "occupancy-deposit": {
+    "trace": {
+      "id": "VHJhY2U6NQ==",
+      "trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+      "project_id": "UHJvamVjdDoy",
+      "start_time": "2026-12-12T15:30:45.505198+00:00",
+      "end_time": "2026-12-12T15:31:06.796535+00:00",
+      "token_count_prompt": 28122,
+      "token_count_completion": 8764,
+      "token_count_total": 36886,
+      "spans": null
+    },
+    "spans": [
+      {
+        "name": "auction.review",
+        "span_kind": "AGENT",
+        "parent_id": null,
+        "start_time": "2026-12-12T15:30:45.505Z",
+        "end_time": "2026-12-12T15:31:06.796Z",
+        "status_code": "ERROR",
+        "status_message": "incomplete_review",
+        "events": [],
+        "context.span_id": "b4a4f79012d1ee56",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "scenario": "occupancy-deposit",
+          "stop_reason": "Gemini 응답에서 완료된 도구 호출을 받지 못했습니다 (MAX_TOKENS).",
+          "document_review": true,
+          "model_calls": 4,
+          "run_state": "incomplete",
+          "tool_calls": 6
+        },
+        "attributes.openinference.span.kind": "AGENT",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "documents.prepare",
+        "span_kind": "CHAIN",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:45.612Z",
+        "end_time": "2026-12-12T15:30:46.282Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "de3bdbcc1bf69215",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "document_count": 3
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:46.282Z",
+        "end_time": "2026-12-12T15:30:47.637Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "5fd5c8dbc87421fe",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 1
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 5031.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 4,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 141.0,
+        "attributes.llm.token_count.total": 5172.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 2027.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "lookup_law_article",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:47.637Z",
+        "end_time": "2026-12-12T15:30:48.091Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "ae60ce4c7e5cc56f",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 1,
+          "http_requests": 2,
+          "law_label": "주택임대차보호법 제3조",
+          "source_id": "law-001248-000300"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "ae60ce4c7e5cc56f",
+        "start_time": "2026-12-12T15:30:47.637Z",
+        "end_time": "2026-12-12T15:30:47.834Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "ad68ec0ab3c53121",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawSearch.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "ae60ce4c7e5cc56f",
+        "start_time": "2026-12-12T15:30:47.834Z",
+        "end_time": "2026-12-12T15:30:48.090Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "ad9a678e665a3bad",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawService.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:48.091Z",
+        "end_time": "2026-12-12T15:30:48.091Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "2814ae01ff465994",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "page": 2,
+          "model_turn": 1,
+          "document_id": "status_report-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": [
+            "appraisal"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:48.091Z",
+        "end_time": "2026-12-12T15:30:48.091Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "72ee35e1e7d149e6",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "page": 1,
+          "model_turn": 1,
+          "document_id": "specification-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:48.092Z",
+        "end_time": "2026-12-12T15:30:52.022Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "935bf4e7cece1f95",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 2
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 6575.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1006.0,
+        "attributes.llm.token_count.total": 7581.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 4043.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:48.092Z",
+        "end_time": "2026-12-12T15:30:48.092Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "0828395930cbb85f",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "page": 2,
+          "model_turn": 1,
+          "document_id": "appraisal-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": []
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:52.022Z",
+        "end_time": "2026-12-12T15:30:52.024Z",
+        "status_code": "ERROR",
+        "status_message": "missing_sale_scope_citation",
+        "events": [],
+        "context.span_id": "ea01844c231f0c06",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 2,
+          "unread_required": [],
+          "report_accepted": false,
+          "rejection_reason": "missing_sale_scope_citation"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:52.024Z",
+        "end_time": "2026-12-12T15:30:55.031Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "2cd9408584d6a36f",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 3
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 7659.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1121.0,
+        "attributes.llm.token_count.total": 8780.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 4045.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:55.032Z",
+        "end_time": "2026-12-12T15:30:55.033Z",
+        "status_code": "ERROR",
+        "status_message": "invalid_distribution_evidence",
+        "events": [],
+        "context.span_id": "b24e0efb4f143365",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 3,
+          "unread_required": [],
+          "report_accepted": false,
+          "rejection_reason": "invalid_distribution_evidence"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "b4a4f79012d1ee56",
+        "start_time": "2026-12-12T15:30:55.033Z",
+        "end_time": "2026-12-12T15:31:06.789Z",
+        "status_code": "ERROR",
+        "status_message": "no_complete_tool_call",
+        "events": [],
+        "context.span_id": "dd8fdba81dc6b83b",
+        "context.trace_id": "de6bc5c18fca8f8925c7c96f24ac7bb1",
+        "attributes.auction": {
+          "model_turn": 4
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 8857.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "MAX_TOKENS",
+          "tool_requests": 0,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 6496.0,
+        "attributes.llm.token_count.total": 15353.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 6072.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      }
+    ]
+  },
+  "follow-up": {
+    "trace": {
+      "id": "VHJhY2U6Ng==",
+      "trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+      "project_id": "UHJvamVjdDoy",
+      "start_time": "2026-12-12T15:31:07.763346+00:00",
+      "end_time": "2026-12-12T15:31:25.840138+00:00",
+      "token_count_prompt": 50542,
+      "token_count_completion": 5018,
+      "token_count_total": 55560,
+      "spans": null
+    },
+    "spans": [
+      {
+        "name": "auction.review",
+        "span_kind": "AGENT",
+        "parent_id": null,
+        "start_time": "2026-12-12T15:31:07.763Z",
+        "end_time": "2026-12-12T15:31:25.840Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "54e0a62a54f7549f",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "scenario": "follow-up",
+          "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+          "document_review": true,
+          "memory_reason": "unchanged_documents",
+          "verdict": "판단 보류",
+          "tool_calls": 9,
+          "model_calls": 6,
+          "run_state": "complete",
+          "memory_lookup": "hit"
+        },
+        "attributes.openinference.span.kind": "AGENT",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": "ef14c9bfd8676cb1e4bc2c4df80b27adfd24ebd8683352b2b5bcc9b7fc6a60fa"
+      },
+      {
+        "name": "documents.prepare",
+        "span_kind": "CHAIN",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:07.850Z",
+        "end_time": "2026-12-12T15:31:08.542Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "5a96af76bf674d71",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "document_count": 3
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "session.recall",
+        "span_kind": "CHAIN",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:08.543Z",
+        "end_time": "2026-12-12T15:31:08.548Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "40ed9d0160c0e836",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "memory_reason": "unchanged_documents",
+          "memory_lookup": "hit"
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:08.548Z",
+        "end_time": "2026-12-12T15:31:09.935Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "020e592391bb2e4d",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 1
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 5356.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 4,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 142.0,
+        "attributes.llm.token_count.total": 5498.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 2028.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "f794d806d2161b50",
+        "start_time": "2026-12-12T15:31:09.936Z",
+        "end_time": "2026-12-12T15:31:10.135Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "1fa3d462b26d9e9b",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawSearch.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "lookup_law_article",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:09.936Z",
+        "end_time": "2026-12-12T15:31:10.362Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "f794d806d2161b50",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 1,
+          "http_requests": 2,
+          "law_label": "주택임대차보호법 제3조",
+          "source_id": "law-001248-000300"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "f794d806d2161b50",
+        "start_time": "2026-12-12T15:31:10.136Z",
+        "end_time": "2026-12-12T15:31:10.362Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "d2ed7d9914dd458b",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawService.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:10.363Z",
+        "end_time": "2026-12-12T15:31:10.363Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "8c44b5f5f1d6053c",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "page": 1,
+          "model_turn": 1,
+          "document_id": "specification-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "unread_required": [
+            "appraisal",
+            "status_report"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:10.363Z",
+        "end_time": "2026-12-12T15:31:10.363Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "8ad4534de1cdc8f5",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "page": 2,
+          "model_turn": 1,
+          "document_id": "status_report-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": [
+            "appraisal"
+          ]
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "read_page",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:10.363Z",
+        "end_time": "2026-12-12T15:31:10.363Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "ae15d58a944762af",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "page": 2,
+          "model_turn": 1,
+          "document_id": "appraisal-1",
+          "excerpt_ids": [
+            "1-1",
+            "1-2"
+          ],
+          "unread_required": []
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:10.363Z",
+        "end_time": "2026-12-12T15:31:13.418Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "56404345e9ee6406",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 2
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 6902.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1012.0,
+        "attributes.llm.token_count.total": 7914.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 4046.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:13.418Z",
+        "end_time": "2026-12-12T15:31:13.419Z",
+        "status_code": "ERROR",
+        "status_message": "missing_document_finding",
+        "events": [],
+        "context.span_id": "b56f2f4b83114497",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 2,
+          "unread_required": [],
+          "report_accepted": false,
+          "rejection_reason": "missing_document_finding"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:13.419Z",
+        "end_time": "2026-12-12T15:31:16.508Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "a05b4ef0c229f99c",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 3
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 7975.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1178.0,
+        "attributes.llm.token_count.total": 9153.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 4047.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:16.509Z",
+        "end_time": "2026-12-12T15:31:16.509Z",
+        "status_code": "ERROR",
+        "status_message": "invalid_citation",
+        "events": [],
+        "context.span_id": "59ab472766e335f9",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 3,
+          "unread_required": [],
+          "report_accepted": false,
+          "rejection_reason": "invalid_citation"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:16.510Z",
+        "end_time": "2026-12-12T15:31:17.661Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "9e6e2d8ec8b94409",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 4
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 9228.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 53.0,
+        "attributes.llm.token_count.total": 9281.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 6074.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "lookup_law_article",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:17.661Z",
+        "end_time": "2026-12-12T15:31:18.124Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "7c20c73200e7569a",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 4,
+          "http_requests": 2,
+          "law_label": "민사집행법 제91조",
+          "source_id": "law-009290-009100"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "7c20c73200e7569a",
+        "start_time": "2026-12-12T15:31:17.662Z",
+        "end_time": "2026-12-12T15:31:17.883Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "4bfcd5ca434e93f5",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawSearch.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "public_api.http",
+        "span_kind": "CHAIN",
+        "parent_id": "7c20c73200e7569a",
+        "start_time": "2026-12-12T15:31:17.884Z",
+        "end_time": "2026-12-12T15:31:18.124Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "6ae749f5c8d5893c",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "http_status": 200
+        },
+        "attributes.openinference.span.kind": "CHAIN",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": {
+          "address": "www.law.go.kr"
+        },
+        "attributes.url": {
+          "path": "/DRF/lawService.do"
+        },
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:18.125Z",
+        "end_time": "2026-12-12T15:31:22.093Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "c17b99b6f3af9720",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 5
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 9857.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1287.0,
+        "attributes.llm.token_count.total": 11144.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 6073.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:22.093Z",
+        "end_time": "2026-12-12T15:31:22.094Z",
+        "status_code": "ERROR",
+        "status_message": "missing_sale_scope_citation",
+        "events": [],
+        "context.span_id": "25605d71c9f87517",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 5,
+          "unread_required": [],
+          "report_accepted": false,
+          "rejection_reason": "missing_sale_scope_citation"
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "gemini.generate_content",
+        "span_kind": "LLM",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:22.094Z",
+        "end_time": "2026-12-12T15:31:25.823Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "6ba3eaed42943eb9",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 6
+        },
+        "attributes.openinference.span.kind": "LLM",
+        "attributes.http": {
+          "response": {
+            "status_code": 200
+          }
+        },
+        "attributes.llm.token_count.completion_details.reasoning": 0.0,
+        "attributes.llm.token_count.prompt": 11224.0,
+        "attributes.llm.provider": "gemini",
+        "attributes.gemini": {
+          "finish_reason": "STOP",
+          "tool_requests": 1,
+          "usage_available": true
+        },
+        "attributes.llm.token_count.completion": 1346.0,
+        "attributes.llm.token_count.total": 12570.0,
+        "attributes.llm.token_count.prompt_details.cache_read": 8101.0,
+        "attributes.llm.model_name": "gemini-3.1-flash-lite",
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      },
+      {
+        "name": "submit_report",
+        "span_kind": "TOOL",
+        "parent_id": "54e0a62a54f7549f",
+        "start_time": "2026-12-12T15:31:25.823Z",
+        "end_time": "2026-12-12T15:31:25.825Z",
+        "status_code": "UNSET",
+        "status_message": "",
+        "events": [],
+        "context.span_id": "375def283ae57200",
+        "context.trace_id": "9abc151d57855053fd898f77eb3c9ac4",
+        "attributes.auction": {
+          "model_turn": 6,
+          "report_accepted": true
+        },
+        "attributes.openinference.span.kind": "TOOL",
+        "attributes.http": null,
+        "attributes.llm.token_count.completion_details.reasoning": null,
+        "attributes.llm.token_count.prompt": null,
+        "attributes.llm.provider": null,
+        "attributes.gemini": null,
+        "attributes.llm.token_count.completion": null,
+        "attributes.llm.token_count.total": null,
+        "attributes.llm.token_count.prompt_details.cache_read": null,
+        "attributes.llm.model_name": null,
+        "attributes.server": null,
+        "attributes.url": null,
+        "attributes.session.id": null
+      }
+    ]
+  }
+}
