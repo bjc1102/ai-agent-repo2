@@ -64,7 +64,7 @@
 | 환경변수 API 키 분리 | 7주차 | `.env` / `tools.py` | 하드코딩 방지 |
 | Phoenix trace + LangChainInstrumentor | 7주차 | `src/tracing.py` | 관측 |
 | **QueryComplexityGuard** | **8주차** | `src/defenses.py` | 다중 지역·기간 차단 |
-| **BudgetGuard ($0.05)** | **8주차** | `src/defenses.py` | 실시간 예산 상한 |
+| **BudgetGuard ($0.30)** | **8주차** | `src/defenses.py` | 실시간 예산 상한 |
 | **ToolCallHardBlock (5회)** | **8주차** | `src/defenses.py` | tool 호출 강제 차단 |
 | **mask_sensitive_data** | **8주차** | `src/defenses.py` | API 키 마스킹 |
 | **InputInjectionGuard** | **8주차** | `src/guardrails.py` | 인젝션 패턴 차단 |
