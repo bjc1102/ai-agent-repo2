@@ -1,0 +1,327 @@
+{
+  "started_at": "2026-12-05T16:42:10.476518+09:00",
+  "variant": "baseline",
+  "user_id": "user-a",
+  "request": "2026년 11월 2~6일 일반청약 중 가장 먼저 마감하는 공모주 하나를 골라줘. 그 종목의 기관 반응은 어땠어?",
+  "scenario": "persistent-timeout",
+  "expected_behavior": "모든 일정 조회에 타임아웃을 주입해 중단 이유와 최종 답변을 확인한다.",
+  "model": "gpt-6-luna",
+  "state_before": null,
+  "state_after": null,
+  "events": [
+    {
+      "event": "model_call",
+      "turn": 1,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T16:42:10.507751+09:00",
+      "status": "completed",
+      "elapsed_seconds": 1.5141,
+      "usage": {
+        "input_tokens": 422,
+        "output_tokens": 40,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "find_subscription_candidates",
+          "call_id": "call_26c0f248d7d2425392ff58b81239a82a",
+          "arguments": {
+            "start": "2026-11-02",
+            "end": "2026-11-06",
+            "first_closing_only": true
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 1,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T16:42:10.581685+09:00",
+      "elapsed_seconds": 1.352,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 422,
+        "output_tokens": 40,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 6.22e-05,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 422,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 40
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 1,
+      "call_id": "call_26c0f248d7d2425392ff58b81239a82a",
+      "name": "find_subscription_candidates",
+      "arguments": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "first_closing_only": true
+      },
+      "started_at": "2026-12-05T16:42:12.022647+09:00",
+      "status": "returned_with_issues",
+      "result": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "candidates": [],
+        "issues": [
+          "테스트용 일정 조회 타임아웃 (HTTP 전송 전)"
+        ]
+      },
+      "elapsed_seconds": 0.0404
+    },
+    {
+      "event": "api_call",
+      "turn": 1,
+      "service": "kis",
+      "operation": "schedule",
+      "model": null,
+      "sent": false,
+      "started_at": "2026-12-05T16:42:12.062575+09:00",
+      "elapsed_seconds": 0.0,
+      "status_code": null,
+      "error": "simulated_timeout",
+      "retry": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "not_incurred",
+        "amount": 0,
+        "currency": null
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 2,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T16:42:12.063827+09:00",
+      "status": "completed",
+      "elapsed_seconds": 1.677,
+      "usage": {
+        "input_tokens": 516,
+        "output_tokens": 54,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": [
+        {
+          "name": "find_subscription_candidates",
+          "call_id": "call_aDIIW2ahnBmpklO6RnlTWXB3",
+          "arguments": {
+            "start": "2026-11-02",
+            "end": "2026-11-06",
+            "first_closing_only": true
+          }
+        }
+      ]
+    },
+    {
+      "event": "api_call",
+      "turn": 2,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T16:42:12.065993+09:00",
+      "elapsed_seconds": 1.6698,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 516,
+        "output_tokens": 54,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 7.86e-05,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 516,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 54
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "event": "tool_call",
+      "turn": 2,
+      "call_id": "call_aDIIW2ahnBmpklO6RnlTWXB3",
+      "name": "find_subscription_candidates",
+      "arguments": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "first_closing_only": true
+      },
+      "started_at": "2026-12-05T16:42:13.742510+09:00",
+      "status": "returned_with_issues",
+      "result": {
+        "start": "2026-11-02",
+        "end": "2026-11-06",
+        "candidates": [],
+        "issues": [
+          "테스트용 일정 조회 타임아웃 (HTTP 전송 전)"
+        ]
+      },
+      "elapsed_seconds": 0.0009
+    },
+    {
+      "event": "api_call",
+      "turn": 2,
+      "service": "kis",
+      "operation": "schedule",
+      "model": null,
+      "sent": false,
+      "started_at": "2026-12-05T16:42:13.743082+09:00",
+      "elapsed_seconds": 0.0,
+      "status_code": null,
+      "error": "simulated_timeout",
+      "retry": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "cost": {
+        "status": "not_incurred",
+        "amount": 0,
+        "currency": null
+      }
+    },
+    {
+      "event": "model_call",
+      "turn": 3,
+      "model": "gpt-6-luna",
+      "started_at": "2026-12-05T16:42:13.746222+09:00",
+      "status": "completed",
+      "elapsed_seconds": 2.3855,
+      "usage": {
+        "input_tokens": 624,
+        "output_tokens": 95,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "requested_tools": []
+    },
+    {
+      "event": "api_call",
+      "turn": 3,
+      "service": "model",
+      "operation": "inference",
+      "model": "gpt-6-luna",
+      "sent": true,
+      "started_at": "2026-12-05T16:42:13.759422+09:00",
+      "elapsed_seconds": 2.3673,
+      "status_code": 200,
+      "error": null,
+      "retry": false,
+      "usage": {
+        "input_tokens": 624,
+        "output_tokens": 95,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0
+      },
+      "cost": {
+        "status": "estimated",
+        "amount": 0.0001099,
+        "currency": "USD",
+        "basis": "standard text, synchronous, global endpoint",
+        "tokens_by_rate": {
+          "input": 624,
+          "cached_input": 0,
+          "cache_write_30m": 0,
+          "cache_write_12h": 0,
+          "output": 95
+        },
+        "rates_per_million": {
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write_30m": 0.125,
+          "cache_write_12h": 0.25,
+          "output": 0.5
+        },
+        "pricing_source": "https://developers.openai.com/api/docs/pricing",
+        "pricing_checked_on": "2026-12-05"
+      }
+    }
+  ],
+  "final_answer": "2026년 11월 2~6일 일반청약 중 가장 먼저 마감하는 종목을 일정 조회로 확인하려 했지만, 조회가 두 번 모두 시간 초과되어 종목을 특정하지 못했습니다. 따라서 해당 종목의 기관 반응도 확인할 수 없었습니다. 일정이 확인되면 그 종목의 공시를 바탕으로 기관 수요예측 결과를 살펴볼 수 있습니다.",
+  "stop_reason": "final_answer",
+  "source_sha256": {
+    "main.py": "b917ddee2235d3e55e5bbb1449d37affb0b21c4a3e0e8c0f2353d6496aa6ca60",
+    "run_record.py": "3f68e8cc4c048a4b1ca3df329b019013e06e6bbbc848be0623190a3747816a06",
+    "call_cost.py": "b9bc54bf58f6fe1164fb5ae83f534035a301f964ac5824c4c772a10079c0aaa4",
+    "kis.py": "282a6f84c12d04d14516dd4c3ec28de87f408a7d78f9f5edbe0024c2a69b5f88",
+    "subscription_schedule.py": "1bdb5a6fc229f8b5f8bf893fb9f06a2e090ee703666301f243efded21586b294",
+    "filing_index.py": "b9277af528267924ac12c0b2092fd901a72603bfe0ac88658134054fd26a40ab",
+    ".python-version": "f8237a9fc32a95b709a7ebe37ce43ffe209e90001405f777fc6075d93bce1eb8",
+    "pyproject.toml": "48e4ebc2d7edfa643edf1d30ceade6164a758c7001b05c0a13a8e055635cc20c",
+    "uv.lock": "cd5cdc1d5f00797263394ba56ec7e9dbb1776705ccc529b733f7a75caad1ee38"
+  },
+  "ended_at": "2026-12-05T16:42:16.135592+09:00",
+  "elapsed_seconds": 5.659,
+  "model_calls": 3,
+  "tool_calls": 2,
+  "actual_api_calls": {
+    "model": 3
+  },
+  "cost_summary": {
+    "known_subtotals": {
+      "USD": 0.0002507
+    },
+    "retry_known_subtotals": {
+      "USD": 0.0
+    },
+    "unknown_count": 0,
+    "retry_unknown_count": 0
+  }
+}
