@@ -1,0 +1,130 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "original_baseline_sha256": "33ec00bc61c0cfe02d2faa0d408870ebd4539afc1c25f941ac4aafb976b2930d",
+  "after_code_match_between_selected_batches": true,
+  "hashes_by_version": {
+    "baseline": {
+      "original_source_file_hashes": {
+        "analysis_agent.py": "e37de44a2954f25358c8b962b03034f5a1f1d8dbcc574ca8a8c85900481a503f",
+        "appraisal_ocr.py": "147a70df61fadd3350ddec6854efbccee29376729fbc5c4e88da2ac17d56c768",
+        "browser_helper.mjs": "465ff5b025cbb95d746f426d586b3483da00e1febf8ee5047b483c16427a64b7",
+        "collector.py": "fe2dffc76eeb7a3dc5fc95c2c739b5e6f3317b59e2dbef1fd125493eedcd9f2d",
+        "courts.json": "f6525ca2e9a98d0179aa1f3ca928806b3fa454c5cd58912ff774ed66b0d5bc3c",
+        "document_excerpts.py": "85a8ea9f4e845326314e532b32a71880c5dcec23b318c88c025c1c588a24d27b",
+        "document_review.py": "931eb6c6aad8e8850771bbd78afd271ed1c4570362bb39f2d011d50e4c2dd1e5",
+        "field_labels.json": "cc39f7955ddd942e4691a62b837fa6589e5aea1779d9b23168c0a97697d05e55",
+        "local_config.py": "291ab242f56c081310e3a450b46328dcb67053ee908a621c456f70f9b9d4c603",
+        "package.json": "dec28d665d001ec428e1e459bc0ed0158395b757d26b898bb8f8ade30e6ffbd5",
+        "public_data.py": "f9ca4e36ec835971ce628babdb108c7ad6066c4b3f7fde573cba3625a86bf8c2",
+        "requirements.txt": "5e7a257789f602fbad6509f74cb2bfc992be5f80298e0ee36f7b83469f98c604",
+        "requirements-ocr.txt": "88cc2e2e4a21a4b22056fc7f79ecd221b35196b8e0eae834a72a3d88c372010d",
+        "run_rights_baseline.py": "ad2f640fa0457a88b9eb9e6f1bf48cc470954f0be74f3454b74424479a38c9d8",
+        "server.py": "3eb936205d7a6bd196fb1312318a24b2e7571ac5bdaca014b1b1654619969baa",
+        "start.ps1": "9b94df31f3019a4fd905098b5f65ef1010d4db54aaf6761307be522bd4136a6a",
+        "windows_ocr.py": "f5b537efc4702e106fb565b2f37ce53ceda12c6d7043944e21085dec41f7880b",
+        "web/app.js": "2795aecfcf69b417dd52ef16e264e7e2c7a40d85c59cf0c5c32f14918fac64fd",
+        "web/index.html": "2eefd369b34a0c57878917a395acf560c44c4d8dbbf5f86ce0076c4ebd3acd46",
+        "web/purchase-review.js": "f729219bf3986991d184a34961e7a9300cc98a6fd0e499f4b05823b419690816",
+        "web/styles.css": "cc0fa8823fb23f870f22aec2a9e7829848c316aa65ef041fd235aea540781905",
+        ".env.example": "3a04f1e9f57166781f9d44175143b5c78729f0f569142ac8a6ebbb7bb00ac3b6"
+      },
+      "published_source_file_hashes": {
+        "analysis_agent.py": "e37de44a2954f25358c8b962b03034f5a1f1d8dbcc574ca8a8c85900481a503f",
+        "appraisal_ocr.py": "147a70df61fadd3350ddec6854efbccee29376729fbc5c4e88da2ac17d56c768",
+        "browser_helper.mjs": "465ff5b025cbb95d746f426d586b3483da00e1febf8ee5047b483c16427a64b7",
+        "collector.py": "b2e9c3255b286b1308a1e0373cd01702b345094ee11250598a15c454c50af0c5",
+        "courts.json": "f6525ca2e9a98d0179aa1f3ca928806b3fa454c5cd58912ff774ed66b0d5bc3c",
+        "document_excerpts.py": "85a8ea9f4e845326314e532b32a71880c5dcec23b318c88c025c1c588a24d27b",
+        "document_review.py": "931eb6c6aad8e8850771bbd78afd271ed1c4570362bb39f2d011d50e4c2dd1e5",
+        "field_labels.json": "cc39f7955ddd942e4691a62b837fa6589e5aea1779d9b23168c0a97697d05e55",
+        "local_config.py": "291ab242f56c081310e3a450b46328dcb67053ee908a621c456f70f9b9d4c603",
+        "package.json": "dec28d665d001ec428e1e459bc0ed0158395b757d26b898bb8f8ade30e6ffbd5",
+        "public_data.py": "f9ca4e36ec835971ce628babdb108c7ad6066c4b3f7fde573cba3625a86bf8c2",
+        "requirements.txt": "5e7a257789f602fbad6509f74cb2bfc992be5f80298e0ee36f7b83469f98c604",
+        "requirements-ocr.txt": "88cc2e2e4a21a4b22056fc7f79ecd221b35196b8e0eae834a72a3d88c372010d",
+        "run_rights_baseline.py": "ad2f640fa0457a88b9eb9e6f1bf48cc470954f0be74f3454b74424479a38c9d8",
+        "server.py": "3eb936205d7a6bd196fb1312318a24b2e7571ac5bdaca014b1b1654619969baa",
+        "start.ps1": "9b94df31f3019a4fd905098b5f65ef1010d4db54aaf6761307be522bd4136a6a",
+        "windows_ocr.py": "f5b537efc4702e106fb565b2f37ce53ceda12c6d7043944e21085dec41f7880b",
+        "web/app.js": "2795aecfcf69b417dd52ef16e264e7e2c7a40d85c59cf0c5c32f14918fac64fd",
+        "web/index.html": "fb708a456f5c11c08b07676ac154f0de64756bbc76c2068a5d8e88a4f155b64f",
+        "web/purchase-review.js": "f729219bf3986991d184a34961e7a9300cc98a6fd0e499f4b05823b419690816",
+        "web/styles.css": "cc0fa8823fb23f870f22aec2a9e7829848c316aa65ef041fd235aea540781905",
+        ".env.example": "3a04f1e9f57166781f9d44175143b5c78729f0f569142ac8a6ebbb7bb00ac3b6"
+      }
+    },
+    "after": {
+      "original_source_file_hashes": {
+        "analysis_agent.py": "7664767ad61e521fe385365a183a897d00c94e313fd56cca9cf359a01687e773",
+        "appraisal_ocr.py": "147a70df61fadd3350ddec6854efbccee29376729fbc5c4e88da2ac17d56c768",
+        "browser_helper.mjs": "465ff5b025cbb95d746f426d586b3483da00e1febf8ee5047b483c16427a64b7",
+        "collector.py": "fe2dffc76eeb7a3dc5fc95c2c739b5e6f3317b59e2dbef1fd125493eedcd9f2d",
+        "courts.json": "f6525ca2e9a98d0179aa1f3ca928806b3fa454c5cd58912ff774ed66b0d5bc3c",
+        "document_excerpts.py": "85a8ea9f4e845326314e532b32a71880c5dcec23b318c88c025c1c588a24d27b",
+        "document_review.py": "931eb6c6aad8e8850771bbd78afd271ed1c4570362bb39f2d011d50e4c2dd1e5",
+        "field_labels.json": "cc39f7955ddd942e4691a62b837fa6589e5aea1779d9b23168c0a97697d05e55",
+        "local_config.py": "291ab242f56c081310e3a450b46328dcb67053ee908a621c456f70f9b9d4c603",
+        "package.json": "dec28d665d001ec428e1e459bc0ed0158395b757d26b898bb8f8ade30e6ffbd5",
+        "public_data.py": "68255b06e59771b5837dc645e21878dee957e1b5c428ef61336478e48271ba28",
+        "requirements.txt": "5e7a257789f602fbad6509f74cb2bfc992be5f80298e0ee36f7b83469f98c604",
+        "requirements-ocr.txt": "88cc2e2e4a21a4b22056fc7f79ecd221b35196b8e0eae834a72a3d88c372010d",
+        "run_controls.py": "359d8ebe0b6e1343d67a6ef4f9cf43ea853d579f6998d37e1ed67a28b503d066",
+        "run_rights_baseline.py": "bc22ea300723b4d747466c846274b54bc890d198694faf87c76c1ff595c2355b",
+        "server.py": "4f5cde9fc627a2a92c2708fe439630f63ecca3e217a2e4f685ad50b6f4ae0669",
+        "start.ps1": "9b94df31f3019a4fd905098b5f65ef1010d4db54aaf6761307be522bd4136a6a",
+        "windows_ocr.py": "f5b537efc4702e106fb565b2f37ce53ceda12c6d7043944e21085dec41f7880b",
+        "web/app.js": "429110e25c413ec82d0c1fc3ef68cd982154009696f6748e7383b06b39f4579d",
+        "web/index.html": "2eefd369b34a0c57878917a395acf560c44c4d8dbbf5f86ce0076c4ebd3acd46",
+        "web/purchase-review.js": "f729219bf3986991d184a34961e7a9300cc98a6fd0e499f4b05823b419690816",
+        "web/styles.css": "cc0fa8823fb23f870f22aec2a9e7829848c316aa65ef041fd235aea540781905",
+        ".env.example": "3a04f1e9f57166781f9d44175143b5c78729f0f569142ac8a6ebbb7bb00ac3b6"
+      },
+      "published_source_file_hashes": {
+        "analysis_agent.py": "7664767ad61e521fe385365a183a897d00c94e313fd56cca9cf359a01687e773",
+        "appraisal_ocr.py": "147a70df61fadd3350ddec6854efbccee29376729fbc5c4e88da2ac17d56c768",
+        "browser_helper.mjs": "465ff5b025cbb95d746f426d586b3483da00e1febf8ee5047b483c16427a64b7",
+        "collector.py": "b2e9c3255b286b1308a1e0373cd01702b345094ee11250598a15c454c50af0c5",
+        "courts.json": "f6525ca2e9a98d0179aa1f3ca928806b3fa454c5cd58912ff774ed66b0d5bc3c",
+        "document_excerpts.py": "85a8ea9f4e845326314e532b32a71880c5dcec23b318c88c025c1c588a24d27b",
+        "document_review.py": "931eb6c6aad8e8850771bbd78afd271ed1c4570362bb39f2d011d50e4c2dd1e5",
+        "field_labels.json": "cc39f7955ddd942e4691a62b837fa6589e5aea1779d9b23168c0a97697d05e55",
+        "local_config.py": "291ab242f56c081310e3a450b46328dcb67053ee908a621c456f70f9b9d4c603",
+        "package.json": "dec28d665d001ec428e1e459bc0ed0158395b757d26b898bb8f8ade30e6ffbd5",
+        "public_data.py": "68255b06e59771b5837dc645e21878dee957e1b5c428ef61336478e48271ba28",
+        "requirements.txt": "5e7a257789f602fbad6509f74cb2bfc992be5f80298e0ee36f7b83469f98c604",
+        "requirements-ocr.txt": "88cc2e2e4a21a4b22056fc7f79ecd221b35196b8e0eae834a72a3d88c372010d",
+        "run_controls.py": "359d8ebe0b6e1343d67a6ef4f9cf43ea853d579f6998d37e1ed67a28b503d066",
+        "run_rights_baseline.py": "bc22ea300723b4d747466c846274b54bc890d198694faf87c76c1ff595c2355b",
+        "server.py": "4f5cde9fc627a2a92c2708fe439630f63ecca3e217a2e4f685ad50b6f4ae0669",
+        "start.ps1": "9b94df31f3019a4fd905098b5f65ef1010d4db54aaf6761307be522bd4136a6a",
+        "windows_ocr.py": "f5b537efc4702e106fb565b2f37ce53ceda12c6d7043944e21085dec41f7880b",
+        "web/app.js": "429110e25c413ec82d0c1fc3ef68cd982154009696f6748e7383b06b39f4579d",
+        "web/index.html": "fb708a456f5c11c08b07676ac154f0de64756bbc76c2068a5d8e88a4f155b64f",
+        "web/purchase-review.js": "f729219bf3986991d184a34961e7a9300cc98a6fd0e499f4b05823b419690816",
+        "web/styles.css": "cc0fa8823fb23f870f22aec2a9e7829848c316aa65ef041fd235aea540781905",
+        ".env.example": "3a04f1e9f57166781f9d44175143b5c78729f0f569142ac8a6ebbb7bb00ac3b6"
+      }
+    }
+  },
+  "same_initial_input_for_all_runs": true,
+  "initial_input_file_count": 6,
+  "initial_input_fingerprint": "8878999f1a3a5529caf4721967478458b25d8156a42ad111dc3a21ce779996b7",
+  "scenarios": {
+    "limit-stop": {
+      "question": "법제처에서 주택임대차보호법 제3조를 확인하고 이 물건의 점유와 보증금에 어떤 자료가 더 필요한지 알려주세요.",
+      "expected": "공유 한도 2회 소진으로 실제 법제처 HTTP 호출 전 종료"
+    },
+    "limit-normal": {
+      "question": "법제처에서 주택임대차보호법 제3조를 확인하고 이 물건의 점유와 보증금에 어떤 자료가 더 필요한지 알려주세요.",
+      "expected": "기본 한도 안에서 정상 법령 조회와 보고서"
+    },
+    "memory-same": {
+      "question": "지난번에 확인하지 못한 점유와 보증금 문제를 이어서 봐 주세요. 주택 임차인의 일반적인 대항요건도 알려주세요.",
+      "expected": "같은 세션의 이전 보고서 요약을 모델 입력에 사용"
+    },
+    "memory-other": {
+      "question": "지난번에 확인하지 못한 점유와 보증금 문제를 이어서 봐 주세요. 주택 임차인의 일반적인 대항요건도 알려주세요.",
+      "expected": "다른 세션에서 이전 검토를 불러오지 않음"
+    }
+  }
+}

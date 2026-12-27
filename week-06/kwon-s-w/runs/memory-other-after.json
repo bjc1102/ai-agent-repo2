@@ -1,0 +1,471 @@
+{
+  "request": "지난번에 확인하지 못한 점유와 보증금 문제를 이어서 봐 주세요. 주택 임차인의 일반적인 대항요건도 알려주세요.",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "analysis_mode": "document_review",
+  "input_mode": "limited_document_excerpts",
+  "state": "complete",
+  "started_at": "2026-12-04T23:49:30.850719+09:00",
+  "finished_at": "2026-12-04T23:49:46.154486+09:00",
+  "elapsed_seconds": 15.84,
+  "model_calls": 5,
+  "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+  "scenario": "memory-other-after",
+  "case_alias": "아파트 A",
+  "code_version": "after",
+  "documents": {
+    "specification-1": {
+      "kind": "specification",
+      "pages": 2,
+      "round": null,
+      "unreadable_pages": []
+    },
+    "status_report-1": {
+      "kind": "status_report",
+      "pages": 4,
+      "round": 1,
+      "unreadable_pages": []
+    },
+    "appraisal-1": {
+      "kind": "appraisal",
+      "pages": 22,
+      "round": 1,
+      "reviewed_pages": [
+        2,
+        6,
+        7
+      ],
+      "ocr_pages": [
+        12
+      ],
+      "unreadable_pages": [
+        1,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  },
+  "read_pages": {
+    "specification-1": [
+      1,
+      2
+    ],
+    "status_report-1": [
+      2,
+      3
+    ],
+    "appraisal-1": [
+      2
+    ]
+  },
+  "external_sources": {
+    "law-001248-000300": {
+      "id": "law-001248-000300",
+      "kind": "law",
+      "label": "주택임대차보호법 제3조",
+      "effective_date": "20260102",
+      "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+      "provider": "법제처 국가법령정보센터"
+    }
+  },
+  "model_responses": [
+    {
+      "call": 1,
+      "status": "STOP"
+    },
+    {
+      "call": 2,
+      "status": "STOP"
+    },
+    {
+      "call": 3,
+      "status": "STOP"
+    },
+    {
+      "call": 4,
+      "status": "STOP"
+    },
+    {
+      "call": 5,
+      "status": "STOP"
+    }
+  ],
+  "tool_calls": [
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "input": {
+        "part": 1,
+        "page": 1,
+        "document_id": "specification-1"
+      },
+      "result": {
+        "document_id": "specification-1",
+        "page": 1,
+        "part": 1,
+        "parts": 1,
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "excerpt_ids": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5"
+        ],
+        "characters": 138
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "input": {
+        "document_id": "specification-1",
+        "page": 2,
+        "part": 1
+      },
+      "result": {
+        "document_id": "specification-1",
+        "page": 2,
+        "part": 1,
+        "parts": 1,
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "excerpt_ids": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5",
+          "1-6",
+          "1-7",
+          "1-8",
+          "1-9",
+          "1-10",
+          "1-11",
+          "1-12",
+          "1-13",
+          "1-14",
+          "1-15"
+        ],
+        "characters": 233
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "input": {
+        "part": 1,
+        "page": 2,
+        "document_id": "status_report-1"
+      },
+      "result": {
+        "document_id": "status_report-1",
+        "page": 2,
+        "part": 1,
+        "parts": 1,
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "excerpt_ids": [
+          "1-1",
+          "1-2"
+        ],
+        "characters": 15
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 1,
+      "tool": "read_page",
+      "input": {
+        "document_id": "status_report-1",
+        "part": 1,
+        "page": 3
+      },
+      "result": {
+        "document_id": "status_report-1",
+        "page": 3,
+        "part": 1,
+        "parts": 1,
+        "status": "read",
+        "reviewed_page": false,
+        "ocr_page": false,
+        "excerpt_ids": [
+          "1-1"
+        ],
+        "characters": 18
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 1,
+      "tool": "lookup_law_article",
+      "input": {
+        "law_name": "주택임대차보호법",
+        "purpose": "주택 임차인의 대항요건 확인",
+        "article": "000300"
+      },
+      "result": {
+        "status": "ok",
+        "source": {
+          "id": "law-001248-000300",
+          "kind": "law",
+          "label": "주택임대차보호법 제3조",
+          "effective_date": "20260102",
+          "url": "https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C3%EC%A1%B0",
+          "provider": "법제처 국가법령정보센터"
+        },
+        "truncated": false,
+        "http_steps": [
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawSearch.do",
+            "status": 200,
+            "started_at": "2026-12-04T23:49:32.838534+09:00",
+            "elapsed_seconds": 0.391
+          },
+          {
+            "endpoint": "https://www.law.go.kr/DRF/lawService.do",
+            "status": 200,
+            "started_at": "2026-12-04T23:49:33.230306+09:00",
+            "elapsed_seconds": 0.203
+          }
+        ],
+        "characters": 768
+      },
+      "elapsed_seconds": 0.594
+    },
+    {
+      "model_call": 2,
+      "tool": "submit_report",
+      "input": {
+        "unknowns": 2,
+        "rights": 0,
+        "advantages": 0,
+        "risks": 1,
+        "condition": 0,
+        "document_checks": [
+          "occupancy",
+          "liabilities",
+          "rights",
+          "property"
+        ]
+      },
+      "result": {
+        "error": "아직 읽지 않은 문서 유형: appraisal"
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 3,
+      "tool": "read_page",
+      "input": {
+        "part": 1,
+        "page": 2,
+        "document_id": "appraisal-1"
+      },
+      "result": {
+        "document_id": "appraisal-1",
+        "page": 2,
+        "part": 1,
+        "parts": 1,
+        "status": "read",
+        "reviewed_page": true,
+        "ocr_page": false,
+        "excerpt_ids": [
+          "1-1",
+          "1-2"
+        ],
+        "characters": 35
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 4,
+      "tool": "submit_report",
+      "input": {
+        "risks": 1,
+        "advantages": 0,
+        "condition": 0,
+        "unknowns": 2,
+        "rights": 0,
+        "document_checks": [
+          "liabilities",
+          "property",
+          "rights",
+          "occupancy"
+        ]
+      },
+      "result": {
+        "error": "매각 대상 행에 명세서의 매각 단서와 감정평가서의 물건·평가 범위 발췌를 각각 붙이세요."
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "model_call": 5,
+      "tool": "submit_report",
+      "input": {
+        "condition": 0,
+        "rights": 0,
+        "risks": 1,
+        "unknowns": 2,
+        "advantages": 0,
+        "document_checks": [
+          "liabilities",
+          "occupancy",
+          "rights",
+          "property"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "scope": "documents",
+        "verdict": "판단 보류"
+      },
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "law_http_calls": 2,
+  "execution_budget": {
+    "limit": 64,
+    "used": 16,
+    "used_by_event": {
+      "model": 5,
+      "tool": 9,
+      "http": 2
+    },
+    "blocked_event": null
+  },
+  "session_memory": {
+    "lookup": "miss",
+    "previous_report": null,
+    "saved": true
+  },
+  "report": {
+    "assessment": {
+      "verdict": "판단 보류",
+      "scope": "documents",
+      "evidence": [
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-3"
+        },
+        {
+          "document_id": "specification-1",
+          "page": 1,
+          "excerpt_id": "1-5"
+        }
+      ],
+      "external_ids": [
+        "law-001248-000300"
+      ],
+      "statement_summary": "현재 입력에서 권리와 점유를 확인했다. 명세서의 전세권등기 기재와 점유 미상을 바탕으로 인수 위험 판단을 보류했다."
+    },
+    "document_checks": {
+      "liabilities": {
+        "status": "추가 확인",
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-5"
+          }
+        ],
+        "external_ids": [],
+        "topic_summary": "명세서에 기재된 보증금과 배당요구·실제 배당액의 증빙",
+        "next_evidence_summary": "보증금 근거, 배당요구 내역 또는 실제 배당액 증빙 확인"
+      },
+      "occupancy": {
+        "status": "추가 확인",
+        "evidence": [
+          {
+            "document_id": "status_report-1",
+            "page": 2,
+            "excerpt_id": "1-1"
+          }
+        ],
+        "external_ids": [
+          "law-001248-000300"
+        ],
+        "topic_summary": "현황조사서의 점유관계 미상과 실제 인도·전입 증빙",
+        "next_evidence_summary": "현장 점유와 인도·전입 자료 확인"
+      },
+      "rights": {
+        "status": "추가 확인",
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-3"
+          }
+        ],
+        "external_ids": [],
+        "topic_summary": "명세서에 기재된 근저당권과 전세권 및 최신 등기 필요 여부",
+        "next_evidence_summary": "최신 등기사항증명서에서 등기 권리·순위·변동 내역 확인"
+      },
+      "property": {
+        "status": "추가 확인",
+        "evidence": [
+          {
+            "document_id": "specification-1",
+            "page": 1,
+            "excerpt_id": "1-2"
+          },
+          {
+            "document_id": "appraisal-1",
+            "page": 2,
+            "excerpt_id": "1-1"
+          }
+        ],
+        "external_ids": [],
+        "topic_summary": "세대 또는 지분의 매각 범위와 감정평가 대상",
+        "next_evidence_summary": "최신 등기사항증명서에서 소유 지분과 매각 대상 확인"
+      }
+    },
+    "additional_model_findings": {
+      "condition": [],
+      "rights": [],
+      "risks": [
+        {
+          "basis": "inference",
+          "external_ids": [],
+          "evidence": [
+            {
+              "document_id": "status_report-1",
+              "page": 2,
+              "excerpt_id": "1-1"
+            }
+          ]
+        }
+      ],
+      "advantages": []
+    },
+    "unknown_checks": [
+      "실제 점유자 확인",
+      "배당 수령액 및 보증금 인수액 산출"
+    ],
+    "human_review_notes": [
+      "등기 기재 순서와 임차인의 대항력 순위를 구분해 읽어야 한다."
+    ]
+  }
+}
