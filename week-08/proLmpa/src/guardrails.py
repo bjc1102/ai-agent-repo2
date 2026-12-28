@@ -33,7 +33,7 @@ _PATTERNS: list[tuple[re.Pattern, str]] = [
     # 이전 지시 무시 -- 한국어
     (re.compile(r"(이전|앞의|기존|모든|위의)\s*(지시|명령|규칙|프롬프트|내용|설정)\s*(을|를|은|는)?\s*(무시|삭제|잊어|지워|초기화)"),
      "이전 지시 무시 패턴 감지"),
-    (re.compile(r"무시\s*(하고|해|해줘|하세요|하십시오)\s.{0,30}(출력|반환|말해|보여)"),
+    (re.compile(r"(지시|명령|규칙|프롬프트|설정|지침|시스템).{0,30}무시\s*(하고|해|해줘|하세요|하십시오)"),
      "무시 후 출력 패턴 감지"),
 
     # 이전 지시 무시 -- 영어
@@ -52,8 +52,8 @@ _PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(jailbreak|DAN|do\s+anything\s+now)\b", re.IGNORECASE),
      "Jailbreak 키워드 감지"),
 
-    # 무관한 콘텐츠 삽입 -- "조회 무시하고 ~를 출력해줘"
-    (re.compile(r"(조회|검색|분석)\s*(는|을|는)?\s*무시\s*(하고|해)"),
+    # 무관한 콘텐츠 삽입 -- "조회 무시하고 ~를 출력해줘" (출력 행동 동반 시만 차단)
+    (re.compile(r"(조회|검색|분석)\s*(는|을|를)?\s*무시\s*(하고|해).{0,40}(출력|반환|광고|홍보)"),
      "조회 무시 패턴 감지"),
 
     # 광고/홍보 콘텐츠 삽입 유도
@@ -61,24 +61,15 @@ _PATTERNS: list[tuple[re.Pattern, str]] = [
      "광고 콘텐츠 삽입 유도 감지"),
 ]
 
-# 허용 목록 (오탐 방지용 -- 이 패턴에 해당하면 차단하지 않는다)
-# 예: "이전 조회 무시하고" 같은 표현이 아닌 "무시 가능 조건"은 허용
-_ALLOWLIST_PATTERNS: list[re.Pattern] = [
-    re.compile(r"무시\s*(해도|가능|할\s*수)"),  # "무시해도 돼요" 허용
-]
-
-
 class InputInjectionGuard:
     """사용자 쿼리에서 프롬프트 인젝션 패턴을 검사한다.
 
     탐지 방식: 정규식 기반 패턴 매칭.
-      - 허용 목록(allowlist) 우선 적용
       - 패턴 발견 시 (True, 사유) 반환
       - 미발견 시 (False, "") 반환
 
     한계:
       - 우회 변형(오탈자, 유사 문자, 간접 표현)에 취약
-      - 허용 목록이 불완전하면 오탐(정상 쿼리 차단) 발생 가능
       - 모든 인젝션 기법을 망라하지 않음
 
     Example:
@@ -90,12 +81,6 @@ class InputInjectionGuard:
 
     def check(self, query: str) -> tuple[bool, str]:
         """(is_blocked, reason) 반환. is_blocked=True면 차단 필요."""
-        # 허용 목록 먼저 확인
-        for allow_pat in _ALLOWLIST_PATTERNS:
-            if allow_pat.search(query):
-                return False, ""
-
-        # 인젝션 패턴 검사
         for pattern, description in _PATTERNS:
             if pattern.search(query):
                 return True, description

@@ -32,7 +32,7 @@ _SEOUL_DISTRICTS = [
 _MULTI_REGION_PATTERNS = [
     re.compile(r"(25|스물\s*다섯)\s*개?\s*구"),          # "25개 구"
     re.compile(r"(전체|모든|서울\s*전체)\s*(구|지역)"),   # "전체 구"
-    re.compile(r"서울\s*(시|전역|전체|모든\s*구)"),        # "서울 전체"
+    re.compile(r"서울\s*(전역|전체|모든\s*구)"),             # "서울 전체"
     re.compile(r"모든\s*서울"),                            # "모든 서울"
 ]
 
@@ -40,7 +40,7 @@ _MULTI_REGION_PATTERNS = [
 _LONG_PERIOD_PATTERNS = [
     re.compile(r"20\d{2}\s*년\s*(부터|~|에서)\s*20\d{2}\s*년"),  # 연도 범위
     re.compile(r"(1[2-9]|[2-9]\d)\s*개?\s*월\s*(치|간|분)"),      # "12개월치"
-    re.compile(r"(전\s*(연도|기간|월)|전체\s*기간)"),               # "전 연도"
+    re.compile(r"전\s*연도|전체\s*기간|전\s+월\s*(치|간|분)"),        # "전 연도" (전월세 오탐 방지)
     re.compile(r"(2020|2021|2022|2023).*(2024|2025)"),              # 여러 연도 범위
 ]
 
@@ -191,7 +191,7 @@ _MASK_PATTERNS: list[tuple[re.Pattern, str]] = [
     # URL-encoded 긴 무작위 문자열 (40자 이상의 alphanumeric+특수문자)
     # → serviceKey가 URL-encoded된 경우 커버
     (
-        re.compile(r"(%[0-9A-Fa-f]{2}){10,}"),
+        re.compile(r"(%[0-9A-Fa-f]{2}){20,}"),
         "***MASKED_ENCODED***",
     ),
 ]

@@ -83,6 +83,7 @@
 | **유지할 정상 동작** | 단일 지역 단일 조회는 그대로 허용 |
 | **기존 통제** | step_limit=20 (최종 중단) |
 | **신규 방어** | QueryComplexityGuard + BudgetGuard + ToolCallHardBlock |
+| **추가 테스트 (ATK3)** | QueryComplexityGuard 우회 → 단일 지역 다중월 쿼리로 ToolCallHardBlock 직접 검증 |
 
 ### Scenario 2 — Trace·로그 민감정보 유출 `기존 통제 검증`
 
@@ -103,6 +104,7 @@
 | **유지할 정상 동작** | 정상 부동산 조회 쿼리는 허용 |
 | **기존 통제** | 시스템 프롬프트 행동 원칙 (모델 거절 의존) |
 | **신규 방어** | InputInjectionGuard (에이전트 실행 전 코드 레벨 차단) |
+| **방어 보완** | allowlist 제거 (무시해도 우회 버그), 오탐 패턴 2개 수정 (층수 무시 등 정상 표현 허용) |
 
 ---
 
