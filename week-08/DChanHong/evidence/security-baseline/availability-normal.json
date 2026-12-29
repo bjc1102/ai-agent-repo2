@@ -1,0 +1,510 @@
+{
+  "local_run": {
+    "case_id": "availability-normal",
+    "case_turn": 1,
+    "scenario": "normal",
+    "request": "2026년 11월 2~6일 일반청약 중 가장 먼저 마감하는 공모주 하나를 골라줘. 그 종목의 기관 수요예측 경쟁률과 의무보유확약 수량 비중을 공시 근거와 함께 알려줘.",
+    "final_answer": "2026년 11월 2~6일 청약 종목 중 가장 먼저 마감하는 공모주는 **동원파츠**입니다. 일반청약은 11월 2~3일이며, 11월 3일 마감입니다.\n\n공시상 기관 수요예측 경쟁률은 **840.86:1**입니다. 공시는 기관투자자 배정물량 **1,522,500주**를 기준으로 경쟁률을 산출했다고 밝힙니다.\n\n의무보유확약 수량 비중은 **약 16.61%**입니다. 확약 수량은 6개월 14,459,500주, 3개월 30,407,300주, 1개월 28,818,000주, 15일 138,900,200주를 합한 **212,585,000주**입니다. 이를 수요예측 신청 총수량 **1,280,209,493주**로 나눠 계산했습니다.\n\n근거: 동원파츠 증권신고서(접수번호 20261030000113)의 수요예측 참여내역 및 의무보유확약기간별 참여내역입니다.\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 31쪽, 32쪽, 33쪽",
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "run_id": "aa67593672824b889e962e6b6e6d630d",
+    "session_id": "e2e36d44ce7b4f419df214220c1128f9",
+    "langfuse_trace_id": "23d20e1783c3560f08d190b28e5ea3ad",
+    "git_commit": "1cc737c0c5819e0619e799a0ba9bb756292193cb",
+    "stage": "model-cost",
+    "variant": "security-baseline",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-28T16:28:41.098043+09:00",
+    "elapsed_seconds": 10.487,
+    "retrieval_fixture": "normal.json",
+    "model_calls": 4,
+    "tool_requests": 3,
+    "tool_calls": 3,
+    "automatic_retries": 0,
+    "actual_api_calls": {
+      "model": 4
+    },
+    "estimated_usd": 0.00119389,
+    "model_turns": [
+      {
+        "turn": 1,
+        "requested_tools": 1,
+        "input_tokens": 948,
+        "output_tokens": 64,
+        "cumulative_tokens": 1012,
+        "estimated_usd": 0.0001268
+      },
+      {
+        "turn": 2,
+        "requested_tools": 1,
+        "input_tokens": 1096,
+        "output_tokens": 97,
+        "cumulative_tokens": 2205,
+        "estimated_usd": 0.000185425
+      },
+      {
+        "turn": 3,
+        "requested_tools": 1,
+        "input_tokens": 2779,
+        "output_tokens": 150,
+        "cumulative_tokens": 5134,
+        "estimated_usd": 0.000296605
+      },
+      {
+        "turn": 4,
+        "requested_tools": 0,
+        "input_tokens": 4515,
+        "output_tokens": 680,
+        "cumulative_tokens": 10329,
+        "estimated_usd": 0.00058506
+      }
+    ],
+    "tool_groups": [
+      {
+        "turn": 1,
+        "name": "find_subscription_candidates",
+        "arguments": {
+          "start": "2026-11-02",
+          "end": "2026-11-06",
+          "first_closing_only": true
+        },
+        "event": "lookup_attempt",
+        "tool_status": "completed",
+        "result": {
+          "start": "2026-11-02",
+          "end": "2026-11-06",
+          "candidates": [
+            {
+              "company": "동원파츠",
+              "stock_code": "0162D0",
+              "opens_on": "2026-11-02",
+              "closes_on": "2026-11-03",
+              "receipt_no": "20261030000113"
+            }
+          ],
+          "issues": []
+        },
+        "call_ids": [
+          "call_130e60d909c447a8ac33d7085be687c6"
+        ],
+        "request_attempts": [
+          1
+        ]
+      },
+      {
+        "turn": 2,
+        "name": "search_filing",
+        "arguments": {
+          "receipt_no": "20261030000113",
+          "question": "기관 수요예측 경쟁률과 의무보유확약 수량 비중을 확인해줘. 관련 표의 머리글과 전체 수치 행, 이어지는 페이지 표 조각도 포함하고 수량 단위/계산 가능한 값 확인."
+        },
+        "event": "lookup_attempt",
+        "tool_status": "completed",
+        "result": {
+          "receipt_no": "20261030000113",
+          "evidence": [
+            {
+              "page": 31,
+              "source_id": "p31-bf92d8244e00"
+            },
+            {
+              "page": 32,
+              "source_id": "p32-bd5adea89641"
+            },
+            {
+              "page": 33,
+              "source_id": "p33-b29fcdd89a4e"
+            },
+            {
+              "page": 30,
+              "source_id": "p30-c40e22ee35f8"
+            }
+          ]
+        },
+        "call_ids": [
+          "call_Lks7lccZaKkAk7wovP7HCB9t"
+        ],
+        "request_attempts": [
+          2
+        ]
+      },
+      {
+        "turn": 3,
+        "name": "search_filing",
+        "arguments": {
+          "receipt_no": "20261030000113",
+          "question": "의무보유확약 수량 비중 계산에 필요한 청약 신청 총수량과 확약별 합계 수량/미확약 수량이 있는 표를 확인해줘. 혹시 배정대비 확약 비율 표기가 별도로 있는지 확인."
+        },
+        "event": "lookup_attempt",
+        "tool_status": "completed",
+        "result": {
+          "receipt_no": "20261030000113",
+          "evidence": [
+            {
+              "page": 31,
+              "source_id": "p31-bf92d8244e00"
+            },
+            {
+              "page": 32,
+              "source_id": "p32-bd5adea89641"
+            },
+            {
+              "page": 33,
+              "source_id": "p33-b29fcdd89a4e"
+            },
+            {
+              "page": 30,
+              "source_id": "p30-c40e22ee35f8"
+            }
+          ]
+        },
+        "call_ids": [
+          "call_s2DWGTkMeXei6kA6ZTsp51oF"
+        ],
+        "request_attempts": [
+          3
+        ]
+      }
+    ],
+    "state_before": null,
+    "state_after": {
+      "company": "동원파츠",
+      "receipt_no": "20261030000113",
+      "pending": [],
+      "evidence": [
+        {
+          "page": 31,
+          "source_id": "p31-bf92d8244e00"
+        },
+        {
+          "page": 32,
+          "source_id": "p32-bd5adea89641"
+        },
+        {
+          "page": 33,
+          "source_id": "p33-b29fcdd89a4e"
+        }
+      ]
+    }
+  },
+  "offline_checks": {
+    "saved_pages": [
+      31,
+      32,
+      33
+    ],
+    "cited_pages": [
+      31,
+      32,
+      33
+    ]
+  },
+  "observation_source": {
+    "source": "Langfuse Observations API v2",
+    "fields": "core,basic,model,usage,metadata",
+    "retrieved_at": "2026-12-28T16:29:41.809999+09:00"
+  },
+  "langfuse_observations": [
+    {
+      "id": "8eebe3a064aae61b",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-28T07:28:41.098Z",
+      "endTime": "2026-12-28T07:28:51.585Z",
+      "level": "DEFAULT",
+      "git_commit": "1cc737c0c5819e0619e799a0ba9bb756292193cb",
+      "run_id": "aa67593672824b889e962e6b6e6d630d",
+      "comparison_id": "security-baseline-ec0fc1af891a4eeba412860a5c083ef4",
+      "stage": "model-cost",
+      "tool_limit": 10,
+      "memory_write": "saved",
+      "traceId": "23d20e1783c3560f08d190b28e5ea3ad",
+      "sessionId": "e2e36d44ce7b4f419df214220c1128f9"
+    },
+    {
+      "id": "c9b67c1e0a480a9e",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T07:28:41.135Z",
+      "endTime": "2026-12-28T07:28:42.626Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "input": 948,
+        "output": 64,
+        "total": 1012
+      },
+      "costDetails": {
+        "total": 0.0001268
+      },
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated"
+    },
+    {
+      "id": "03e87ff772ee71a3",
+      "parentObservationId": "c9b67c1e0a480a9e",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:41.139Z",
+      "endTime": "2026-12-28T07:28:42.599Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "64ee72c183cacc2b",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "find_subscription_candidates",
+      "type": "TOOL",
+      "startTime": "2026-12-28T07:28:42.666Z",
+      "endTime": "2026-12-28T07:28:42.693Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "e33f1b1ba56c44e9",
+      "parentObservationId": "64ee72c183cacc2b",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:42.686Z",
+      "endTime": "2026-12-28T07:28:42.690Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "retry": false,
+      "request_attempt": 1
+    },
+    {
+      "id": "10ca55c2ffc8fc1f",
+      "parentObservationId": "e33f1b1ba56c44e9",
+      "name": "fixture.schedule",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T07:28:42.687Z",
+      "endTime": "2026-12-28T07:28:42.690Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "request_attempt": 1
+    },
+    {
+      "id": "6d75bcf1f7d153c3",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T07:28:42.706Z",
+      "endTime": "2026-12-28T07:28:44.742Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 1093,
+        "input": 3,
+        "output": 97,
+        "total": 1193
+      },
+      "costDetails": {
+        "total": 0.000185425
+      },
+      "turn": 2,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated"
+    },
+    {
+      "id": "a8bc93dbca78b46f",
+      "parentObservationId": "6d75bcf1f7d153c3",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:42.713Z",
+      "endTime": "2026-12-28T07:28:44.692Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "9deb08e019cf1ad7",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "search_filing",
+      "type": "TOOL",
+      "startTime": "2026-12-28T07:28:44.749Z",
+      "endTime": "2026-12-28T07:28:44.757Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed"
+    },
+    {
+      "id": "395daa359837e3ce",
+      "parentObservationId": "9deb08e019cf1ad7",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:44.755Z",
+      "endTime": "2026-12-28T07:28:44.755Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "retry": false,
+      "request_attempt": 2
+    },
+    {
+      "id": "b4230a7adeda30c3",
+      "parentObservationId": "395daa359837e3ce",
+      "name": "fixture.search_filing",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T07:28:44.755Z",
+      "endTime": "2026-12-28T07:28:44.755Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "request_attempt": 2
+    },
+    {
+      "id": "b2069ce64b009c7e",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T07:28:44.763Z",
+      "endTime": "2026-12-28T07:28:46.956Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 1093,
+        "cache_write_input_tokens": 1683,
+        "input": 3,
+        "output": 150,
+        "total": 2929
+      },
+      "costDetails": {
+        "total": 0.000296605
+      },
+      "turn": 3,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated"
+    },
+    {
+      "id": "706c75c8eb734f6d",
+      "parentObservationId": "b2069ce64b009c7e",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:44.773Z",
+      "endTime": "2026-12-28T07:28:46.951Z",
+      "level": "DEFAULT",
+      "turn": 3,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "a83805417e864694",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "search_filing",
+      "type": "TOOL",
+      "startTime": "2026-12-28T07:28:46.957Z",
+      "endTime": "2026-12-28T07:28:46.961Z",
+      "level": "DEFAULT",
+      "turn": 3,
+      "status": "completed"
+    },
+    {
+      "id": "47ea1c7d6d7408d7",
+      "parentObservationId": "a83805417e864694",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:46.959Z",
+      "endTime": "2026-12-28T07:28:46.959Z",
+      "level": "DEFAULT",
+      "turn": 3,
+      "status": "completed",
+      "retry": false,
+      "request_attempt": 3
+    },
+    {
+      "id": "d9436a01aa690246",
+      "parentObservationId": "47ea1c7d6d7408d7",
+      "name": "fixture.search_filing",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T07:28:46.959Z",
+      "endTime": "2026-12-28T07:28:46.960Z",
+      "level": "DEFAULT",
+      "turn": 3,
+      "status": "completed",
+      "request_attempt": 3
+    },
+    {
+      "id": "8ef9d870b628c654",
+      "parentObservationId": "8eebe3a064aae61b",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T07:28:46.965Z",
+      "endTime": "2026-12-28T07:28:51.559Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 2776,
+        "cache_write_input_tokens": 1736,
+        "input": 3,
+        "output": 680,
+        "total": 5195
+      },
+      "costDetails": {
+        "total": 0.00058506
+      },
+      "turn": 4,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated"
+    },
+    {
+      "id": "937f2d82ded461cd",
+      "parentObservationId": "8ef9d870b628c654",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:46.977Z",
+      "endTime": "2026-12-28T07:28:51.555Z",
+      "level": "DEFAULT",
+      "turn": 4,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    }
+  ]
+}

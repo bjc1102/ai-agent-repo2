@@ -1,0 +1,137 @@
+{
+  "local_run": {
+    "run_id": "f0320320de2e415d9c478517c2e4630e",
+    "langfuse_trace_id": "f4168b4a8fc9f3647bf37392123b0d60",
+    "git_commit": "e99a04ff4577ff6038f634c4eefbbe9ac69c7c80",
+    "comparison_id": "comparison-05",
+    "scenario": "follow-up",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-12T23:50:15.197949+09:00",
+    "elapsed_seconds": 2.3429,
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "actual_api_calls": {
+      "model": 1
+    },
+    "automatic_retries": 0,
+    "cost_summary": {
+      "known_subtotals": {
+        "USD": 0.00039305
+      },
+      "retry_known_subtotals": {
+        "USD": 0.0
+      },
+      "unknown_count": 0,
+      "retry_unknown_count": 0
+    },
+    "final_answer": "동원파츠의 확정 공모가는 **주당 26,500원**입니다.\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 30쪽",
+    "main_py_sha256": "7ac1a07c19cbb8d56d944a90cb1f93139110f342f661ef97ec322b064844dc15",
+    "turns": [
+      {
+        "turn": 1,
+        "requested_tier": "default",
+        "actual_tier": "default",
+        "verbosity": "low",
+        "usage": {
+          "input_tokens": 2585,
+          "output_tokens": 140,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 2582,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": []
+      }
+    ],
+    "prior_evidence": [
+      {
+        "page": 30,
+        "source_id": "p30-c40e22ee35f8"
+      },
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      }
+    ],
+    "saved_evidence": [
+      {
+        "page": 30,
+        "source_id": "p30-c40e22ee35f8"
+      },
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      }
+    ]
+  },
+  "langfuse_observations": [
+    {
+      "id": "86b3544a8e998427",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-12T14:50:15.197000+00:00",
+      "endTime": "2026-12-12T14:50:17.540000+00:00",
+      "level": "DEFAULT",
+      "run_id": "f0320320de2e415d9c478517c2e4630e",
+      "memory_write": "saved"
+    },
+    {
+      "id": "b9a00591e043910e",
+      "parentObservationId": "86b3544a8e998427",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-12T14:50:15.246000+00:00",
+      "endTime": "2026-12-12T14:50:17.533000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "verbosity": "low",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 2582,
+        "input": 3,
+        "output": 140,
+        "total": 2725
+      },
+      "costDetails": {
+        "total": 0.00039305
+      }
+    },
+    {
+      "id": "cf5daf9c098a9159",
+      "parentObservationId": "b9a00591e043910e",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-12T14:50:15.248000+00:00",
+      "endTime": "2026-12-12T14:50:17.530000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "verbosity": "low"
+    }
+  ]
+}

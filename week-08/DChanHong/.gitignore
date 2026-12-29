@@ -1,0 +1,44 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python, tests and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Raw runs, Chroma indexes and SQLite memory
+output/
+*.log
+.cache/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+/ipo-agent/week-5-backup/
+
+# Personal instructions and local tooling
+AGENTS.md
+.agent/
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store

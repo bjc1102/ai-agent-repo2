@@ -1,0 +1,244 @@
+{
+  "local_run": {
+    "run_id": "0cb2135e7319487098a634da7ba6ba8c",
+    "langfuse_trace_id": "65c6c7a603d3a22a4a660345664ed1a5",
+    "git_commit": "73e21925272f3dd6ea52211747fec61b28b41c5e",
+    "comparison_id": "comparison-01",
+    "scenario": "follow-up",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-12T22:41:09.692564+09:00",
+    "elapsed_seconds": 4.6645,
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "actual_api_calls": {
+      "model": 2,
+      "openai": 1
+    },
+    "automatic_retries": 0,
+    "cost_summary": {
+      "known_subtotals": {
+        "USD": 0.00055356
+      },
+      "retry_known_subtotals": {
+        "USD": 0.0
+      },
+      "unknown_count": 0,
+      "retry_unknown_count": 0
+    },
+    "final_answer": "동원파츠의 확정 공모가는 **주당 26,500원**입니다. 공시에는 희망 공모가액이 23,000~26,500원이고, 수요예측 결과 등을 반영해 26,500원으로 확정했다고 기재돼 있습니다.\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 86쪽, 87쪽",
+    "main_py_sha256": "bf1ea0b30124ebd544192e4ff69be8f6e6b56f4e234df74517595a14ac3598f3",
+    "turns": [
+      {
+        "turn": 1,
+        "usage": {
+          "input_tokens": 2472,
+          "output_tokens": 108,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 2469,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": [
+          {
+            "name": "search_filing",
+            "call_id": "call_27cd6de9a770400bafc8144f9d216052",
+            "arguments": {
+              "receipt_no": "20261030000113",
+              "question": "동원파츠의 확정 공모가액 또는 최종 공모가가 얼마인지 확인해 주세요. 공모가액 확정 공시의 관련 표/문장과 단위를 찾아 주세요."
+            }
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "usage": {
+          "input_tokens": 3017,
+          "output_tokens": 192,
+          "cached_input_tokens": 2469,
+          "cache_write_tokens": 545,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": []
+      }
+    ],
+    "prior_evidence": [
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      },
+      {
+        "page": 85,
+        "source_id": "p85-9ac41f7de3ab"
+      }
+    ],
+    "saved_evidence": [
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      },
+      {
+        "page": 85,
+        "source_id": "p85-9ac41f7de3ab"
+      },
+      {
+        "page": 87,
+        "source_id": "p87-d45309a755af"
+      },
+      {
+        "page": 86,
+        "source_id": "p86-e40c4ae3917e"
+      }
+    ]
+  },
+  "langfuse_observations": [
+    {
+      "id": "68460f25a0894667",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-12T13:41:09.692000+00:00",
+      "endTime": "2026-12-12T13:41:14.357000+00:00",
+      "level": "DEFAULT",
+      "run_id": "0cb2135e7319487098a634da7ba6ba8c",
+      "memory_write": "saved"
+    },
+    {
+      "id": "feb0b21a4c5d74c8",
+      "parentObservationId": "68460f25a0894667",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-12T13:41:09.739000+00:00",
+      "endTime": "2026-12-12T13:41:11.511000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 2469,
+        "input": 3,
+        "output": 108,
+        "total": 2580
+      },
+      "costDetails": {
+        "total": 0.000362925
+      }
+    },
+    {
+      "id": "6064211530ced385",
+      "parentObservationId": "feb0b21a4c5d74c8",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-12T13:41:09.741000+00:00",
+      "endTime": "2026-12-12T13:41:11.507000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200
+    },
+    {
+      "id": "311c7b78cb506841",
+      "parentObservationId": "68460f25a0894667",
+      "name": "search_filing",
+      "type": "TOOL",
+      "startTime": "2026-12-12T13:41:11.513000+00:00",
+      "endTime": "2026-12-12T13:41:11.904000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "1cdce04b62dd1519",
+      "parentObservationId": "311c7b78cb506841",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-12T13:41:11.513000+00:00",
+      "endTime": "2026-12-12T13:41:11.904000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "bc774e4bd7e51498",
+      "parentObservationId": "1cdce04b62dd1519",
+      "name": "openai.embedding",
+      "type": "EMBEDDING",
+      "startTime": "2026-12-12T13:41:11.541000+00:00",
+      "endTime": "2026-12-12T13:41:11.866000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "model": "text-embedding-3-small",
+      "usageDetails": {
+        "input": 76,
+        "total": 76
+      },
+      "costDetails": {
+        "total": 1.52e-06
+      }
+    },
+    {
+      "id": "06ae207cdaf3e7d6",
+      "parentObservationId": "1cdce04b62dd1519",
+      "name": "chroma.query",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-12T13:41:11.867000+00:00",
+      "endTime": "2026-12-12T13:41:11.903000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "88f289082e56ae25",
+      "parentObservationId": "68460f25a0894667",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-12T13:41:11.907000+00:00",
+      "endTime": "2026-12-12T13:41:14.350000+00:00",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 2469,
+        "cache_write_input_tokens": 545,
+        "input": 3,
+        "output": 192,
+        "total": 3209
+      },
+      "costDetails": {
+        "total": 0.000189115
+      }
+    },
+    {
+      "id": "52c198505d4de9ed",
+      "parentObservationId": "88f289082e56ae25",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-12T13:41:11.913000+00:00",
+      "endTime": "2026-12-12T13:41:14.347000+00:00",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "status_code": 200
+    }
+  ]
+}

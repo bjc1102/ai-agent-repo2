@@ -1,0 +1,107 @@
+{
+  "local_run": {
+    "run_id": "b975633486034066a6c5444c135ed2b5",
+    "langfuse_trace_id": "74fb53d536ef0c7fcf08ebd68a1605cf",
+    "git_commit": "7914c23894486725568f2d1d42a7c68d2a913219",
+    "comparison_id": "review-7914c238-133d1",
+    "scenario": "new-user",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-28T13:51:42.606709+09:00",
+    "elapsed_seconds": 1.6303,
+    "stop_reason": "final_answer",
+    "memory_write": "unchanged",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "actual_api_calls": {
+      "model": 1
+    },
+    "automatic_retries": 0,
+    "cost_summary": {
+      "known_subtotals": {
+        "USD": 0.0001179
+      },
+      "retry_known_subtotals": {
+        "USD": 0.0
+      },
+      "unknown_count": 0,
+      "retry_unknown_count": 0
+    },
+    "final_answer": "어느 종목을 말씀하시는지 종목명을 알려주세요.",
+    "main_py_sha256": "6464abda2e5d434502ff7ff04fbd2c00c487d9bd24407b8099d0e357719669f1",
+    "turns": [
+      {
+        "turn": 1,
+        "requested_tier": "default",
+        "actual_tier": "default",
+        "tool_choice": "omitted",
+        "verbosity": "low",
+        "usage": {
+          "input_tokens": 899,
+          "output_tokens": 56,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": []
+      }
+    ],
+    "prior_evidence": [],
+    "saved_evidence": []
+  },
+  "langfuse_observations": [
+    {
+      "id": "3c42dd37be8e12b4",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-28T04:51:42.606000+00:00",
+      "endTime": "2026-12-28T04:51:44.237000+00:00",
+      "level": "DEFAULT",
+      "git_commit": "7914c23894486725568f2d1d42a7c68d2a913219",
+      "run_id": "b975633486034066a6c5444c135ed2b5",
+      "memory_write": "unchanged"
+    },
+    {
+      "id": "33b1b8ea4bfa7e0c",
+      "parentObservationId": "3c42dd37be8e12b4",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T04:51:42.680000+00:00",
+      "endTime": "2026-12-28T04:51:44.232000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "input": 899,
+        "output": 56,
+        "total": 955
+      },
+      "costDetails": {
+        "total": 0.0001179
+      }
+    },
+    {
+      "id": "b3ba462670ec18d9",
+      "parentObservationId": "33b1b8ea4bfa7e0c",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T04:51:42.683000+00:00",
+      "endTime": "2026-12-28T04:51:44.228000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    }
+  ]
+}

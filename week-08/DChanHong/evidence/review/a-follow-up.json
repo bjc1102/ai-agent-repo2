@@ -1,0 +1,268 @@
+{
+  "local_run": {
+    "run_id": "0939ba44bdd04fd9852d978bb7219b43",
+    "langfuse_trace_id": "bc17bbb22b08359dc71f9521949eb9fe",
+    "git_commit": "7914c23894486725568f2d1d42a7c68d2a913219",
+    "comparison_id": "review-7914c238-133d1",
+    "scenario": "follow-up",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-28T13:51:24.746615+09:00",
+    "elapsed_seconds": 4.6287,
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "actual_api_calls": {
+      "model": 2,
+      "openai": 1
+    },
+    "automatic_retries": 0,
+    "cost_summary": {
+      "known_subtotals": {
+        "USD": 0.000549575
+      },
+      "retry_known_subtotals": {
+        "USD": 0.0
+      },
+      "unknown_count": 0,
+      "retry_unknown_count": 0
+    },
+    "final_answer": "동원파츠의 확정 공모가는 **주당 26,500원**입니다. 이는 희망공모가액 범위인 23,000~26,500원 중 상단으로 확정된 가격입니다.\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 30쪽",
+    "main_py_sha256": "6464abda2e5d434502ff7ff04fbd2c00c487d9bd24407b8099d0e357719669f1",
+    "turns": [
+      {
+        "turn": 1,
+        "requested_tier": "default",
+        "actual_tier": "default",
+        "tool_choice": "omitted",
+        "verbosity": "low",
+        "usage": {
+          "input_tokens": 2393,
+          "output_tokens": 85,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 2390,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": [
+          {
+            "name": "search_filing",
+            "call_id": "call_335f58e2cb8c424599bfcbececa31feb",
+            "arguments": {
+              "receipt_no": "20261030000113",
+              "question": "확정 공모가(최종 공모가격)는 얼마인가? 공모가 확정 내용과 가격이 적힌 원문을 찾아줘."
+            }
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "requested_tier": "default",
+        "actual_tier": "default",
+        "tool_choice": "omitted",
+        "verbosity": "low",
+        "usage": {
+          "input_tokens": 3146,
+          "output_tokens": 177,
+          "cached_input_tokens": 2390,
+          "cache_write_tokens": 753,
+          "cache_write_12h_tokens": 0
+        },
+        "requested_tools": []
+      }
+    ],
+    "prior_evidence": [
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      }
+    ],
+    "saved_evidence": [
+      {
+        "page": 31,
+        "source_id": "p31-bf92d8244e00"
+      },
+      {
+        "page": 32,
+        "source_id": "p32-bd5adea89641"
+      },
+      {
+        "page": 33,
+        "source_id": "p33-b29fcdd89a4e"
+      },
+      {
+        "page": 30,
+        "source_id": "p30-c40e22ee35f8"
+      }
+    ]
+  },
+  "langfuse_observations": [
+    {
+      "id": "d8aa92b6c41465ec",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-28T04:51:24.746000+00:00",
+      "endTime": "2026-12-28T04:51:29.375000+00:00",
+      "level": "DEFAULT",
+      "git_commit": "7914c23894486725568f2d1d42a7c68d2a913219",
+      "run_id": "0939ba44bdd04fd9852d978bb7219b43",
+      "memory_write": "saved"
+    },
+    {
+      "id": "4221b93228117f0b",
+      "parentObservationId": "d8aa92b6c41465ec",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T04:51:24.801000+00:00",
+      "endTime": "2026-12-28T04:51:26.480000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 2390,
+        "input": 3,
+        "output": 85,
+        "total": 2478
+      },
+      "costDetails": {
+        "total": 0.00034155
+      }
+    },
+    {
+      "id": "12df6ac8e64b9bb4",
+      "parentObservationId": "4221b93228117f0b",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T04:51:24.804000+00:00",
+      "endTime": "2026-12-28T04:51:26.475000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "8235c223aa52248d",
+      "parentObservationId": "d8aa92b6c41465ec",
+      "name": "search_filing",
+      "type": "TOOL",
+      "startTime": "2026-12-28T04:51:26.483000+00:00",
+      "endTime": "2026-12-28T04:51:26.863000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "0646ce5b485aba1f",
+      "parentObservationId": "8235c223aa52248d",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-28T04:51:26.484000+00:00",
+      "endTime": "2026-12-28T04:51:26.863000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "372bb356b9f703cf",
+      "parentObservationId": "0646ce5b485aba1f",
+      "name": "openai.embedding",
+      "type": "EMBEDDING",
+      "startTime": "2026-12-28T04:51:26.498000+00:00",
+      "endTime": "2026-12-28T04:51:26.802000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "model": "text-embedding-3-small",
+      "usageDetails": {
+        "input": 60,
+        "total": 60
+      },
+      "costDetails": {
+        "total": 1.2e-06
+      }
+    },
+    {
+      "id": "3879bad80b0fc37b",
+      "parentObservationId": "0646ce5b485aba1f",
+      "name": "chroma.query",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T04:51:26.803000+00:00",
+      "endTime": "2026-12-28T04:51:26.837000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "e614c2dbab35d357",
+      "parentObservationId": "0646ce5b485aba1f",
+      "name": "chroma.table_context",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T04:51:26.838000+00:00",
+      "endTime": "2026-12-28T04:51:26.863000+00:00",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "f5df56ae4767e235",
+      "parentObservationId": "d8aa92b6c41465ec",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T04:51:26.865000+00:00",
+      "endTime": "2026-12-28T04:51:29.370000+00:00",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 2390,
+        "cache_write_input_tokens": 753,
+        "input": 3,
+        "output": 177,
+        "total": 3323
+      },
+      "costDetails": {
+        "total": 0.000206825
+      }
+    },
+    {
+      "id": "472835e1a0946a0b",
+      "parentObservationId": "f5df56ae4767e235",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T04:51:26.869000+00:00",
+      "endTime": "2026-12-28T04:51:29.368000+00:00",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "status_code": 200,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    }
+  ]
+}

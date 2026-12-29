@@ -1,0 +1,393 @@
+{
+  "git_commit": "7914c23894486725568f2d1d42a7c68d2a913219",
+  "source_trace_id": "b4bc2624ee381859cec64e434a498ef3",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "method": "Fixed session B inputs from turns 2 and 3, separate prompt_cache_key per pair, no tool execution. Only pairs 5–12 prepend an experiment number to both instructions. input_sha256 covers the input list only.",
+  "pairs": [
+    {
+      "order": 1,
+      "instruction_label": null,
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 2.1281,
+          "input_tokens": 1084,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 110,
+          "estimated_usd": 0.0001634,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.1946,
+          "input_tokens": 3169,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3166,
+          "output_tokens": 750,
+          "estimated_usd": 0.00077105,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "instruction_label": null,
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 2.1164,
+          "input_tokens": 1084,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1081,
+          "output_tokens": 94,
+          "estimated_usd": 0.000182425,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.297,
+          "input_tokens": 3169,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3166,
+          "output_tokens": 818,
+          "estimated_usd": 0.00080505,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "instruction_label": null,
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 2.1903,
+          "input_tokens": 1084,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 94,
+          "estimated_usd": 0.0001554,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.1802,
+          "input_tokens": 3169,
+          "cached_input_tokens": 1081,
+          "cache_write_tokens": 2085,
+          "output_tokens": 803,
+          "estimated_usd": 0.000673235,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "instruction_label": null,
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 1.9525,
+          "input_tokens": 1084,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1081,
+          "output_tokens": 94,
+          "estimated_usd": 0.000182425,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.4698,
+          "input_tokens": 3169,
+          "cached_input_tokens": 1081,
+          "cache_write_tokens": 2085,
+          "output_tokens": 787,
+          "estimated_usd": 0.000665235,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "instruction_label": "821070",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 1.787,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1088,
+          "output_tokens": 85,
+          "estimated_usd": 0.0001788,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 4.9852,
+          "input_tokens": 3176,
+          "cached_input_tokens": 1088,
+          "cache_write_tokens": 2085,
+          "output_tokens": 771,
+          "estimated_usd": 0.000657305,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "instruction_label": "821071",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 1.9185,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 103,
+          "estimated_usd": 0.0001606,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 4.3197,
+          "input_tokens": 3176,
+          "cached_input_tokens": 1088,
+          "cache_write_tokens": 2085,
+          "output_tokens": 644,
+          "estimated_usd": 0.000593805,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "instruction_label": "821072",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 2.0139,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1088,
+          "output_tokens": 94,
+          "estimated_usd": 0.0001833,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 4.4045,
+          "input_tokens": 3176,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3173,
+          "output_tokens": 671,
+          "estimated_usd": 0.000732425,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "instruction_label": "821073",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 2.0961,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 96,
+          "estimated_usd": 0.0001571,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 4.412,
+          "input_tokens": 3176,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3173,
+          "output_tokens": 655,
+          "estimated_usd": 0.000724425,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "instruction_label": "821074",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 1.9063,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 101,
+          "estimated_usd": 0.0001596,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.4829,
+          "input_tokens": 3176,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3173,
+          "output_tokens": 818,
+          "estimated_usd": 0.000805925,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "instruction_label": "821075",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "omitted",
+          "status": "completed",
+          "elapsed_seconds": 2.0065,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1088,
+          "output_tokens": 116,
+          "estimated_usd": 0.0001943,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 5.5208,
+          "input_tokens": 3176,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 3173,
+          "output_tokens": 837,
+          "estimated_usd": 0.000815425,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "instruction_label": "821076",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "required",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 2.0537,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 113,
+          "estimated_usd": 0.0001656,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 4.7284,
+          "input_tokens": 3176,
+          "cached_input_tokens": 1088,
+          "cache_write_tokens": 2085,
+          "output_tokens": 774,
+          "estimated_usd": 0.000658805,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "instruction_label": "821077",
+      "turns": [
+        {
+          "turn": 2,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 1.9606,
+          "input_tokens": 1091,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1088,
+          "output_tokens": 100,
+          "estimated_usd": 0.0001863,
+          "input_sha256": "caec13297f2d3f7bfe6bcdadd44609fca7f4834559e5e1e31e3e78793b5ece16"
+        },
+        {
+          "turn": 3,
+          "tool_choice": "omitted",
+          "verbosity": "low",
+          "status": "completed",
+          "elapsed_seconds": 6.6271,
+          "input_tokens": 3176,
+          "cached_input_tokens": 1088,
+          "cache_write_tokens": 2085,
+          "output_tokens": 1091,
+          "estimated_usd": 0.000817305,
+          "input_sha256": "8a5b78cc272c6cf4c653e4549a9d8672f60ae0732a2ada47a8991aa49b77be4b"
+        }
+      ]
+    }
+  ]
+}

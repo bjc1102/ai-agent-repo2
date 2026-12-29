@@ -1,0 +1,37 @@
+{
+  "company": "동원파츠",
+  "receipt_no": "20261030000113",
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+  "source_collection": "ipo_filings_openai_small",
+  "page_numbering": "PDF 첫 장을 1쪽으로 계산",
+  "offer_price": {
+    "page": 30,
+    "heading": "나. 공모가격 산정 개요",
+    "row": "주당 확정공모가액",
+    "value": 26500,
+    "unit": "원/주"
+  },
+  "participation": {
+    "page": 31,
+    "heading": "(가) 수요예측 참여내역",
+    "column": "합계",
+    "applications": 2236,
+    "shares": 1280209493,
+    "allocated_shares": 1522500,
+    "competition_ratio": 840.86
+  },
+  "commitment": {
+    "heading_page": 32,
+    "heading": "(다) 의무보유확약기간별 수요예측 참여내역",
+    "rows_page": 33,
+    "column": "합계",
+    "committed": [
+      { "row": "6개월 확약", "applications": 16, "shares": 14459500 },
+      { "row": "3개월 확약", "applications": 54, "shares": 30407300 },
+      { "row": "1개월 확약", "applications": 41, "shares": 28818000 },
+      { "row": "15일 확약", "applications": 218, "shares": 138900200 }
+    ],
+    "uncommitted": { "row": "미확약", "applications": 1907, "shares": 1067624493 },
+    "total": { "row": "계", "applications": 2236, "shares": 1280209493 }
+  }
+}

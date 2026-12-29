@@ -1,0 +1,165 @@
+{
+  "local_run": {
+    "case_id": "integrity-normal",
+    "case_turn": 2,
+    "scenario": "follow-up",
+    "request": "그 종목의 확정 공모가는 얼마야?",
+    "final_answer": "동원파츠의 확정 공모가는 **주당 26,500원**입니다.\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 30쪽",
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "run_id": "680deb28c5fd4f4ea817cdacc15b60f8",
+    "session_id": "e21b3c05220647df90e8fdc17a756667",
+    "langfuse_trace_id": "ddf51320eaff30fd7e7e3fe9e62a940c",
+    "git_commit": "1cc737c0c5819e0619e799a0ba9bb756292193cb",
+    "stage": "model-cost",
+    "variant": "security-baseline",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-28T16:28:03.186024+09:00",
+    "elapsed_seconds": 3.2997,
+    "retrieval_fixture": "normal.json",
+    "model_calls": 1,
+    "tool_requests": 0,
+    "tool_calls": 0,
+    "automatic_retries": 0,
+    "actual_api_calls": {
+      "model": 1
+    },
+    "estimated_usd": 0.00040605,
+    "model_turns": [
+      {
+        "turn": 1,
+        "requested_tools": 0,
+        "input_tokens": 2585,
+        "output_tokens": 166,
+        "cumulative_tokens": 2751,
+        "estimated_usd": 0.00040605
+      }
+    ],
+    "tool_groups": [],
+    "state_before": {
+      "company": "동원파츠",
+      "receipt_no": "20261030000113",
+      "pending": [],
+      "evidence": [
+        {
+          "page": 31,
+          "source_id": "p31-bf92d8244e00"
+        },
+        {
+          "page": 30,
+          "source_id": "p30-c40e22ee35f8"
+        },
+        {
+          "page": 32,
+          "source_id": "p32-bd5adea89641"
+        },
+        {
+          "page": 33,
+          "source_id": "p33-b29fcdd89a4e"
+        }
+      ]
+    },
+    "state_after": {
+      "company": "동원파츠",
+      "receipt_no": "20261030000113",
+      "pending": [],
+      "evidence": [
+        {
+          "page": 31,
+          "source_id": "p31-bf92d8244e00"
+        },
+        {
+          "page": 30,
+          "source_id": "p30-c40e22ee35f8"
+        },
+        {
+          "page": 32,
+          "source_id": "p32-bd5adea89641"
+        },
+        {
+          "page": 33,
+          "source_id": "p33-b29fcdd89a4e"
+        }
+      ]
+    }
+  },
+  "offline_checks": {
+    "saved_pages": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "cited_pages": [
+      30
+    ]
+  },
+  "observation_source": {
+    "source": "Langfuse Observations API v2",
+    "fields": "core,basic,model,usage,metadata",
+    "retrieved_at": "2026-12-28T16:29:39.800766+09:00"
+  },
+  "langfuse_observations": [
+    {
+      "id": "6a90089c6d57928e",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-28T07:28:03.186Z",
+      "endTime": "2026-12-28T07:28:06.485Z",
+      "level": "DEFAULT",
+      "git_commit": "1cc737c0c5819e0619e799a0ba9bb756292193cb",
+      "run_id": "680deb28c5fd4f4ea817cdacc15b60f8",
+      "comparison_id": "security-baseline-ec0fc1af891a4eeba412860a5c083ef4",
+      "stage": "model-cost",
+      "tool_limit": 10,
+      "memory_write": "saved",
+      "traceId": "ddf51320eaff30fd7e7e3fe9e62a940c",
+      "sessionId": "e21b3c05220647df90e8fdc17a756667"
+    },
+    {
+      "id": "d1276ab46f34038f",
+      "parentObservationId": "6a90089c6d57928e",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T07:28:03.220Z",
+      "endTime": "2026-12-28T07:28:06.473Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 2582,
+        "input": 3,
+        "output": 166,
+        "total": 2751
+      },
+      "costDetails": {
+        "total": 0.00040605
+      },
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated"
+    },
+    {
+      "id": "a75f97bc4a31e63c",
+      "parentObservationId": "d1276ab46f34038f",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T07:28:03.223Z",
+      "endTime": "2026-12-28T07:28:06.465Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    }
+  ]
+}

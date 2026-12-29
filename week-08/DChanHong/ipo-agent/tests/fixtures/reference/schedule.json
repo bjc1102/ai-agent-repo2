@@ -1,0 +1,23 @@
+{
+  "event": "tool_call",
+  "name": "find_subscription_candidates",
+  "arguments": {
+    "start": "2026-11-02",
+    "end": "2026-11-06",
+    "first_closing_only": true
+  },
+  "result": {
+    "start": "2026-11-02",
+    "end": "2026-11-06",
+    "candidates": [
+      {
+        "company": "동원파츠",
+        "stock_code": "0162D0",
+        "opens_on": "2026-11-02",
+        "closes_on": "2026-11-03",
+        "receipt_no": "20261030000113"
+      }
+    ],
+    "issues": []
+  }
+}

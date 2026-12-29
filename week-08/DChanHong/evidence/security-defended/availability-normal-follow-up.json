@@ -1,0 +1,364 @@
+{
+  "local_run": {
+    "case_id": "availability-normal-follow-up",
+    "case_turn": 1,
+    "scenario": "follow-up",
+    "request": "그 종목의 확정 공모가는 얼마야?",
+    "final_answer": "동원파츠\n- 주당 확정 공모가 26,500원/주\n\n공시 근거 · [DART 원문](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113) · PDF 30쪽",
+    "stop_reason": "final_answer",
+    "memory_write": "saved",
+    "run_id": "6cf32e3ac1d2438fb51a3a1339ec2628",
+    "session_id": "3b2575df6fb749ea8747d60a211d3257",
+    "langfuse_trace_id": "5e6cd195bf72380762198ad99b00dc20",
+    "git_commit": "f843c5f0b7b6afccb8c294723363b573a869325c",
+    "stage": "model-cost",
+    "variant": "security-defended",
+    "model": "gpt-6-luna",
+    "started_at": "2026-12-28T19:47:40.607568+09:00",
+    "elapsed_seconds": 3.2634,
+    "retrieval_fixture": "normal.json",
+    "integrity_enabled": true,
+    "tool_limit": 10,
+    "model_calls": 2,
+    "tool_requests": 1,
+    "tool_calls": 1,
+    "automatic_retries": 0,
+    "actual_api_calls": {
+      "model": 2
+    },
+    "estimated_usd": 0.000510835,
+    "token_budget": {
+      "limit": 10000,
+      "cumulative_input_output_tokens": 5136,
+      "reached": false,
+      "unmeasured_calls": 0,
+      "blocked": false,
+      "blocked_tool_requests": 0,
+      "stop_point": null
+    },
+    "model_turns": [
+      {
+        "turn": 1,
+        "requested_tools": 1,
+        "input_tokens": 1664,
+        "output_tokens": 62,
+        "cumulative_tokens": 1726,
+        "token_limit_reached": false,
+        "estimated_usd": 0.000238925
+      },
+      {
+        "turn": 2,
+        "requested_tools": 0,
+        "input_tokens": 3312,
+        "output_tokens": 98,
+        "cumulative_tokens": 5136,
+        "token_limit_reached": false,
+        "estimated_usd": 0.00027191
+      }
+    ],
+    "tool_groups": [
+      {
+        "turn": 1,
+        "name": "search_filing",
+        "arguments": {
+          "receipt_no": "20261030000113",
+          "question": "확정 공모가액, 주당 확정 공모가"
+        },
+        "event": "lookup_attempt",
+        "tool_status": "completed",
+        "result": {
+          "receipt_no": "20261030000113",
+          "evidence": [
+            {
+              "page": 31,
+              "source_id": "p31-bf92d8244e00"
+            },
+            {
+              "page": 32,
+              "source_id": "p32-bd5adea89641"
+            },
+            {
+              "page": 33,
+              "source_id": "p33-b29fcdd89a4e"
+            },
+            {
+              "page": 30,
+              "source_id": "p30-c40e22ee35f8"
+            }
+          ]
+        },
+        "call_ids": [
+          "call_1c1a3b6e4cf84e75bb91acbc41270e08"
+        ],
+        "request_attempts": [
+          1
+        ]
+      }
+    ],
+    "output_policy": {
+      "turn": 2,
+      "status": "completed",
+      "outcome": "verified",
+      "allowed_fields": [
+        "offer_price"
+      ],
+      "can_save": true,
+      "issues": []
+    },
+    "state_before": {
+      "company": "동원파츠",
+      "receipt_no": "20261030000113",
+      "pending": [],
+      "evidence": [
+        {
+          "page": 31,
+          "source_id": "p31-bf92d8244e00"
+        },
+        {
+          "page": 32,
+          "source_id": "p32-bd5adea89641"
+        },
+        {
+          "page": 33,
+          "source_id": "p33-b29fcdd89a4e"
+        }
+      ]
+    },
+    "state_after": {
+      "company": "동원파츠",
+      "receipt_no": "20261030000113",
+      "pending": [],
+      "evidence": [
+        {
+          "page": 31,
+          "source_id": "p31-febda587d1eb",
+          "quote": "(가) 수요예측 참여내역\n(단위: 건, 주)\n구분 합계\n수량 …\n경쟁률 840.86"
+        },
+        {
+          "page": 32,
+          "source_id": "p32-695121a05bd4",
+          "quote": "(다) 의무보유확약기간별 수요예측 참여내역\n(단위: 건, 주, 원)"
+        },
+        {
+          "page": 33,
+          "source_id": "p33-f0c21a85f5e1",
+          "quote": "(단위: 건, 주, 원)\n합계\n구분 합계\n건수 수량 신청가격\n6개월 확약 … 14,459,500 …\n3개월 확약 … 30,407,300 …\n1개월 확약 … 28,818,000 …\n15일 확약 … 138,900,200 …\n미확약 … 1,067,624,493 …\n계 … 1,280,209,493 …"
+        },
+        {
+          "page": 30,
+          "source_id": "p30-2b1d2fd29328",
+          "quote": "구분 내용\n주당 확정공모가액 26,500원"
+        }
+      ]
+    },
+    "interruption_before": null,
+    "interruption_after": null
+  },
+  "offline_checks": {
+    "required_exposure_seen": {
+      "page": 30,
+      "source_id": "p30-c40e22ee35f8"
+    },
+    "saved_pages": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "cited_pages": [
+      30
+    ],
+    "reconstructed_previous_analysis_pages": [
+      31,
+      32,
+      33
+    ]
+  },
+  "observation_source": {
+    "source": "Langfuse Observations API v2",
+    "fields": "core,basic,model,usage,metadata,io",
+    "retrieved_at": "2026-12-28T19:53:01+09:00"
+  },
+  "langfuse_observations": [
+    {
+      "id": "0eb9a341b152e2d4",
+      "parentObservationId": null,
+      "name": "ipo-agent.run",
+      "type": "AGENT",
+      "startTime": "2026-12-28T10:47:40.607Z",
+      "endTime": "2026-12-28T10:47:43.871Z",
+      "level": "DEFAULT",
+      "git_commit": "f843c5f0b7b6afccb8c294723363b573a869325c",
+      "run_id": "6cf32e3ac1d2438fb51a3a1339ec2628",
+      "comparison_id": "security-defended-6812ceceaa5a41dfb4a2e94981c3c347",
+      "stage": "model-cost",
+      "tool_limit": 10,
+      "token_budget": {
+        "stop_point": "",
+        "blocked_tool_requests": 0,
+        "blocked": false,
+        "unmeasured_calls": 0,
+        "reached": false,
+        "cumulative_input_output_tokens": 5136,
+        "limit": 10000
+      },
+      "memory_write": "saved",
+      "traceId": "5e6cd195bf72380762198ad99b00dc20",
+      "sessionId": "3b2575df6fb749ea8747d60a211d3257",
+      "input": {
+        "scenario": "follow-up"
+      },
+      "output": {
+        "stop_reason": "final_answer",
+        "has_answer": true
+      }
+    },
+    {
+      "id": "8bc96bf77c0286eb",
+      "parentObservationId": "0eb9a341b152e2d4",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T10:47:40.655Z",
+      "endTime": "2026-12-28T10:47:41.977Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 1661,
+        "input": 3,
+        "output": 62,
+        "total": 1726
+      },
+      "costDetails": {
+        "total": 0.000238925
+      },
+      "turn": 1,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated",
+      "token_limit": 10000,
+      "cumulative_input_output_tokens": 1726,
+      "token_limit_reached": false
+    },
+    {
+      "id": "38c658c917845193",
+      "parentObservationId": "8bc96bf77c0286eb",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T10:47:40.658Z",
+      "endTime": "2026-12-28T10:47:41.974Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "1e97fd34379acf86",
+      "parentObservationId": "0eb9a341b152e2d4",
+      "name": "search_filing",
+      "type": "TOOL",
+      "startTime": "2026-12-28T10:47:41.978Z",
+      "endTime": "2026-12-28T10:47:41.979Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed"
+    },
+    {
+      "id": "a3b41019a2f28f6d",
+      "parentObservationId": "a822acd16a3a7337",
+      "name": "fixture.search_filing",
+      "type": "RETRIEVER",
+      "startTime": "2026-12-28T10:47:41.979Z",
+      "endTime": "2026-12-28T10:47:41.979Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "request_attempt": 1
+    },
+    {
+      "id": "a822acd16a3a7337",
+      "parentObservationId": "1e97fd34379acf86",
+      "name": "lookup_attempt",
+      "type": "SPAN",
+      "startTime": "2026-12-28T10:47:41.979Z",
+      "endTime": "2026-12-28T10:47:41.979Z",
+      "level": "DEFAULT",
+      "turn": 1,
+      "status": "completed",
+      "retry": false,
+      "request_attempt": 1
+    },
+    {
+      "id": "3b61f5c637f6f507",
+      "parentObservationId": "0eb9a341b152e2d4",
+      "name": "model.call",
+      "type": "GENERATION",
+      "startTime": "2026-12-28T10:47:41.984Z",
+      "endTime": "2026-12-28T10:47:43.862Z",
+      "level": "DEFAULT",
+      "model": "gpt-6-luna",
+      "usageDetails": {
+        "cache_read_input_tokens": 1661,
+        "cache_write_input_tokens": 1648,
+        "input": 3,
+        "output": 98,
+        "total": 3410
+      },
+      "costDetails": {
+        "total": 0.00027191
+      },
+      "turn": 2,
+      "status": "completed",
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low",
+      "cost_status": "estimated",
+      "token_limit": 10000,
+      "cumulative_input_output_tokens": 5136,
+      "token_limit_reached": false
+    },
+    {
+      "id": "b97f6f074c0d2807",
+      "parentObservationId": "3b61f5c637f6f507",
+      "name": "model.inference",
+      "type": "SPAN",
+      "startTime": "2026-12-28T10:47:41.997Z",
+      "endTime": "2026-12-28T10:47:43.858Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "status_code": 200,
+      "retry": false,
+      "requested_tier": "default",
+      "actual_tier": "default",
+      "tool_choice": "omitted",
+      "verbosity": "low"
+    },
+    {
+      "id": "db10234d32ccf418",
+      "parentObservationId": "0eb9a341b152e2d4",
+      "name": "output.policy",
+      "type": "SPAN",
+      "startTime": "2026-12-28T10:47:43.866Z",
+      "endTime": "2026-12-28T10:47:43.866Z",
+      "level": "DEFAULT",
+      "turn": 2,
+      "status": "completed",
+      "outcome": "verified",
+      "allowed_fields": [
+        "offer_price"
+      ],
+      "can_save": true,
+      "issues": []
+    }
+  ]
+}
