@@ -1,90 +1,41 @@
-# 9주차 | LLM Architecture와 GPU 기초
+## 3.1 Transformer Explainer로 생성 흐름 관찰
 
-[과제 안내 및 참고 자료](../README.md) · [이론 정리](./THEORY.md)
+[Transformer Explainer](https://poloclub.github.io/transformer-explainer/)에서 GPT-2 Small에 아래 문장을 입력하고, `South` 다음에 어떤 토큰이 이어지는지 관찰했습니다.
 
-## 1. LLM Architecture
+> Lotte World Tower is a supertall skyscraper in South
 
-### [1.1 입력 문장에서 다음 토큰까지](./THEORY.md#11-입력-문장에서-다음-토큰까지)
+### 입력 문장의 토큰화
 
-토크나이저가 입력을 토큰 ID로 바꾸면 모델은 임베딩과 위치 정보를 바탕으로 문맥을 반영해 다음 토큰의 확률을 계산합니다. 학습할 때는 예측 오차를 바탕으로 가중치를 조정하고, 일반적인 추론에서는 가중치를 유지합니다.
+공백으로 구분한 **9개 단어가 12개 토큰**으로 나뉘었습니다. 아래에서 `␠`는 토큰에 포함된 앞쪽 공백 한 칸을 나타냅니다.
 
-### [1.2 Attention과 반복 생성](./THEORY.md#12-attention과-반복-생성)
+`L` `otte` `␠World` `␠Tower` `␠is` `␠a` `␠super` `tall` `␠skysc` `raper` `␠in` `␠South`
 
-Q와 K로 각 토큰을 참고할 비중을 구하고 그 비중에 따라 V를 합칩니다. Causal Mask는 예측할 정답을 미리 보지 못하게 합니다. 선택한 토큰을 문맥에 추가하며 EOS를 생성하거나 최대 출력 길이에 도달할 때까지 반복합니다.
+`supertall`은 `super`와 `tall`로 나뉘었지만, `skyscraper`는 `skysc`와 `raper`로 나뉘었습니다. 두 단어를 비교해 보니 토큰의 경계가 항상 단어의 의미 단위와 일치하지는 않았습니다.
 
-### [1.3 외부 문서의 지시가 답변에 영향을 주는 이유](./THEORY.md#13-외부-문서의-지시가-답변에-영향을-주는-이유)
+### Tower가 참고한 토큰과 Causal Mask
 
-RAG로 검색한 공시 자료에 지시문이 섞이면 그 문장도 입력 문맥에 포함됩니다. 모델의 가중치가 그대로여도 다음 토큰의 확률이 달라져 사용자가 요청한 위험 분석 대신 매수를 권유할 수 있습니다.
+첫 번째 Transformer 블록의 첫 번째 Attention 헤드에서 네 번째 토큰인 `Tower`를 선택했습니다. Softmax 행렬에서 `Tower`에 해당하는 행(Query)을 따라가며 각 열(Key)의 가중치를 확인했습니다.
 
-## 2. GPU 기초
+| 참고 대상 | `L` | `otte` | `World` | `Tower` | `is`부터 `South`까지 |
+|---|---:|---:|---:|---:|---:|
+| Attention 가중치 | 0.53 | 0.32 | 0.08 | 0.07 | 모두 0 |
 
-### [2.1 CPU와 GPU의 연산 방식](./THEORY.md#21-cpu와-gpu의-연산-방식)
+이 헤드에서 `Tower`가 가장 많이 참고한 토큰은 `L`이었습니다. `Lotte`를 구성하는 두 토큰 `L`과 `otte`의 가중치를 합하면 **약 85%**입니다.
 
-CPU는 앞선 결과에 따라 다음 작업이 달라지는 연산에 강합니다. GPU는 행렬 곱셈처럼 각 결과를 독립적으로 계산할 수 있는 작업을 여러 코어에서 동시에 처리하는 데 유리합니다.
+아래 화면에서 `Tower` 뒤의 8개 토큰은 가운데 **Scaling · Mask** 단계부터 회색으로 가려집니다. Causal Mask가 적용되어 `Tower` 위치에서는 자신과 앞의 세 토큰만 참고할 수 있습니다.
 
-### [2.2 RAM과 VRAM, 용량과 대역폭](./THEORY.md#22-ram과-vram-용량과-대역폭)
+![첫 번째 Attention 헤드에서 Tower 행과 L 열이 만나는 셀의 가중치 0.53과 뒤쪽 토큰의 마스킹](./images/attention-tower.webp)
 
-외장 GPU는 시스템 RAM과 별도로 전용 메모리인 VRAM을 사용합니다. 용량은 모델과 KV 캐시를 얼마나 담을 수 있는지, 대역폭은 데이터를 얼마나 빠르게 읽어 올 수 있는지에 영향을 줍니다.
+### 다음 토큰 후보와 Temperature에 따른 확률 변화
 
-### [2.3 가중치의 정밀도와 메모리 사용량](./THEORY.md#23-가중치의-정밀도와-메모리-사용량)
+같은 문장에서 **Top-k를 5로 고정**하고 Temperature만 바꿨습니다. 각 설정에서 다섯 후보 중 확률이 가장 높은 세 개를 기록했습니다. 기준값인 0.8에서는 `Korea`가 선택되어 문장이 `South Korea`로 이어졌습니다.
 
-7B 모델의 가중치는 FP32로 약 28GB, FP16/BF16으로 14GB, INT8로 7GB, INT4로 3.5GB입니다. 실행할 때는 KV 캐시와 중간 계산값 등을 저장할 여유 공간도 필요합니다.
+| Temperature | 1위 · `Korea` | 2위 · `Africa` | 3위 · `Carolina` |
+|---:|---:|---:|---:|
+| 0.2 | 85.78% | 12.34% | 1.69% |
+| **0.8** | **42.69%** | **26.29%** | **16.00%** |
+| 2.0 | 28.62% | 23.57% | 19.33% |
 
-## 3. Transformer Explainer 관찰
+![Temperature 0.8, Top-k 5에서 South 다음 토큰으로 Korea가 선택된 화면과 상위 후보별 확률](./images/probabilities-t08.webp)
 
-[Transformer Explainer 열기](https://poloclub.github.io/transformer-explainer/)
-
-- 입력 문장:
-- 토큰 목록:
-- 관찰한 토큰과 가장 많이 참고한 앞쪽 토큰:
-- 뒤쪽 토큰이 가려졌는지 여부:
-
-| Temperature | 1위 토큰 (확률) | 2위 토큰 (확률) | 3위 토큰 (확률) |
-|---|---|---|---|
-| 변경 전 (값) | | | |
-| 변경 후 (값) | | | |
-
-<!-- 같은 입력에서 Temperature를 바꾸자 확률 분포가 어떻게 달라졌는지 적는다. 캡처 1~2장을 images/에 저장한 뒤 해당 이미지의 주석을 해제한다. -->
-<!-- ![토큰과 Attention](./images/attention.png) -->
-<!-- ![다음 토큰 후보와 확률 분포](./images/temperature.png) -->
-
-## 4. 공개 모델의 구조와 VRAM
-
-### 4.1 Hugging Face 모델과 `config.json`
-
-- 모델명 및 모델 카드 링크:
-- 파라미터 수:
-- `config.json` 링크:
-
-<!-- ![모델 카드와 파라미터 수](./images/model-card.png) -->
-<!-- ![모델 구성 파일](./images/config.png) -->
-
-| 항목 | 확인값 | 모델 구조에서의 역할 |
-|---|---|---|
-| `vocab_size` | | |
-| `hidden_size` | | |
-| `num_hidden_layers` | | |
-| `num_attention_heads` | | |
-| `max_position_embeddings` | | |
-| `eos_token_id` | | |
-| `torch_dtype` | | |
-
-### 4.2 가중치 VRAM 추정과 계산기 비교
-
-가중치 크기(바이트) = 파라미터 수 × 파라미터당 바이트 수
-
-<!-- 직접 계산한 값과 계산기 결과를 같은 단위로 환산하고 표에 단위를 표시한다. -->
-
-| 자료형 | 파라미터당 바이트 | 직접 계산 | [Hugging Face 계산기](https://huggingface.co/spaces/hf-accelerate/model-memory-usage) |
-|---|---:|---:|---:|
-| FP32 | 4 | | |
-| FP16/BF16 | 2 | | |
-| INT8 | 1 | | |
-| INT4 | 0.5 | | |
-
-<!-- ![메모리 계산기 결과](./images/memory-calculator.png) -->
-<!-- 직접 계산과 계산기 결과의 차이, 단일 GPU(예: 16GB, 24GB, 80GB)에서의 실행 가능성, 가중치 외 여유 메모리가 필요한 이유를 3~5줄로 정리한다. -->
-
-## 5. 궁금한 점
-
-<!-- 조사하거나 직접 관찰하면서 생긴 질문을 적는다. -->
+세 설정에서 **후보 순위는 같았지만 1위와 2위의 확률 차이는 달라졌습니다.** Temperature가 0.2일 때 `Korea`와 `Africa`의 격차는 73.44%p였고, 2.0에서는 5.05%p로 좁아졌습니다. Temperature가 낮을수록 1위에 확률이 집중됐고, 높을수록 다른 후보도 선택될 가능성이 커졌습니다.
