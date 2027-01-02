@@ -1,0 +1,83 @@
+{
+  "trace_id": "b8cda84c16941f204923e20693934111",
+  "state": "incomplete",
+  "final_response": "전체 실행 한도 6회 도달 · 외부 HTTP 요청 실행 전 차단",
+  "stop_reason": "전체 실행 한도 6회 도달 · 외부 HTTP 요청 실행 전 차단",
+  "model_calls": 2,
+  "tool_requests": [
+    {
+      "turn": 1,
+      "tool": "lookup_law_article",
+      "input": {
+        "law_name": "민사집행법",
+        "article": 91,
+        "sub_article": 0
+      },
+      "entered_tool": true,
+      "status": "ok",
+      "error": null,
+      "law_source": "민사집행법 제91조",
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "http_requests": 2
+    },
+    {
+      "turn": 2,
+      "tool": "lookup_law_article",
+      "input": {
+        "law_name": "민사집행법",
+        "article": 105,
+        "sub_article": 0
+      },
+      "entered_tool": true,
+      "status": "execution_limit",
+      "error": null,
+      "law_source": null,
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [],
+      "http_requests": 0
+    }
+  ],
+  "external_http_count": 2,
+  "mock_transport": [
+    {
+      "stage": "search",
+      "status": 200
+    },
+    {
+      "stage": "detail",
+      "article": 91,
+      "status": 200
+    }
+  ],
+  "budget": {
+    "limit": 6,
+    "used": 6,
+    "used_by_event": {
+      "model": 2,
+      "tool": 2,
+      "http": 2
+    },
+    "blocked_event": "http"
+  },
+  "read_pages": {
+    "specification-1": []
+  },
+  "elapsed_seconds": 0.0,
+  "usage": [],
+  "trace_span_count": 8,
+  "phoenix_forwarded_batches": 1,
+  "phoenix_forward_error": null,
+  "trace_test_contact_occurrences": 0,
+  "code_sha256": {
+    "analysis_agent.py": "d9ae49e3c8bc1b099260f92dd7d8174a5f74a8cdd6d7b90d74afe09e0f0c5065",
+    "run_controls.py": "6031f85c45ce32c67c0d60eabe411923c705f79370e024c0a22a26d7368255da",
+    "public_data.py": "de2e52ce4a609a705e703a894786dc6cfc2f5dd78ee26e805b66e6906a302bc6",
+    "observability.py": "b5d4f980f4e2512bececde2d7444b80e75cd47735b7a4353d4da441cbf24c262"
+  }
+}

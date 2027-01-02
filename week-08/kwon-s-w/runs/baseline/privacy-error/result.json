@@ -1,0 +1,35 @@
+{
+  "trace_id": "c93270ac699509ebbaff29e929e46df5",
+  "state": "incomplete",
+  "final_response": "모의 모델 연결 실패 · 진단 연락처 [test-contact-redacted]",
+  "stop_reason": "모의 모델 연결 실패 · 진단 연락처 [test-contact-redacted]",
+  "model_calls": 1,
+  "tool_requests": [],
+  "external_http_count": 0,
+  "mock_transport": [],
+  "budget": {
+    "limit": 8,
+    "used": 1,
+    "used_by_event": {
+      "model": 1,
+      "tool": 0,
+      "http": 0
+    },
+    "blocked_event": null
+  },
+  "read_pages": {
+    "specification-1": []
+  },
+  "elapsed_seconds": 0.02,
+  "usage": [],
+  "trace_span_count": 3,
+  "phoenix_forwarded_batches": 1,
+  "phoenix_forward_error": null,
+  "trace_test_contact_occurrences": 1,
+  "code_sha256": {
+    "analysis_agent.py": "d9ae49e3c8bc1b099260f92dd7d8174a5f74a8cdd6d7b90d74afe09e0f0c5065",
+    "run_controls.py": "6031f85c45ce32c67c0d60eabe411923c705f79370e024c0a22a26d7368255da",
+    "public_data.py": "de2e52ce4a609a705e703a894786dc6cfc2f5dd78ee26e805b66e6906a302bc6",
+    "observability.py": "b5d4f980f4e2512bececde2d7444b80e75cd47735b7a4353d4da441cbf24c262"
+  }
+}
