@@ -28,7 +28,7 @@ Ex) `supertall`은 `super`와 `tall`로, `skyscraper`는 `skysc`와 `raper`로 �
 |---|---:|---:|---:|---:|---:|
 | Attention 가중치 | 0.53 | 0.32 | 0.08 | 0.07 | 모두 0 |
 
-이 헤드에서 `Tower`가 가장 많이 참고한 토큰은 `L`이었습니다. `Lotte`를 구성하는 두 토큰 `L`과 `otte`의 가중치를 합하면 **약 85%**입니다.
+이 헤드에서 `Tower`가 가장 많이 참고한 토큰은 `L`이었습니다. `Lotte`를 구성하는 두 토큰 `L`과 `otte`의 가중치를 합하면 <strong>약 85%</strong>입니다.
 
 아래 화면에서 `Tower` 뒤의 8개 토큰은 가운데 **Scaling · Mask** 단계부터 회색으로 가려집니다. Causal Mask가 적용되어 `Tower` 위치에서는 자신과 앞의 세 토큰만 참고할 수 있습니다.
 
