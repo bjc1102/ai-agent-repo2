@@ -1,0 +1,13 @@
+# Local environment and editor settings
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+.codex/
+.cache/
+
+# Private notes and unedited screenshots
+/drafts/
+/images/raw/
