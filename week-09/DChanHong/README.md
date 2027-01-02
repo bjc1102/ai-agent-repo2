@@ -1,6 +1,6 @@
 # 9주차 · LLM Architecture와 GPU 기초
 
-**[1·2절 이론 정리 보기 (THEORY.md)](./THEORY.md)**
+이론정리 : [THEORY.md](./THEORY.md)
 
 ## 3.1 Transformer Explainer로 생성 흐름 관찰
 
