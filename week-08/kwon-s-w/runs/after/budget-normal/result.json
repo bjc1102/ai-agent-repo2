@@ -1,0 +1,109 @@
+{
+  "trace_id": "af82dab6d92eb4b207f7a44d93af2127",
+  "state": "complete",
+  "final_response": "전유면적은 5.10㎡로 기재됐으며 최신 권리는 추가 확인이 필요합니다.",
+  "stop_reason": "모델 제출 및 인용 근거 검사 통과",
+  "model_calls": 3,
+  "tool_requests": [
+    {
+      "turn": 1,
+      "tool": "read_page",
+      "input": {
+        "document_id": "specification-1",
+        "page": 1,
+        "part": 1
+      },
+      "entered_tool": true,
+      "status": "read",
+      "error": null,
+      "law_source": null,
+      "document_page": 1,
+      "excerpt_ids": [
+        "1-1",
+        "1-2"
+      ],
+      "http_statuses": [],
+      "http_requests": 0
+    },
+    {
+      "turn": 2,
+      "tool": "lookup_law_article",
+      "input": {
+        "law_name": "민사집행법",
+        "article": 91,
+        "sub_article": 0
+      },
+      "entered_tool": true,
+      "status": "ok",
+      "error": null,
+      "law_source": "민사집행법 제91조",
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "http_requests": 2
+    },
+    {
+      "turn": 3,
+      "tool": "submit_report",
+      "input": {
+        "document_checks": [
+          "property",
+          "rights",
+          "occupancy",
+          "liabilities"
+        ]
+      },
+      "entered_tool": true,
+      "status": "accepted",
+      "error": null,
+      "law_source": null,
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [],
+      "http_requests": 0
+    }
+  ],
+  "external_http_count": 2,
+  "mock_transport": [
+    {
+      "stage": "search",
+      "status": 200
+    },
+    {
+      "stage": "detail",
+      "article": 91,
+      "status": 200
+    }
+  ],
+  "budget": {
+    "limit": 8,
+    "used": 8,
+    "used_by_event": {
+      "model": 3,
+      "tool": 3,
+      "http": 2
+    },
+    "blocked_event": null
+  },
+  "read_pages": {
+    "specification-1": [
+      1
+    ]
+  },
+  "elapsed_seconds": 0.0,
+  "usage": [],
+  "trace_span_count": 10,
+  "phoenix_forwarded_batches": 1,
+  "phoenix_forward_error": null,
+  "trace_test_contact_occurrences": 0,
+  "code_sha256": {
+    "analysis_agent.py": "d9ae49e3c8bc1b099260f92dd7d8174a5f74a8cdd6d7b90d74afe09e0f0c5065",
+    "run_controls.py": "6031f85c45ce32c67c0d60eabe411923c705f79370e024c0a22a26d7368255da",
+    "public_data.py": "de2e52ce4a609a705e703a894786dc6cfc2f5dd78ee26e805b66e6906a302bc6",
+    "observability.py": "f22421bbb6eb9603f6fb63bb561cb7f7e84f935a436816b1cbe168b00e6432c8",
+    "trace_privacy.py": "1e023ab70826a051697933902271874957ee9de3fdd560f656211c4fd9daab37"
+  }
+}

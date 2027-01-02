@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+check/
+.rights-state/
+output/
+*.db
+*.db-wal
+*.db-shm
+*.pdf

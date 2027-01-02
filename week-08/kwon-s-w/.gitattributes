@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Keep exact Python bytes for the SHA-256 checks in runs/*/*/result.json.
+*.py -text whitespace=cr-at-eol
+# This archived exporter has a final blank line included in all after-run digests.
+after/trace_privacy.py -text whitespace=cr-at-eol,-blank-at-eof

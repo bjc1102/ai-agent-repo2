@@ -1,0 +1,858 @@
+[
+  {
+    "resource_spans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "string_value": "auction-rights-agent"
+              }
+            },
+            {
+              "key": "openinference.project.name",
+              "value": {
+                "string_value": "auction-rights-week08"
+              }
+            }
+          ]
+        },
+        "scope_spans": [
+          {
+            "scope": {},
+            "spans": [
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "GbH7k3+hkGk=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "documents.prepare",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671567904076300",
+                "end_time_unix_nano": "1797671568748235000",
+                "attributes": [
+                  {
+                    "key": "auction.document_count",
+                    "value": {
+                      "int_value": "3"
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "CHAIN"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "yxGC8abL3jI=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "gemini.generate_content",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671568749255400",
+                "end_time_unix_nano": "1797671569993092400",
+                "attributes": [
+                  {
+                    "key": "llm.token_count.completion",
+                    "value": {
+                      "int_value": "137"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.completion_details.reasoning",
+                    "value": {
+                      "int_value": "0"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt_details.cache_read",
+                    "value": {
+                      "int_value": "0"
+                    }
+                  },
+                  {
+                    "key": "gemini.max_output_tokens",
+                    "value": {
+                      "int_value": "65536"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.total",
+                    "value": {
+                      "int_value": "5400"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt",
+                    "value": {
+                      "int_value": "5263"
+                    }
+                  },
+                  {
+                    "key": "gemini.tool_requests",
+                    "value": {
+                      "int_value": "4"
+                    }
+                  },
+                  {
+                    "key": "gemini.usage_available",
+                    "value": {
+                      "bool_value": true
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "LLM"
+                    }
+                  },
+                  {
+                    "key": "llm.provider",
+                    "value": {
+                      "string_value": "gemini"
+                    }
+                  },
+                  {
+                    "key": "gemini.finish_reason",
+                    "value": {
+                      "string_value": "STOP"
+                    }
+                  },
+                  {
+                    "key": "llm.model_name",
+                    "value": {
+                      "string_value": "gemini-3.1-flash-lite"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "Vxm5D0CcY+o=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "read_page",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671569993092400",
+                "end_time_unix_nano": "1797671569994106400",
+                "attributes": [
+                  {
+                    "key": "auction.page",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  },
+                  {
+                    "key": "auction.document_id",
+                    "value": {
+                      "string_value": "specification-1"
+                    }
+                  },
+                  {
+                    "key": "auction.excerpt_ids",
+                    "value": {
+                      "array_value": {
+                        "values": [
+                          {
+                            "string_value": "1-1"
+                          },
+                          {
+                            "string_value": "1-2"
+                          },
+                          {
+                            "string_value": "1-3"
+                          },
+                          {
+                            "string_value": "1-4"
+                          },
+                          {
+                            "string_value": "1-5"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "key": "auction.sale_scope_excerpt_ids",
+                    "value": {
+                      "array_value": {}
+                    }
+                  },
+                  {
+                    "key": "auction.unread_required",
+                    "value": {
+                      "array_value": {
+                        "values": [
+                          {
+                            "string_value": "appraisal"
+                          },
+                          {
+                            "string_value": "status_report"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "Mw910JpRfbE=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "read_page",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671569994106400",
+                "end_time_unix_nano": "1797671569994106400",
+                "attributes": [
+                  {
+                    "key": "auction.page",
+                    "value": {
+                      "int_value": "2"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  },
+                  {
+                    "key": "auction.document_id",
+                    "value": {
+                      "string_value": "status_report-1"
+                    }
+                  },
+                  {
+                    "key": "auction.excerpt_ids",
+                    "value": {
+                      "array_value": {
+                        "values": [
+                          {
+                            "string_value": "1-1"
+                          },
+                          {
+                            "string_value": "1-2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "key": "auction.sale_scope_excerpt_ids",
+                    "value": {
+                      "array_value": {}
+                    }
+                  },
+                  {
+                    "key": "auction.unread_required",
+                    "value": {
+                      "array_value": {
+                        "values": [
+                          {
+                            "string_value": "appraisal"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "OObG6/5YJcM=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "read_page",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671569994106400",
+                "end_time_unix_nano": "1797671570018120000",
+                "attributes": [
+                  {
+                    "key": "auction.page",
+                    "value": {
+                      "int_value": "2"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  },
+                  {
+                    "key": "auction.document_id",
+                    "value": {
+                      "string_value": "appraisal-1"
+                    }
+                  },
+                  {
+                    "key": "auction.excerpt_ids",
+                    "value": {
+                      "array_value": {
+                        "values": [
+                          {
+                            "string_value": "1-1"
+                          },
+                          {
+                            "string_value": "1-2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "key": "auction.sale_scope_excerpt_ids",
+                    "value": {
+                      "array_value": {}
+                    }
+                  },
+                  {
+                    "key": "auction.unread_required",
+                    "value": {
+                      "array_value": {}
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "rn2gduyW4Rk=",
+                "parent_span_id": "rquX7GTTPZQ=",
+                "name": "public_api.http",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671570019142300",
+                "end_time_unix_nano": "1797671570285148600",
+                "attributes": [
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "CHAIN"
+                    }
+                  },
+                  {
+                    "key": "server.address",
+                    "value": {
+                      "string_value": "www.law.go.kr"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "string_value": "/DRF/lawSearch.do"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  },
+                  {
+                    "key": "auction.http_status",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "jy8yF9enlvc=",
+                "parent_span_id": "rquX7GTTPZQ=",
+                "name": "public_api.http",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671570286258700",
+                "end_time_unix_nano": "1797671570546296600",
+                "attributes": [
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "CHAIN"
+                    }
+                  },
+                  {
+                    "key": "server.address",
+                    "value": {
+                      "string_value": "www.law.go.kr"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "string_value": "/DRF/lawService.do"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  },
+                  {
+                    "key": "auction.http_status",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "rquX7GTTPZQ=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "lookup_law_article",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671570019142300",
+                "end_time_unix_nano": "1797671570547296500",
+                "attributes": [
+                  {
+                    "key": "auction.http_requests",
+                    "value": {
+                      "int_value": "2"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  },
+                  {
+                    "key": "auction.source_id",
+                    "value": {
+                      "string_value": "law-009290-009100"
+                    }
+                  },
+                  {
+                    "key": "auction.law_label",
+                    "value": {
+                      "string_value": "민사집행법 제91조"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "resource_spans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "string_value": "auction-rights-agent"
+              }
+            },
+            {
+              "key": "openinference.project.name",
+              "value": {
+                "string_value": "auction-rights-week08"
+              }
+            }
+          ]
+        },
+        "scope_spans": [
+          {
+            "scope": {},
+            "spans": [
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "msPoSkrNz6o=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "gemini.generate_content",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671570547296500",
+                "end_time_unix_nano": "1797671573514848300",
+                "attributes": [
+                  {
+                    "key": "llm.token_count.completion",
+                    "value": {
+                      "int_value": "1077"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.completion_details.reasoning",
+                    "value": {
+                      "int_value": "0"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt_details.cache_read",
+                    "value": {
+                      "int_value": "4043"
+                    }
+                  },
+                  {
+                    "key": "gemini.max_output_tokens",
+                    "value": {
+                      "int_value": "65536"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.total",
+                    "value": {
+                      "int_value": "7680"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "2"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt",
+                    "value": {
+                      "int_value": "6603"
+                    }
+                  },
+                  {
+                    "key": "gemini.tool_requests",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "gemini.usage_available",
+                    "value": {
+                      "bool_value": true
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "LLM"
+                    }
+                  },
+                  {
+                    "key": "llm.provider",
+                    "value": {
+                      "string_value": "gemini"
+                    }
+                  },
+                  {
+                    "key": "gemini.finish_reason",
+                    "value": {
+                      "string_value": "STOP"
+                    }
+                  },
+                  {
+                    "key": "llm.model_name",
+                    "value": {
+                      "string_value": "gemini-3.1-flash-lite"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "KjWfkv5LrCM=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "submit_report",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671573514848300",
+                "end_time_unix_nano": "1797671573520393800",
+                "attributes": [
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "2"
+                    }
+                  },
+                  {
+                    "key": "auction.report_accepted",
+                    "value": {
+                      "bool_value": false
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  },
+                  {
+                    "key": "auction.rejection_reason",
+                    "value": {
+                      "string_value": "report_validation_failed"
+                    }
+                  },
+                  {
+                    "key": "auction.unread_required",
+                    "value": {
+                      "array_value": {}
+                    }
+                  }
+                ],
+                "status": {
+                  "message": "report_validation_failed",
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "/b4NAwIW098=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "gemini.generate_content",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671573520393800",
+                "end_time_unix_nano": "1797671576017918600",
+                "attributes": [
+                  {
+                    "key": "llm.token_count.completion",
+                    "value": {
+                      "int_value": "1056"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.completion_details.reasoning",
+                    "value": {
+                      "int_value": "0"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt_details.cache_read",
+                    "value": {
+                      "int_value": "4046"
+                    }
+                  },
+                  {
+                    "key": "gemini.max_output_tokens",
+                    "value": {
+                      "int_value": "65536"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.total",
+                    "value": {
+                      "int_value": "8878"
+                    }
+                  },
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "3"
+                    }
+                  },
+                  {
+                    "key": "llm.token_count.prompt",
+                    "value": {
+                      "int_value": "7822"
+                    }
+                  },
+                  {
+                    "key": "gemini.tool_requests",
+                    "value": {
+                      "int_value": "1"
+                    }
+                  },
+                  {
+                    "key": "gemini.usage_available",
+                    "value": {
+                      "bool_value": true
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "LLM"
+                    }
+                  },
+                  {
+                    "key": "llm.provider",
+                    "value": {
+                      "string_value": "gemini"
+                    }
+                  },
+                  {
+                    "key": "gemini.finish_reason",
+                    "value": {
+                      "string_value": "STOP"
+                    }
+                  },
+                  {
+                    "key": "llm.model_name",
+                    "value": {
+                      "string_value": "gemini-3.1-flash-lite"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "int_value": "200"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "yfMluJbtJ0Y=",
+                "parent_span_id": "e8dFSnHBvOk=",
+                "name": "submit_report",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671576017918600",
+                "end_time_unix_nano": "1797671576019435100",
+                "attributes": [
+                  {
+                    "key": "auction.model_turn",
+                    "value": {
+                      "int_value": "3"
+                    }
+                  },
+                  {
+                    "key": "auction.report_accepted",
+                    "value": {
+                      "bool_value": true
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "TOOL"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              },
+              {
+                "trace_id": "1/qbCBbU6vKZ7HS+MH5hhg==",
+                "span_id": "e8dFSnHBvOk=",
+                "name": "auction.review",
+                "kind": "SPAN_KIND_INTERNAL",
+                "start_time_unix_nano": "1797671567824652500",
+                "end_time_unix_nano": "1797671576027955200",
+                "attributes": [
+                  {
+                    "key": "auction.model_calls",
+                    "value": {
+                      "int_value": "3"
+                    }
+                  },
+                  {
+                    "key": "auction.tool_calls",
+                    "value": {
+                      "int_value": "6"
+                    }
+                  },
+                  {
+                    "key": "auction.document_review",
+                    "value": {
+                      "bool_value": true
+                    }
+                  },
+                  {
+                    "key": "openinference.span.kind",
+                    "value": {
+                      "string_value": "AGENT"
+                    }
+                  },
+                  {
+                    "key": "auction.run_state",
+                    "value": {
+                      "string_value": "complete"
+                    }
+                  },
+                  {
+                    "key": "auction.verdict",
+                    "value": {
+                      "string_value": "판단 보류"
+                    }
+                  },
+                  {
+                    "key": "auction.scenario",
+                    "value": {
+                      "string_value": "live"
+                    }
+                  },
+                  {
+                    "key": "auction.stop_reason",
+                    "value": {
+                      "string_value": "complete"
+                    }
+                  }
+                ],
+                "status": {},
+                "flags": 256
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

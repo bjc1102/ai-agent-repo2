@@ -1,0 +1,176 @@
+{
+  "trace_id": "cb8fd40247111e30ce4aef6e1e9d0559",
+  "state": "complete",
+  "final_response": null,
+  "verdict": "판단 보류",
+  "stop_reason": "complete",
+  "model_calls": 2,
+  "tool_requests": [
+    {
+      "turn": 1,
+      "tool": "read_page",
+      "input": {
+        "document_id": "appraisal-1",
+        "part": 1,
+        "page": 1
+      },
+      "entered_tool": true,
+      "status": "read",
+      "error": null,
+      "law_source": null,
+      "document_page": 1,
+      "excerpt_ids": [
+        "1-1",
+        "1-2",
+        "1-3",
+        "1-4"
+      ],
+      "http_statuses": [],
+      "http_requests": 0
+    },
+    {
+      "turn": 1,
+      "tool": "read_page",
+      "input": {
+        "page": 1,
+        "document_id": "specification-1",
+        "part": 1
+      },
+      "entered_tool": true,
+      "status": "read",
+      "error": null,
+      "law_source": null,
+      "document_page": 1,
+      "excerpt_ids": [
+        "1-1",
+        "1-2",
+        "1-3",
+        "1-4",
+        "1-5"
+      ],
+      "http_statuses": [],
+      "http_requests": 0
+    },
+    {
+      "turn": 1,
+      "tool": "read_page",
+      "input": {
+        "page": 1,
+        "part": 1,
+        "document_id": "status_report-1"
+      },
+      "entered_tool": true,
+      "status": "read",
+      "error": null,
+      "law_source": null,
+      "document_page": 1,
+      "excerpt_ids": [
+        "1-1",
+        "1-2"
+      ],
+      "http_statuses": [],
+      "http_requests": 0
+    },
+    {
+      "turn": 1,
+      "tool": "lookup_law_article",
+      "input": {
+        "law_name": "민사집행법",
+        "sub_article": 0,
+        "article": 91
+      },
+      "entered_tool": true,
+      "status": "ok",
+      "error": null,
+      "law_source": "민사집행법 제91조",
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "http_requests": 2
+    },
+    {
+      "turn": 2,
+      "tool": "submit_report",
+      "input": {
+        "document_checks": [
+          "property",
+          "rights",
+          "occupancy",
+          "liabilities"
+        ]
+      },
+      "entered_tool": true,
+      "status": "accepted",
+      "error": null,
+      "law_source": null,
+      "document_page": null,
+      "excerpt_ids": [],
+      "http_statuses": [],
+      "http_requests": 0
+    }
+  ],
+  "external_http_count": 2,
+  "mock_transport": null,
+  "budget": {
+    "limit": 64,
+    "used": 9,
+    "used_by_event": {
+      "model": 2,
+      "tool": 5,
+      "http": 2
+    },
+    "blocked_event": null
+  },
+  "read_pages": {
+    "specification-1": [
+      1
+    ],
+    "status_report-1": [
+      1
+    ],
+    "appraisal-1": [
+      1
+    ]
+  },
+  "elapsed_seconds": 4.45,
+  "usage": [
+    {
+      "promptTokenCount": 5168,
+      "candidatesTokenCount": 136,
+      "totalTokenCount": 5304,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5168
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "promptTokenCount": 6458,
+      "candidatesTokenCount": 878,
+      "totalTokenCount": 7336,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 6458
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ],
+  "trace_span_count": 11,
+  "phoenix_forwarded_batches": 0,
+  "phoenix_forward_error": null,
+  "trace_test_contact_occurrences": 0,
+  "code_sha256": {
+    "analysis_agent.py": "d9ae49e3c8bc1b099260f92dd7d8174a5f74a8cdd6d7b90d74afe09e0f0c5065",
+    "run_controls.py": "6031f85c45ce32c67c0d60eabe411923c705f79370e024c0a22a26d7368255da",
+    "public_data.py": "de2e52ce4a609a705e703a894786dc6cfc2f5dd78ee26e805b66e6906a302bc6",
+    "observability.py": "f22421bbb6eb9603f6fb63bb561cb7f7e84f935a436816b1cbe168b00e6432c8",
+    "trace_privacy.py": "1e023ab70826a051697933902271874957ee9de3fdd560f656211c4fd9daab37"
+  }
+}
